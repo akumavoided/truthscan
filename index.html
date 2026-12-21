@@ -2,15 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport"
-content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#06090f">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05080e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TruthScan">
-<meta name="apple-mobile-web-app-status-bar-style"
-content="black-translucent">
-
-<title>TruthScan AI</title>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>TruthScan AI 2.0</title>
 
 <style>
 *{
@@ -18,392 +15,542 @@ box-sizing:border-box;
 -webkit-tap-highlight-color:transparent;
 }
 :root{
---green:#00efae;
---red:#ff4764;
---yellow:#ffbd47;
---muted:#8796ac;
+--bg:#05080e;
 --card:#101722;
---border:#202c3c;
+--line:#233043;
+--green:#00efba;
+--blue:#65a7ff;
+--muted:#8293ab;
+--red:#ff4868;
+--yellow:#ffc050;
 }
 body{
 margin:0;
-background:#06090f;
+background:var(--bg);
 background-image:radial-gradient(
-ellipse at top,#10232a 0,transparent 420px);
-color:#f2f6ff;
+ellipse at top,#102832 0,transparent 500px);
+color:#edf4ff;
 font-family:-apple-system,BlinkMacSystemFont,
 "SF Pro Display",Arial,sans-serif;
 min-height:100vh;
 }
 main{
-max-width:600px;
+max-width:680px;
 margin:auto;
 padding:calc(18px + env(safe-area-inset-top))
-16px calc(35px + env(safe-area-inset-bottom));
+14px calc(100px + env(safe-area-inset-bottom));
 }
 header{
 display:flex;
 justify-content:space-between;
 align-items:center;
-margin-bottom:28px;
+margin:5px 0 24px;
 }
 .logo{
-font-size:23px;
+font-size:25px;
 font-weight:900;
-letter-spacing:-1px;
+letter-spacing:-1.2px;
 }
 .logo span{color:var(--green)}
-.small{
-font-size:10px;
+.sub{
+font-size:9px;
+margin-top:6px;
+letter-spacing:2.5px;
 color:var(--muted);
-letter-spacing:2px;
-margin-top:5px;
 }
-#status{
-border:1px solid #00efae33;
-background:#00efae0d;
-padding:9px 12px;
-border-radius:30px;
-font-size:10px;
-font-weight:700;
+.badge{
+background:#00efba10;
 color:var(--green);
+border:1px solid #00efba33;
+padding:10px 12px;
+font-size:10px;
+border-radius:30px;
+font-weight:800;
 }
 .card{
-background:linear-gradient(140deg,#131c29,#0b111b);
-border:1px solid var(--border);
-border-radius:24px;
+background:linear-gradient(145deg,#131d2b,#0b111b);
+border:1px solid var(--line);
+border-radius:23px;
 padding:16px;
-margin-bottom:16px;
-box-shadow:0 12px 35px #0002;
+margin-bottom:15px;
+box-shadow:0 14px 35px #0002;
+scroll-margin-top:15px;
 }
 .title{
 font-size:11px;
-letter-spacing:2px;
-color:var(--muted);
-font-weight:700;
-margin:3px 0 17px;
+font-weight:750;
+letter-spacing:1.8px;
+color:#91a7c1;
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin:2px 0 16px;
+}
+.title span{
+color:var(--green);
+letter-spacing:0;
 }
 #viewer{
 position:relative;
-overflow:hidden;
-background:#03070b;
-border-radius:17px;
-min-height:230px;
 display:flex;
 align-items:center;
 justify-content:center;
+background:#020508;
+min-height:220px;
+overflow:hidden;
+border-radius:17px;
 }
-#media{
-position:relative;
-width:100%;
-}
-video{
+#screen{
 display:block;
 width:100%;
-max-height:55vh;
-object-fit:contain;
+height:auto;
+touch-action:manipulation;
 }
-#mesh{
-position:absolute;
+#source{
+position:fixed;
+width:1px;
+height:1px;
+opacity:.01;
 pointer-events:none;
-z-index:2;
+left:0;
+bottom:0;
 }
-#empty{
+#placeholder{
 position:absolute;
 text-align:center;
 color:var(--muted);
 font-size:13px;
 padding:15px;
+pointer-events:none;
 }
-#empty b{
+#placeholder strong{
+font-size:20px;
 color:white;
 display:block;
-font-size:19px;
-margin:15px;
+margin:15px 0 8px;
 }
-.scanicon{
+.scanner{
+width:80px;
+height:80px;
+margin:auto;
+border:1px solid #00efba77;
+border-radius:25px;
+display:grid;
+place-items:center;
+font-size:48px;
 color:var(--green);
-font-size:55px;
-text-shadow:0 0 25px #00efae55;
+box-shadow:0 0 35px #00efba16;
 }
-#alert{
-display:none;
+.hud{
 position:absolute;
-top:14px;
+top:12px;
 left:10px;
 right:10px;
-padding:13px;
-border-radius:13px;
-background:#ed3048ef;
-box-shadow:0 0 30px #ff355533;
-text-align:center;
+display:flex;
+justify-content:space-between;
+pointer-events:none;
+}
+.hud div{
+font-size:10px;
+background:#02060ac9;
+color:var(--green);
+padding:7px 9px;
+border-radius:9px;
+font-weight:700;
+}
+#popup{
+position:absolute;
+bottom:13px;
+left:10px;
+right:10px;
+display:none;
+background:#ed3656ee;
+padding:14px;
+border-radius:12px;
 font-size:12px;
 font-weight:800;
-z-index:5;
+text-align:center;
 pointer-events:none;
-animation:appear .25s ease;
+animation:appear .2s ease;
 }
 @keyframes appear{
-from{opacity:0;transform:translateY(-12px)}
+from{opacity:0;transform:translateY(12px)}
 to{opacity:1;transform:translateY(0)}
 }
-#tracking{
-position:absolute;
-bottom:12px;
-left:12px;
-font-size:10px;
-color:var(--green);
-padding:7px 10px;
-background:#000a;
-border-radius:8px;
-z-index:4;
-pointer-events:none;
-}
-.buttons{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:10px;
-margin-top:14px;
-}
 button,.button{
-border:0;
-border-radius:15px;
-padding:15px 8px;
-font-size:14px;
+border:1px solid transparent;
+background:#1c293c;
+color:white;
+border-radius:14px;
+padding:14px 10px;
+font:inherit;
+font-size:13px;
 font-weight:700;
 text-align:center;
-font-family:inherit;
 cursor:pointer;
-background:#1c293b;
-color:white;
 touch-action:manipulation;
 }
 button:active,.button:active{
 transform:scale(.97);
 }
+button:disabled{
+opacity:.45;
+}
 .primary{
 background:var(--green);
-color:#031e16;
+color:#00251b;
+}
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+margin-top:13px;
 }
 input[type=file]{display:none}
-#filename{
-color:var(--muted);
-font-size:11px;
-text-align:center;
-margin-top:12px;
-overflow-wrap:anywhere;
-}
-#controls{
-display:none;
-margin-top:15px;
-}
-#seek{
+input[type=range]{
 width:100%;
 accent-color:var(--green);
-height:24px;
 margin:0;
+height:27px;
+}
+input[type=checkbox]{
+width:22px;
+height:22px;
+accent-color:var(--green);
+}
+#filename{
+font-size:11px;
+text-align:center;
+color:var(--muted);
+margin-top:12px;
+overflow-wrap:anywhere;
 }
 .times{
 display:flex;
 justify-content:space-between;
-font-size:11px;
 color:var(--muted);
+font-size:11px;
 font-variant-numeric:tabular-nums;
+}
+#controls{
+display:none;
+margin:16px 0 6px;
 }
 .transport{
 display:flex;
-justify-content:center;
 align-items:center;
-gap:12px;
+justify-content:center;
+gap:7px;
 margin-top:13px;
 }
 .transport button{
-min-width:48px;
-padding:12px;
-border-radius:14px;
-}
-#play{
-background:var(--green);
-color:#031e16;
-width:68px;
-font-size:18px;
-}
-#speed{
+flex:1;
+padding:13px 2px;
+min-width:0;
 font-size:12px;
 }
-.ring{
---n:0;
---c:var(--green);
-width:192px;
-height:192px;
-border-radius:50%;
-margin:12px auto;
+#play{
+flex:1.3;
+font-size:18px;
+background:var(--green);
+color:#001f17;
+}
+.speeds{
 display:flex;
-align-items:center;
-justify-content:center;
-background:conic-gradient(
-var(--c) calc(var(--n) * 1%),
-#233041 0);
-box-shadow:0 0 40px #00efae09;
+gap:6px;
+margin-top:12px;
 }
-.inner{
-width:174px;
-height:174px;
-background:#0d1520;
-border-radius:50%;
-display:flex;
-align-items:center;
-justify-content:center;
-flex-direction:column;
+.speeds button{
+padding:9px 2px;
+flex:1;
+font-size:11px;
+background:#111e2d;
 }
-#score{
-font-size:52px;
-font-weight:800;
-letter-spacing:-3px;
-font-variant-numeric:tabular-nums;
+.speeds .active{
 color:var(--green);
+border-color:#00efba66;
+background:#00efba10;
 }
-.caption{
-font-size:10px;
-color:var(--muted);
-letter-spacing:2px;
-margin-top:5px;
-}
-#verdict{
-text-align:center;
-color:var(--green);
-font-weight:700;
-font-size:13px;
-letter-spacing:1px;
-padding:13px;
-margin:18px 0;
-background:#ffffff05;
-border-radius:14px;
-border:1px solid #ffffff0c;
-}
-.metric{margin:19px 0}
 .row{
 display:flex;
 justify-content:space-between;
 align-items:center;
+gap:12px;
 font-size:13px;
-margin-bottom:9px;
+margin:12px 0 5px;
 }
 .row span:last-child{
+color:var(--green);
 font-weight:700;
 font-variant-numeric:tabular-nums;
 }
+.note{
+font-size:11px;
+color:var(--muted);
+line-height:1.65;
+margin-top:12px;
+}
+.center{text-align:center}
+#mouthbox{
+background:#03070d;
+border:1px solid #223446;
+border-radius:16px;
+position:relative;
+overflow:hidden;
+}
+#mouth{
+width:100%;
+display:block;
+}
+#mouthEmpty{
+position:absolute;
+inset:0;
+display:grid;
+place-items:center;
+text-align:center;
+font-size:12px;
+color:var(--muted);
+padding:12px;
+}
+.ring{
+--n:0;
+--c:var(--green);
+width:195px;
+height:195px;
+margin:17px auto;
+border-radius:50%;
+background:conic-gradient(
+var(--c) calc(var(--n) * 1%),
+#233042 0);
+display:grid;
+place-items:center;
+box-shadow:0 0 40px #00efba0c;
+}
+.ringInner{
+border-radius:50%;
+width:178px;
+height:178px;
+background:#0d1520;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+}
+#score{
+font-weight:850;
+font-size:54px;
+letter-spacing:-3px;
+color:var(--green);
+font-variant-numeric:tabular-nums;
+}
+.caption{
+font-size:10px;
+letter-spacing:1.8px;
+color:var(--muted);
+}
+#result{
+text-align:center;
+border-radius:13px;
+padding:14px;
+background:#ffffff05;
+border:1px solid #ffffff0d;
+color:var(--green);
+font-size:13px;
+font-weight:750;
+margin:15px 0 20px;
+}
+.metric{margin-bottom:19px}
 .track{
+background:#202e40;
 height:7px;
-background:#202d40;
-border-radius:10px;
+border-radius:20px;
 overflow:hidden;
 }
 .fill{
 height:100%;
+width:0%;
+border-radius:20px;
 background:var(--green);
-width:0;
-border-radius:10px;
 transition:width .15s linear;
 }
 #graph{
 width:100%;
-height:105px;
+height:115px;
 display:block;
-background:#080f18;
-border-radius:14px;
+background:#070d15;
+border-radius:13px;
 }
-#events{
-max-height:270px;
-overflow:auto;
-font-size:13px;
+#events,#transcript{
+max-height:300px;
+overflow-y:auto;
 color:var(--muted);
+font-size:13px;
+line-height:1.6;
 }
 .event{
-width:100%;
-background:#ffffff04;
 display:flex;
+width:100%;
 align-items:center;
-justify-content:space-between;
-gap:7px;
-margin-bottom:8px;
+gap:12px;
+background:#ffffff05;
+padding:13px;
 text-align:left;
+margin-bottom:8px;
 font-size:12px;
 }
-.event strong{color:var(--red)}
-.event time{color:var(--green)}
-.note{
-font-size:11px;
-color:var(--muted);
-line-height:1.7;
+.event time{
+color:var(--green);
+white-space:nowrap;
+}
+.event strong{
+margin-left:auto;
+color:var(--red);
+}
+.transcriptLine{
+font-size:13px;
+line-height:1.6;
+font-weight:500;
+}
+#subtitle{
+position:absolute;
+bottom:12px;
+left:15px;
+right:15px;
+background:#000b;
+color:white;
+font-size:14px;
 text-align:center;
-margin-top:17px;
+padding:8px;
+border-radius:8px;
+pointer-events:none;
+display:none;
+}
+#message,#audioMessage{
+font-size:12px;
+line-height:1.6;
+color:var(--yellow);
+margin-top:10px;
 }
 .setting{
 display:flex;
-justify-content:space-between;
 align-items:center;
+justify-content:space-between;
 font-size:14px;
-padding:10px 0;
+padding:8px 0;
 }
-input[type=checkbox]{
-accent-color:var(--green);
-width:23px;
-height:23px;
+.full{
+width:100%;
+margin-top:12px;
 }
-#message{
-font-size:12px;
-line-height:1.6;
-color:#ffbd47;
-text-align:center;
-margin-top:10px;
+nav{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+background:#0b111bf5;
+backdrop-filter:blur(20px);
+border-top:1px solid #243145;
+padding:11px 5px calc(10px + env(safe-area-inset-bottom));
+display:flex;
+justify-content:space-evenly;
+z-index:20;
+}
+nav button{
+background:none;
+color:#91a5c1;
+font-size:10px;
+padding:3px;
+min-width:60px;
+}
+nav b{
+display:block;
+font-size:21px;
+font-weight:500;
+margin-bottom:4px;
+color:var(--green);
 }
 footer{
 text-align:center;
 font-size:10px;
 letter-spacing:2px;
-color:#536479;
-margin:25px 0 10px;
+color:#586b83;
+margin:24px 0;
+}
+#viewer.expanded{
+position:fixed;
+inset:0;
+z-index:50;
+background:black;
+border-radius:0;
+padding:0;
+}
+#viewer.expanded #screen{
+max-height:100dvh;
+object-fit:contain;
+}
+#exitFull{
+display:none;
+position:absolute;
+bottom:calc(25px + env(safe-area-inset-bottom));
+right:18px;
+background:#182638e8;
+}
+#viewer.expanded #exitFull{
+display:block;
+}
+#viewer.expanded .hud{
+top:calc(15px + env(safe-area-inset-top));
 }
 </style>
 </head>
 
 <body>
+
+<video id="source" playsinline preload="metadata"></video>
+
 <main>
 
 <header>
 <div>
-<div class="logo">TRUTH<span>SCAN</span></div>
-<div class="small">FACIAL ANALYSIS AI</div>
+<div class="logo">TRUTH<span>SCAN</span> 2.0</div>
+<div class="sub">VIDEO ANALYSIS SYSTEM</div>
 </div>
-<div id="status">● LOADING</div>
+<div id="status" class="badge">● LOADING</div>
 </header>
 
-<section class="card">
-<div class="title">01 / VIDEO SCANNER</div>
+<section id="scan" class="card">
+
+<div class="title">
+01 / VIDEO SCANNER
+<span id="resolution">HD</span>
+</div>
 
 <div id="viewer">
-<div id="media">
-<video id="video" playsinline preload="metadata"></video>
-<canvas id="mesh"></canvas>
+
+<canvas id="screen" width="720" height="480"></canvas>
+
+<div id="placeholder">
+<div class="scanner">◎</div>
+<strong>Start a new scan</strong>
+Choose a video or record one
 </div>
 
-<div id="empty">
-<div class="scanicon">◎</div>
-<b>Start a new scan</b>
-Select a video or record one below.
-</div>
-
-<div id="alert">
-⚠ SIGNIFICANT FACIAL MOVEMENT
-</div>
-
+<div class="hud">
 <div id="tracking">STANDBY</div>
+<div id="zoomHud">1.0×</div>
+</div>
+
+<div id="subtitle"></div>
+<div id="popup">⚠ HIGH FACIAL MOVEMENT</div>
+
+<button id="exitFull">✕ Exit</button>
+
 </div>
 
 <div id="controls">
-<input id="seek" type="range"
-min="0" max="100" value="0" step="0.1">
+
+<input type="range" id="seek" min="0"
+max="100" step=".01" value="0">
 
 <div class="times">
 <span id="current">00:00</span>
@@ -412,41 +559,136 @@ min="0" max="100" value="0" step="0.1">
 
 <div class="transport">
 <button id="back">−5s</button>
+<button id="prev">◁</button>
 <button id="play">▶</button>
+<button id="next">▷</button>
 <button id="forward">+5s</button>
-<button id="speed">1×</button>
-</div>
 </div>
 
-<div class="buttons">
-<label class="button primary" for="upload">
+<div class="speeds" id="speeds">
+<button data-rate=".1">0.1×</button>
+<button data-rate=".25">0.25×</button>
+<button data-rate=".5">0.5×</button>
+<button data-rate="1" class="active">1×</button>
+<button data-rate="1.5">1.5×</button>
+<button data-rate="2">2×</button>
+</div>
+
+</div>
+
+<div class="grid">
+<label for="upload" class="button primary">
 ↑ Upload Video
 </label>
-
-<label class="button" for="record">
+<label for="record" class="button">
 ◉ Record
 </label>
 </div>
 
 <input type="file" id="upload" accept="video/*">
 <input type="file" id="record"
-accept="video/*" capture="user">
+accept="video/*" capture="environment">
 
 <div id="filename">No video selected</div>
 <div id="message"></div>
+
 </section>
 
-<section class="card">
-<div class="title">02 / LIVE ANALYSIS</div>
+<section id="zoomSection" class="card">
+
+<div class="title">02 / MAGNIFICATION</div>
+
+<div class="row">
+<span>Digital zoom</span>
+<span id="zoomText">1.0×</span>
+</div>
+<input type="range" id="zoom"
+min="1" max="20" step=".1" value="1">
+
+<div class="row">
+<span>Brightness</span>
+<span id="brightnessText">100%</span>
+</div>
+<input type="range" id="brightness"
+min="40" max="220" value="100">
+
+<div class="row">
+<span>Contrast</span>
+<span id="contrastText">100%</span>
+</div>
+<input type="range" id="contrast"
+min="40" max="220" value="100">
+
+<div class="row">
+<span>Colour saturation</span>
+<span id="saturationText">100%</span>
+</div>
+<input type="range" id="saturation"
+min="0" max="200" value="100">
+
+<div class="grid">
+<button id="resetZoom">Reset view</button>
+<button id="fullscreen">⛶ Full screen</button>
+</div>
+
+<div class="note">
+Tap a person's face in the video to center the
+view. Increase zoom to examine distant details.
+Digital zoom cannot recover missing pixels.
+</div>
+
+</section>
+
+<section id="mouthSection" class="card">
+
+<div class="title">
+03 / MOUTH TRACKING
+<span id="mouthQuality">WAITING</span>
+</div>
+
+<div id="mouthbox">
+<canvas id="mouth" width="720" height="300"></canvas>
+<div id="mouthEmpty">Waiting for a visible face</div>
+</div>
+
+<div class="row">
+<span>Mouth opening</span>
+<span id="openingText">--</span>
+</div>
+
+<div class="track">
+<div class="fill" id="opening"></div>
+</div>
+
+<div class="row">
+<span>Original mouth width</span>
+<span id="mouthPixels">--</span>
+</div>
+
+<div class="note">
+Automatic mouth magnification shows the visible
+lip movements. The detail indicator is based on
+the approximate number of original video pixels
+across the mouth, not speech recognition accuracy.
+</div>
+
+</section>
+
+<section id="analysis" class="card">
+
+<div class="title">
+04 / LIVE FACIAL ANALYSIS
+<span>AI TRACKING</span>
+</div>
 
 <div class="ring" id="ring">
-<div class="inner">
+<div class="ringInner">
 <div id="score">--</div>
 <div class="caption">FACIAL ACTIVITY</div>
 </div>
 </div>
 
-<div id="verdict">AWAITING VIDEO</div>
+<div id="result">AWAITING VIDEO</div>
 
 <div class="metric">
 <div class="row">
@@ -481,37 +723,130 @@ accept="video/*" capture="user">
 <div class="metric">
 <div class="row">
 <span>Expression change</span>
-<span id="faceText">0%</span>
+<span id="expressionText">0%</span>
 </div>
 <div class="track">
-<div class="fill" id="face"></div>
+<div class="fill" id="expression"></div>
+</div>
+</div>
+
+<div class="metric">
+<div class="row">
+<span>Head movement</span>
+<span id="headText">0%</span>
+</div>
+<div class="track">
+<div class="fill" id="head"></div>
 </div>
 </div>
 
 <div class="note">
-Activity is measured from facial movements.
-It is not a probability of lying.
+These percentages are normalized movement
+indicators. Talking, blinking and turning can
+all increase them. They do not measure deception.
 </div>
+
 </section>
 
 <section class="card">
-<div class="title">03 / ACTIVITY SIGNAL</div>
+
+<div class="title">05 / LIVE ACTIVITY SIGNAL</div>
 <canvas id="graph" width="700" height="200"></canvas>
+
 </section>
 
-<section class="card">
-<div class="title">04 / DETECTION TIMELINE</div>
-<div id="events">No significant movements recorded.</div>
-<div class="note">
-Tap a recorded event to replay that moment.
+<section id="audio" class="card">
+
+<div class="title">06 / AUDIO ENHANCEMENT</div>
+
+<div class="row">
+<span>Voice amplification</span>
+<span id="gainText">100%</span>
 </div>
-</section>
-
-<section class="card">
-<div class="title">05 / SCANNER SETTINGS</div>
+<input type="range" id="gain"
+min="0" max="400" value="100">
 
 <label class="setting">
-Show facial tracking points
+Speech frequency filter
+<input type="checkbox" id="speechFilter">
+</label>
+
+<button class="full" id="resetAudio">
+Reset audio
+</button>
+
+<div class="note">
+The speech filter reduces low and high
+frequencies during playback. Amplification
+also increases background noise. Start with
+a low headphone volume.
+</div>
+
+</section>
+
+<section id="captions" class="card">
+
+<div class="title">
+07 / AUDIO TRANSCRIPTION
+<span>EXPERIMENTAL</span>
+</div>
+
+<button class="primary full" id="transcribe">
+✦ Generate English subtitles
+</button>
+
+<div id="audioMessage"></div>
+
+<label class="setting">
+Show subtitles on video
+<input type="checkbox" id="showSubs" checked>
+</label>
+
+<div id="transcript">
+No transcript generated.
+</div>
+
+<button class="full" id="copyTranscript">
+Copy transcript
+</button>
+
+<div class="note">
+Uses an optional speech recognition model
+downloaded on demand. Requires audible English
+speech. Silent videos cannot be transcribed
+by this feature. Results can contain errors,
+especially with faint or noisy audio.
+Use short clips for best iPhone performance.
+</div>
+
+</section>
+
+<section id="logs" class="card">
+
+<div class="title">
+08 / DETECTION HISTORY
+<span id="eventCount">0 EVENTS</span>
+</div>
+
+<div id="events">No movements recorded yet.</div>
+
+<div class="note">
+Tap an event to replay that moment.
+</div>
+
+<div class="grid">
+<button id="clearLogs">Clear logs</button>
+<button id="exportLogs">Export logs</button>
+</div>
+
+</section>
+
+<section id="settings" class="card">
+
+<div class="title">09 / SETTINGS</div>
+
+<label class="setting">
+Facial tracking overlay
 <input type="checkbox" id="showMesh" checked>
 </label>
 
@@ -520,100 +855,363 @@ Movement alert popups
 <input type="checkbox" id="showAlerts" checked>
 </label>
 
-<div class="buttons">
-<button id="clear">Clear history</button>
-<button id="remove">Remove video</button>
+<label class="setting">
+Automatic mouth tracking
+<input type="checkbox" id="showMouth" checked>
+</label>
+
+<div class="row">
+<span>Alert threshold</span>
+<span id="thresholdText">70%</span>
 </div>
+
+<input type="range" id="threshold"
+min="20" max="95" value="70">
+
+<button class="full" id="remove">
+Remove current video
+</button>
+
 </section>
 
-<div class="note">
-Your video is processed on your device.
-This app does not upload the selected video.
-The tracking software and model load from external servers.
-Facial expressions cannot establish honesty or deception.
+<div class="note center">
+Video processing runs in your browser.
+This page does not send your selected videos
+to a transcription server. External libraries
+and AI models are downloaded over the internet.
+Use recordings you are permitted to analyze.
 </div>
 
-<footer>TRUTHSCAN • MOBILE EDITION 1.0</footer>
+<footer>TRUTHSCAN AI • MOBILE EDITION 2.0</footer>
 
 </main>
 
+<nav>
+<button data-target="scan"><b>⌂</b>Home</button>
+<button data-target="zoomSection"><b>⌕</b>Zoom</button>
+<button data-target="analysis"><b>◎</b>Analyze</button>
+<button data-target="audio"><b>≋</b>Audio</button>
+<button data-target="logs"><b>☷</b>Logs</button>
+</nav>
+
 <script type="module">
+
 const $=id=>document.getElementById(id);
-const v=$("video");
-const mesh=$("mesh");
-const mc=mesh.getContext("2d");
+
+const video=$("source");
+const screen=$("screen");
+const ctx=screen.getContext("2d");
+const mouth=$("mouth");
+const mc=mouth.getContext("2d");
 const graph=$("graph");
 const gc=graph.getContext("2d");
+
 const sample=document.createElement("canvas");
 const sc=sample.getContext("2d");
 
 let detector=null;
-let videoURL=null;
-let old=null;
+let url=null;
+let file=null;
+let previous=null;
+let previousTime=-1;
+let previousNose=null;
 let score=0;
+let points=null;
 let history=[];
-let lastTime=-1;
-let lastModelTime=0;
+let events=[];
+let subtitles=[];
 let lastAlert=-100;
-let lastFrame=0;
-let alertTimer;
-let eventCount=0;
-let speedIndex=0;
+let popupTimer;
+let lastDetection=-1000;
+let lastAnalyzed=-1;
+let lastDraw=-1;
+let dirty=true;
+let generation=0;
 let modelFailed=false;
-const speeds=[1,0.5,0.25,1.5];
-const clamp=n=>Math.max(0,Math.min(100,n));
 
-function clock(n){
-if(!Number.isFinite(n))return "00:00";
-return String(Math.floor(n/60)).padStart(2,"0")
-+":"+String(Math.floor(n%60)).padStart(2,"0");
+let centerX=.5;
+let centerY=.5;
+
+let audioContext=null;
+let audioSource=null;
+let gainNode=null;
+let lowPass=null;
+let highPass=null;
+let compressor=null;
+
+let transcriber=null;
+let transcribing=false;
+
+const clamp=(n,a=0,b=100)=>
+Math.max(a,Math.min(b,n));
+
+function clock(seconds){
+if(!Number.isFinite(seconds))return "00:00";
+return String(Math.floor(seconds/60))
+.padStart(2,"0")+":"+
+String(Math.floor(seconds%60))
+.padStart(2,"0");
 }
 
-function metric(id,n){
-n=Math.round(clamp(n));
-$(id).style.width=n+"%";
-$(id+"Text").textContent=n+"%";
-$(id).style.background=n>=70?
-"#ff4764":n>=40?"#ffbd47":"#00efae";
+function metric(id,value){
+value=Math.round(clamp(value));
+$(id+"Text").textContent=value+"%";
+$(id).style.width=value+"%";
+$(id).style.background=
+value>=70?"#ff4868":
+value>=40?"#ffc050":"#00efba";
 }
 
-function gauge(n){
-n=Math.round(clamp(n));
-const color=n>=70?"#ff4764":
-n>=40?"#ffbd47":"#00efae";
+function gauge(value){
+const n=Math.round(clamp(value));
+const color=n>=70?"#ff4868":
+n>=40?"#ffc050":"#00efba";
+
 $("ring").style.setProperty("--n",n);
 $("ring").style.setProperty("--c",color);
+
 $("score").textContent=n+"%";
 $("score").style.color=color;
-$("verdict").style.color=color;
-$("verdict").textContent=n>=70?
-"HIGH FACIAL ACTIVITY":n>=40?
-"MODERATE FACIAL ACTIVITY":
+$("result").style.color=color;
+
+$("result").textContent=n>=70?
+"HIGH FACIAL ACTIVITY":
+n>=40?"MODERATE FACIAL ACTIVITY":
 "LOW FACIAL ACTIVITY";
 }
 
-function reset(label){
-old=null;
-lastTime=-1;
-lastAlert=-100;
-score=0;
-gauge(0);
-$("score").textContent="--";
-$("verdict").textContent=label;
-$("tracking").textContent="STANDBY";
-$("alert").style.display="none";
-clearTimeout(alertTimer);
-["lip","eye","brow","face"].forEach(
-id=>metric(id,0));
-mc.clearRect(0,0,mesh.width,mesh.height);
+function clearMouth(){
+mc.clearRect(0,0,mouth.width,mouth.height);
+$("mouthEmpty").style.display="grid";
+$("mouthQuality").textContent="WAITING";
+$("mouthPixels").textContent="--";
+$("openingText").textContent="--";
+$("opening").style.width="0%";
 }
 
-function drawGraph(){
+function resetTracking(label){
+previous=null;
+previousTime=-1;
+previousNose=null;
+points=null;
+score=0;
+
+gauge(0);
+$("score").textContent="--";
+$("result").textContent=label;
+$("tracking").textContent="STANDBY";
+
+["lip","eye","brow","expression","head"]
+.forEach(id=>metric(id,0));
+
+clearMouth();
+clearTimeout(popupTimer);
+$("popup").style.display="none";
+}
+
+function resetView(){
+centerX=.5;
+centerY=.5;
+$("zoom").value=1;
+$("brightness").value=100;
+$("contrast").value=100;
+$("saturation").value=100;
+applyView();
+}
+
+function crop(){
+const z=Number($("zoom").value);
+const w=video.videoWidth/z;
+const h=video.videoHeight/z;
+
+return {
+x:clamp(centerX*video.videoWidth-w/2,
+0,video.videoWidth-w),
+y:clamp(centerY*video.videoHeight-h/2,
+0,video.videoHeight-h),
+w,h
+};
+}
+
+function applyView(){
+const z=Number($("zoom").value).toFixed(1)+"×";
+
+$("zoomText").textContent=z;
+$("zoomHud").textContent=z;
+
+for(const id of [
+"brightness","contrast","saturation"
+]){
+$(id+"Text").textContent=$(id).value+"%";
+}
+
+const filters=
+`brightness(${$("brightness").value}%) `+
+`contrast(${$("contrast").value}%) `+
+`saturate(${$("saturation").value}%)`;
+
+screen.style.filter=filters;
+mouth.style.filter=filters;
+dirty=true;
+}
+
+function changeFocus(){
+resetTracking("FINDING FACE");
+lastAnalyzed=-1;
+lastAlert=-100;
+applyView();
+}
+
+function setupVideo(){
+if(!video.videoWidth)return;
+
+const scale=Math.min(
+1,1080/Math.max(video.videoWidth,video.videoHeight)
+);
+
+screen.width=Math.max(1,
+Math.round(video.videoWidth*scale));
+screen.height=Math.max(1,
+Math.round(video.videoHeight*scale));
+
+const s=Math.min(
+1,960/Math.max(video.videoWidth,video.videoHeight)
+);
+
+sample.width=Math.max(1,
+Math.round(video.videoWidth*s));
+sample.height=Math.max(1,
+Math.round(video.videoHeight*s));
+
+$("resolution").textContent=
+video.videoWidth+"×"+video.videoHeight;
+
+$("duration").textContent=clock(video.duration);
+$("seek").max=Number.isFinite(video.duration)?
+video.duration:100;
+
+dirty=true;
+}
+
+function renderVideo(){
+if(video.readyState<2||!video.videoWidth)return;
+
+const c=crop();
+
+ctx.clearRect(0,0,screen.width,screen.height);
+
+ctx.drawImage(video,c.x,c.y,c.w,c.h,
+0,0,screen.width,screen.height);
+
+if(points&&$("showMesh").checked){
+drawMesh(points);
+}
+
+if(points&&$("showMouth").checked){
+drawMouth(points,c);
+}
+
+lastDraw=video.currentTime;
+dirty=false;
+}
+
+function drawMesh(landmarks){
+const w=screen.width;
+const h=screen.height;
+
+ctx.fillStyle="rgba(0,255,191,.64)";
+
+for(const p of landmarks){
+ctx.beginPath();
+ctx.arc(p.x*w,p.y*h,
+Math.max(1,w/500),0,Math.PI*2);
+ctx.fill();
+}
+
+const lipIndices=[
+61,185,40,39,37,0,267,269,
+270,409,291,375,321,405,314,
+17,84,181,91,146,61
+];
+
+ctx.beginPath();
+lipIndices.forEach((id,i)=>{
+const p=landmarks[id];
+if(!p)return;
+if(i===0)ctx.moveTo(p.x*w,p.y*h);
+else ctx.lineTo(p.x*w,p.y*h);
+});
+
+ctx.strokeStyle="#00efba";
+ctx.lineWidth=Math.max(1.5,w/350);
+ctx.stroke();
+}
+
+function drawMouth(landmarks,c){
+const left=landmarks[61];
+const right=landmarks[291];
+const top=landmarks[13];
+const bottom=landmarks[14];
+
+if(!left||!right||!top||!bottom)return;
+
+const x1=c.x+left.x*c.w;
+const y1=c.y+left.y*c.h;
+const x2=c.x+right.x*c.w;
+const y2=c.y+right.y*c.h;
+
+const width=Math.hypot(x2-x1,y2-y1);
+
+if(width<2){
+clearMouth();
+return;
+}
+
+const cx=(x1+x2)/2;
+const cy=c.y+(top.y+bottom.y)*c.h/2;
+
+const sw=Math.min(
+video.videoWidth,
+video.videoHeight*2.4,
+width*1.9
+);
+
+const sh=sw/2.4;
+
+const sx=clamp(cx-sw/2,0,video.videoWidth-sw);
+const sy=clamp(cy-sh/2,0,video.videoHeight-sh);
+
+mc.drawImage(video,sx,sy,sw,sh,
+0,0,mouth.width,mouth.height);
+
+$("mouthEmpty").style.display="none";
+$("mouthPixels").textContent=
+Math.round(width)+" px";
+
+$("mouthQuality").textContent=
+width>=90?"HIGH DETAIL":
+width>=45?"MEDIUM DETAIL":
+width>=20?"LOW DETAIL":
+"VERY LOW DETAIL";
+
+$("mouthQuality").style.color=
+width>=45?"#00efba":"#ffc050";
+
+const opening=Math.hypot(
+(top.x-bottom.x)*c.w,
+(top.y-bottom.y)*c.h
+);
+
+metric("opening",opening/width*180);
+}
+
+function graphDraw(){
 const w=graph.width;
 const h=graph.height;
+
 gc.clearRect(0,0,w,h);
 gc.lineWidth=1;
-gc.strokeStyle="#192b3a";
+gc.strokeStyle="#172b3c";
 
 for(let x=0;x<w;x+=35){
 gc.beginPath();
@@ -629,393 +1227,917 @@ gc.lineTo(w,y);
 gc.stroke();
 }
 
+const threshold=Number($("threshold").value);
+
+gc.setLineDash([7,7]);
+gc.strokeStyle="#ff486855";
+gc.beginPath();
+gc.moveTo(0,h-8-threshold*(h-16)/100);
+gc.lineTo(w,h-8-threshold*(h-16)/100);
+gc.stroke();
+gc.setLineDash([]);
+
 if(history.length<2)return;
 
 gc.beginPath();
-history.forEach((value,i)=>{
+
+history.forEach((n,i)=>{
 const x=i*w/119;
-const y=h-8-value*(h-16)/100;
+const y=h-8-n*(h-16)/100;
+
 if(i===0)gc.moveTo(x,y);
 else gc.lineTo(x,y);
 });
+
 gc.lineWidth=4;
-gc.strokeStyle="#00efae";
-gc.shadowColor="#00efae";
+gc.strokeStyle="#00efba";
+gc.shadowColor="#00efba";
 gc.shadowBlur=10;
 gc.stroke();
 gc.shadowBlur=0;
 }
 
-function clearEvents(){
-eventCount=0;
-$("events").textContent=
-"No significant movements recorded.";
+function seekTo(seconds,play=false){
+if(!file||!Number.isFinite(video.duration))return;
+video.currentTime=clamp(seconds,0,video.duration);
+
+if(play){
+startAudio();
+video.play().catch(()=>{});
+}
 }
 
-function eventAt(time,n){
-if(eventCount===0)$("events").innerHTML="";
-eventCount++;
+function addEvent(time,value){
+const event={
+time,
+activity:Math.round(value)
+};
 
+events.push(event);
+
+if(events.length>100)events.shift();
+
+$("events").innerHTML="";
+
+for(const item of [...events].reverse()){
 const button=document.createElement("button");
 button.className="event";
 
-const stamp=document.createElement("time");
-stamp.textContent=clock(time);
-const title=document.createElement("span");
-title.textContent="Facial movement";
-const number=document.createElement("strong");
-number.textContent=Math.round(n)+"%";
+const t=document.createElement("time");
+t.textContent=clock(item.time);
 
-button.append(stamp,title,number);
+const label=document.createElement("span");
+label.textContent="Facial movement";
+
+const n=document.createElement("strong");
+n.textContent=item.activity+"%";
+
+button.append(t,label,n);
 
 button.onclick=()=>{
-v.currentTime=Math.max(0,time-1.5);
-$("viewer").scrollIntoView({
-behavior:"smooth",block:"center"});
-v.play().catch(()=>{
-$("message").textContent="Tap play to resume.";
-});
+seekTo(item.time-1,true);
+$("scan").scrollIntoView({behavior:"smooth"});
 };
 
-$("events").prepend(button);
-
-while($("events").children.length>60){
-$("events").lastChild.remove();
+$("events").append(button);
 }
+
+$("eventCount").textContent=
+events.length+" EVENTS";
 
 if($("showAlerts").checked){
-$("alert").style.display="block";
-clearTimeout(alertTimer);
-alertTimer=setTimeout(()=>{
-$("alert").style.display="none";
-},2000);
+$("popup").textContent=
+"⚠ FACIAL ACTIVITY "+Math.round(value)+"%";
+
+$("popup").style.display="block";
+$("subtitle").style.bottom="65px";
+
+clearTimeout(popupTimer);
+
+popupTimer=setTimeout(()=>{
+$("popup").style.display="none";
+$("subtitle").style.bottom="12px";
+},2200);
 }
 }
 
-function sizeCanvas(){
-if(!v.videoWidth||!v.clientWidth)return;
-const f=Math.min(
-v.clientWidth/v.videoWidth,
-v.clientHeight/v.videoHeight);
-
-const w=v.videoWidth*f;
-const h=v.videoHeight*f;
-
-mesh.style.width=w+"px";
-mesh.style.height=h+"px";
-mesh.style.left=(v.clientWidth-w)/2+"px";
-mesh.style.top=(v.clientHeight-h)/2+"px";
-mesh.width=Math.round(w*2);
-mesh.height=Math.round(h*2);
-
-const s=Math.min(1,
-640/Math.max(v.videoWidth,v.videoHeight));
-sample.width=Math.max(1,
-Math.round(v.videoWidth*s));
-sample.height=Math.max(1,
-Math.round(v.videoHeight*s));
+function clearEvents(){
+events=[];
+$("eventCount").textContent="0 EVENTS";
+$("events").textContent=
+"No movements recorded yet.";
 }
 
-function drawFace(points){
-const w=mesh.width;
-const h=mesh.height;
-mc.clearRect(0,0,w,h);
+function analyze(result,time){
+const faces=result.faceLandmarks||[];
 
-if(!$("showMesh").checked)return;
-
-mc.fillStyle="rgba(0,255,188,.62)";
-
-for(const p of points){
-mc.beginPath();
-mc.arc(p.x*w,p.y*h,1.6,0,Math.PI*2);
-mc.fill();
-}
-
-const lips=[61,185,40,39,37,0,267,
-269,270,409,291,375,321,405,314,
-17,84,181,91,146,61];
-
-mc.strokeStyle="#00efae";
-mc.lineWidth=2.5;
-mc.beginPath();
-
-lips.forEach((id,i)=>{
-const p=points[id];
-if(!p)return;
-if(i===0)mc.moveTo(p.x*w,p.y*h);
-else mc.lineTo(p.x*w,p.y*h);
-});
-mc.stroke();
-}
-
-function analyze(result,t){
-const points=result.faceLandmarks?.[0];
-const categories=
-result.faceBlendshapes?.[0]?.categories;
-
-if(!points||!categories){
-reset("NO FACE DETECTED");
+if(!faces.length){
+resetTracking("NO FACE DETECTED");
 $("tracking").textContent="SEARCHING";
 return;
 }
 
-$("tracking").textContent="● FACE TRACKED";
-drawFace(points);
+// Prefer the face closest to the view's center.
+let index=0;
+let best=Infinity;
 
-const current={};
-categories.forEach(c=>{
-current[c.categoryName]=c.score;
+faces.forEach((face,i)=>{
+const nose=face[1];
+if(!nose)return;
+
+const d=Math.hypot(
+nose.x-.5,nose.y-.5
+);
+
+if(d<best){
+best=d;
+index=i;
+}
 });
 
-if(!old||lastTime<0){
-old=current;
-lastTime=t;
-$("verdict").textContent="TRACKING FACE";
+const face=faces[index];
+
+const categories=
+result.faceBlendshapes?.[index]?.categories;
+
+if(!face||!categories){
+resetTracking("TRACKING UNAVAILABLE");
 return;
 }
 
-const dt=t-lastTime;
-if(dt<0.085)return;
+const nose=face[1];
 
-if(dt>0.6){
-old=current;
-lastTime=t;
+if(previousNose&&Math.hypot(
+nose.x-previousNose.x,
+nose.y-previousNose.y
+)>.20){
+previous=null;
+score=0;
+gauge(0);
+$("score").textContent="--";
+}
+
+points=face;
+
+$("tracking").textContent=
+faces.length>1?
+"● CENTER FACE":"● FACE TRACKED";
+
+const values={};
+
+for(const c of categories){
+values[c.categoryName]=c.score;
+}
+
+if(!previous||previousTime<0){
+previous=values;
+previousNose={x:nose.x,y:nose.y};
+previousTime=time;
+$("result").textContent="TRACKING FACE";
+return;
+}
+
+const dt=time-previousTime;
+
+if(dt<.075)return;
+
+if(dt>.65){
+previous=values;
+previousNose={x:nose.x,y:nose.y};
+previousTime=time;
 return;
 }
 
 function motion(names,factor){
-let sum=0;
+let total=0;
+
 for(const name of names){
-sum+=Math.abs(
-(current[name]||0)-(old[name]||0));
-}
-return clamp(sum/names.length*
-factor*(0.1/dt));
+total+=Math.abs(
+(values[name]||0)-(previous[name]||0)
+);
 }
 
-const lip=motion([
-"jawOpen","mouthPucker",
-"mouthFunnel","mouthClose",
-"mouthSmileLeft","mouthSmileRight"
+return clamp(
+total/names.length*factor*(.1/dt)
+);
+}
+
+const lips=motion([
+"jawOpen",
+"mouthPucker",
+"mouthFunnel",
+"mouthClose",
+"mouthSmileLeft",
+"mouthSmileRight"
 ],1400);
 
 const eye=clamp(
-((current.eyeBlinkLeft||0)+
-(current.eyeBlinkRight||0))*50);
+((values.eyeBlinkLeft||0)+
+(values.eyeBlinkRight||0))*50
+);
 
 const blink=motion([
-"eyeBlinkLeft","eyeBlinkRight"
+"eyeBlinkLeft",
+"eyeBlinkRight"
 ],400);
 
-const brow=motion([
-"browInnerUp","browDownLeft",
-"browDownRight","browOuterUpLeft",
+const brows=motion([
+"browInnerUp",
+"browDownLeft",
+"browDownRight",
+"browOuterUpLeft",
 "browOuterUpRight"
 ],1750);
 
-const face=motion([
-"cheekSquintLeft","cheekSquintRight",
-"noseSneerLeft","noseSneerRight",
-"mouthSmileLeft","mouthSmileRight",
-"mouthFrownLeft","mouthFrownRight"
+const expression=motion([
+"cheekSquintLeft",
+"cheekSquintRight",
+"noseSneerLeft",
+"noseSneerRight",
+"mouthSmileLeft",
+"mouthSmileRight",
+"mouthFrownLeft",
+"mouthFrownRight"
 ],2000);
 
-// Display heuristics for movement intensity.
+const head=clamp(
+Math.hypot(
+nose.x-previousNose.x,
+nose.y-previousNose.y
+)*1600*(.1/dt)
+);
+
+// Movement display scale, not a truth classifier.
 const raw=clamp(
-lip*.35+brow*.20+face*.30+blink*.15);
+lips*.30+
+brows*.20+
+expression*.25+
+blink*.15+
+head*.10
+);
 
 score=score*.4+raw*.6;
 
-metric("lip",lip);
+metric("lip",lips);
 metric("eye",eye);
-metric("brow",brow);
-metric("face",face);
+metric("brow",brows);
+metric("expression",expression);
+metric("head",head);
+
 gauge(score);
 
 history.push(score);
 if(history.length>120)history.shift();
-drawGraph();
 
-if(score>=70&&t-lastAlert>4){
-lastAlert=t;
-eventAt(t,score);
+graphDraw();
+
+if(score>=Number($("threshold").value)&&
+time-lastAlert>4){
+lastAlert=time;
+addEvent(time,score);
 }
 
-old=current;
-lastTime=t;
+previous=values;
+previousTime=time;
+previousNose={x:nose.x,y:nose.y};
 }
 
 function loop(now){
 requestAnimationFrame(loop);
 
-if(!detector||v.paused||v.ended||
-v.seeking||v.readyState<2||
-!sample.width||now-lastFrame<80)return;
+if(!file||video.readyState<2||
+video.seeking||!video.videoWidth)return;
 
-lastFrame=now;
+if(detector&&now-lastDetection>105&&
+Math.abs(video.currentTime-lastAnalyzed)>.03){
+
+lastDetection=now;
 
 try{
-sc.drawImage(v,0,0,
-sample.width,sample.height);
+const c=crop();
 
-lastModelTime=Math.max(
-performance.now(),lastModelTime+1);
+sc.drawImage(video,c.x,c.y,c.w,c.h,
+0,0,sample.width,sample.height);
 
-const result=detector.detectForVideo(
-sample,lastModelTime);
+const result=detector.detect(sample);
 
-analyze(result,v.currentTime);
+lastAnalyzed=video.currentTime;
+
+analyze(result,video.currentTime);
+dirty=true;
 }catch(e){
 console.error(e);
 $("message").textContent=
-"Tracking interrupted. Try a shorter video or reload.";
+"Tracking interrupted. Try a shorter video.";
+lastAnalyzed=video.currentTime;
 }
 }
 
-function loadFile(file){
-if(!file)return;
+if(dirty||lastDraw!==video.currentTime){
+renderVideo();
+updateSubtitle();
+}
+}
 
-v.pause();
-if(videoURL)URL.revokeObjectURL(videoURL);
+function startAudio(){
+try{
+if(!audioContext){
+const AC=window.AudioContext||
+window.webkitAudioContext;
 
-videoURL=URL.createObjectURL(file);
-v.src=videoURL;
-v.load();
+if(!AC)return;
+audioContext=new AC();
 
-$("empty").style.display="none";
+audioSource=
+audioContext.createMediaElementSource(video);
+
+gainNode=audioContext.createGain();
+
+highPass=audioContext.createBiquadFilter();
+highPass.type="highpass";
+
+lowPass=audioContext.createBiquadFilter();
+lowPass.type="lowpass";
+
+compressor=audioContext.createDynamicsCompressor();
+compressor.threshold.value=-6;
+
+audioSource.connect(highPass);
+highPass.connect(lowPass);
+lowPass.connect(gainNode);
+gainNode.connect(compressor);
+compressor.connect(audioContext.destination);
+
+applyAudio();
+}
+
+audioContext.resume().catch(()=>{});
+
+}catch(e){
+console.error(e);
+$("audioMessage").textContent=
+"Audio enhancement isn't available in this browser.";
+}
+}
+
+function applyAudio(){
+$("gainText").textContent=$("gain").value+"%";
+
+if(!gainNode)return;
+
+const filter=$("speechFilter").checked;
+
+gainNode.gain.value=
+Number($("gain").value)/100;
+
+highPass.frequency.value=filter?150:20;
+lowPass.frequency.value=filter?4200:
+Math.min(20000,audioContext.sampleRate/2-1);
+}
+
+function resetAudio(){
+$("gain").value=100;
+$("speechFilter").checked=false;
+applyAudio();
+}
+
+function loadFile(selected){
+if(!selected)return;
+
+generation++;
+video.pause();
+
+if(url)URL.revokeObjectURL(url);
+
+file=selected;
+url=URL.createObjectURL(selected);
+
+video.src=url;
+video.load();
+
+$("placeholder").style.display="none";
 $("controls").style.display="block";
-$("filename").textContent=file.name;
-$("message").textContent=modelFailed?
-"Tracking model unavailable. Refresh and try again.":"";
+$("filename").textContent=selected.name;
 
-speedIndex=0;
-$("speed").textContent="1×";
+$("message").textContent=modelFailed?
+"Facial tracking unavailable. Refresh Safari.":"";
+
+$("audioMessage").textContent="";
+$("transcript").textContent=
+"No transcript generated.";
+
+$("subtitle").style.display="none";
+subtitles=[];
 history=[];
-drawGraph();
+lastAlert=-100;
+lastAnalyzed=-1;
+lastDraw=-1;
+
 clearEvents();
-reset("PRESS PLAY");
+resetView();
+resetTracking("PRESS PLAY");
+graphDraw();
+
+video.playbackRate=1;
+
+document.querySelectorAll("[data-rate]")
+.forEach(b=>b.classList.toggle(
+"active",Number(b.dataset.rate)===1
+));
 }
 
-["upload","record"].forEach(id=>{
+for(const id of ["upload","record"]){
 $(id).onchange=e=>{
 loadFile(e.target.files[0]);
 e.target.value="";
 };
-});
+}
 
-v.onloadedmetadata=()=>{
-$("duration").textContent=clock(v.duration);
-$("seek").max=Number.isFinite(v.duration)?
-v.duration:100;
-requestAnimationFrame(sizeCanvas);
+video.onloadedmetadata=setupVideo;
+
+video.onloadeddata=()=>{
+setupVideo();
+renderVideo();
 };
 
-v.ontimeupdate=()=>{
-$("current").textContent=clock(v.currentTime);
-$("seek").value=v.currentTime;
+video.ontimeupdate=()=>{
+$("current").textContent=clock(video.currentTime);
+$("seek").value=video.currentTime;
 };
 
-v.onplay=()=>{
+video.onplay=()=>{
 $("play").textContent="Ⅱ";
 if(detector)$("status").textContent="● LIVE";
 };
 
-v.onpause=()=>{
+video.onpause=()=>{
 $("play").textContent="▶";
 if(detector)$("status").textContent="● PAUSED";
 };
 
-v.onended=()=>{
+video.onended=()=>{
 $("status").textContent="● COMPLETE";
 $("tracking").textContent="FINISHED";
 };
 
-v.onseeking=()=>{
-reset("REPOSITIONING");
+video.onseeking=()=>{
+resetTracking("REPOSITIONING");
+lastAnalyzed=-1;
+lastAlert=-100;
 history=[];
-drawGraph();
+graphDraw();
 };
 
-v.onseeked=()=>{
-$("verdict").textContent=v.paused?
-"PRESS PLAY":"TRACKING FACE";
+video.onseeked=()=>{
+dirty=true;
+$("result").textContent=
+video.paused?"PAUSED":"ANALYZING";
 };
 
-v.onerror=()=>{
-if(!videoURL)return;
+video.onerror=()=>{
+if(file){
 $("message").textContent=
-"Cannot play this video. Try a compatible MP4 or MOV.";
+"Video format unavailable. Try an MP4 or MOV.";
+}
 };
 
 $("play").onclick=()=>{
-if(v.paused){
-v.play().catch(()=>{
+if(video.paused){
+startAudio();
+video.play().catch(()=>{
 $("message").textContent=
-"Unable to play video. Try another file.";
+"Unable to start playback. Try another video.";
 });
 }else{
-v.pause();
+video.pause();
 }
 };
 
 $("back").onclick=()=>{
-v.currentTime=Math.max(0,v.currentTime-5);
+seekTo(video.currentTime-5);
 };
 
 $("forward").onclick=()=>{
-if(Number.isFinite(v.duration)){
-v.currentTime=Math.min(
-v.duration,v.currentTime+5);
-}
+seekTo(video.currentTime+5);
 };
 
-$("speed").onclick=()=>{
-speedIndex=(speedIndex+1)%speeds.length;
-v.playbackRate=speeds[speedIndex];
-$("speed").textContent=
-speeds[speedIndex]+"×";
+$("prev").onclick=()=>{
+video.pause();
+seekTo(video.currentTime-1/30);
+};
+
+$("next").onclick=()=>{
+video.pause();
+seekTo(video.currentTime+1/30);
 };
 
 $("seek").oninput=e=>{
-v.currentTime=Number(e.target.value);
+seekTo(Number(e.target.value));
+};
+
+document.querySelectorAll("[data-rate]")
+.forEach(button=>{
+button.onclick=()=>{
+try{
+video.playbackRate=Number(button.dataset.rate);
+
+document.querySelectorAll("[data-rate]")
+.forEach(b=>b.classList.remove("active"));
+
+button.classList.add("active");
+}catch(e){
+$("message").textContent=
+"That speed is not supported on this iPhone.";
+}
+};
+});
+
+screen.onclick=e=>{
+if(!file||!video.videoWidth)return;
+
+const rect=screen.getBoundingClientRect();
+
+const scale=Math.min(
+rect.width/screen.width,
+rect.height/screen.height
+);
+
+const displayW=screen.width*scale;
+const displayH=screen.height*scale;
+
+const x=(e.clientX-rect.left-
+(rect.width-displayW)/2)/displayW;
+
+const y=(e.clientY-rect.top-
+(rect.height-displayH)/2)/displayH;
+
+if(x<0||x>1||y<0||y>1)return;
+
+const c=crop();
+
+centerX=(c.x+x*c.w)/video.videoWidth;
+centerY=(c.y+y*c.h)/video.videoHeight;
+
+if(Number($("zoom").value)<2){
+$("zoom").value=2;
+}
+
+changeFocus();
+};
+
+$("zoom").oninput=changeFocus;
+
+for(const id of [
+"brightness","contrast","saturation"
+]){
+$(id).oninput=applyView;
+}
+
+$("resetZoom").onclick=()=>{
+resetView();
+changeFocus();
+};
+
+$("fullscreen").onclick=()=>{
+$("viewer").classList.add("expanded");
+};
+
+$("exitFull").onclick=()=>{
+$("viewer").classList.remove("expanded");
 };
 
 $("showMesh").onchange=()=>{
-if(!$("showMesh").checked){
-mc.clearRect(0,0,mesh.width,mesh.height);
+dirty=true;
+};
+
+$("showMouth").onchange=()=>{
+if(!$("showMouth").checked){
+clearMouth();
+$("mouthEmpty").textContent=
+"Mouth tracking disabled";
+}else{
+$("mouthEmpty").textContent=
+"Waiting for a visible face";
+}
+dirty=true;
+};
+
+$("threshold").oninput=()=>{
+$("thresholdText").textContent=
+$("threshold").value+"%";
+graphDraw();
+};
+
+$("gain").oninput=()=>{
+startAudio();
+applyAudio();
+};
+
+$("speechFilter").onchange=()=>{
+startAudio();
+applyAudio();
+};
+
+$("resetAudio").onclick=resetAudio;
+
+$("clearLogs").onclick=clearEvents;
+
+$("exportLogs").onclick=()=>{
+const csv=[
+"Timestamp,Facial activity percentage",
+...events.map(e=>
+clock(e.time)+","+e.activity)
+].join("\n");
+
+const blob=new Blob([csv],{
+type:"text/csv"
+});
+
+const temporary=URL.createObjectURL(blob);
+const a=document.createElement("a");
+
+a.href=temporary;
+a.download="truthscan-events.csv";
+a.click();
+
+setTimeout(()=>URL.revokeObjectURL(temporary),5000);
+};
+
+function updateSubtitle(){
+if(!$("showSubs").checked||!subtitles.length){
+$("subtitle").style.display="none";
+return;
+}
+
+const current=subtitles.find(s=>
+video.currentTime>=s.start&&
+video.currentTime<s.end
+);
+
+if(current){
+$("subtitle").textContent=current.text;
+$("subtitle").style.display="block";
+}else{
+$("subtitle").style.display="none";
+}
+}
+
+$("showSubs").onchange=updateSubtitle;
+
+function renderTranscript(){
+$("transcript").innerHTML="";
+
+if(!subtitles.length){
+$("transcript").textContent=
+"No usable speech detected.";
+return;
+}
+
+for(const item of subtitles){
+const button=document.createElement("button");
+button.className="event transcriptLine";
+
+const t=document.createElement("time");
+t.textContent=clock(item.start);
+
+const text=document.createElement("span");
+text.textContent=item.text;
+
+button.append(t,text);
+
+button.onclick=()=>{
+seekTo(item.start,true);
+$("scan").scrollIntoView({
+behavior:"smooth"
+});
+};
+
+$("transcript").append(button);
+}
+}
+
+$("transcribe").onclick=async()=>{
+if(!file){
+$("audioMessage").textContent=
+"Select a video first.";
+return;
+}
+
+if(transcribing)return;
+
+if(!Number.isFinite(video.duration)||
+video.duration>300||
+file.size>100*1024*1024){
+
+$("audioMessage").textContent=
+"Please use a video under 5 minutes and 100 MB. "+
+"Short clips work best on iPhone.";
+return;
+}
+
+const job=generation;
+const selected=file;
+
+transcribing=true;
+$("transcribe").disabled=true;
+video.pause();
+
+try{
+$("audioMessage").textContent=
+"Reading the video's audio…";
+
+const offline=new OfflineAudioContext(
+1,16000,16000
+);
+
+const buffer=await selected.arrayBuffer();
+
+const decoded=await offline.decodeAudioData(
+buffer
+);
+
+if(job!==generation)return;
+
+const samples=new Float32Array(decoded.length);
+
+for(let channel=0;
+channel<decoded.numberOfChannels;
+channel++){
+
+const data=decoded.getChannelData(channel);
+
+for(let i=0;i<data.length;i++){
+samples[i]+=data[i]/decoded.numberOfChannels;
+}
+}
+
+let energy=0;
+
+for(let i=0;i<samples.length;i+=10){
+energy+=samples[i]*samples[i];
+}
+
+if(Math.sqrt(energy/
+Math.max(1,Math.ceil(samples.length/10)))<.0003){
+
+$("audioMessage").textContent=
+"Audio is silent or too faint for transcription.";
+return;
+}
+
+if(!transcriber){
+$("audioMessage").textContent=
+"Downloading the speech AI model. "+
+"This may take several minutes. Keep Safari open.";
+
+const {pipeline,env}=await import(
+"https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.2/+esm"
+);
+
+env.allowLocalModels=false;
+
+if(env.backends?.onnx?.wasm){
+env.backends.onnx.wasm.numThreads=1;
+}
+
+transcriber=await pipeline(
+"automatic-speech-recognition",
+"Xenova/whisper-tiny.en",
+{
+device:"wasm",
+dtype:"q8"
+}
+);
+}
+
+if(job!==generation)return;
+
+$("audioMessage").textContent=
+"Recognizing speech. Keep this page open…";
+
+const result=await transcriber(samples,{
+chunk_length_s:25,
+stride_length_s:4,
+return_timestamps:true
+});
+
+if(job!==generation)return;
+
+const chunks=result.chunks||[];
+
+subtitles=chunks.map((c,i)=>({
+start:c.timestamp?.[0]??0,
+end:c.timestamp?.[1]??
+chunks[i+1]?.timestamp?.[0]??
+video.duration,
+text:(c.text||"").trim()
+})).filter(item=>item.text.length>0);
+
+if(!subtitles.length&&result.text?.trim()){
+subtitles=[{
+start:0,
+end:video.duration,
+text:result.text.trim()
+}];
+}
+
+renderTranscript();
+updateSubtitle();
+
+$("audioMessage").textContent=
+"Transcription finished. Verify the words "+
+"against the original audio.";
+
+}catch(e){
+console.error(e);
+
+if(job===generation){
+$("audioMessage").textContent=
+"Transcription unavailable. Safari may not "+
+"support this video's audio format, the model "+
+"download may have failed, or the clip may "+
+"require too much memory. Try a short MP4 "+
+"with audible speech.";
+}
+}finally{
+transcribing=false;
+$("transcribe").disabled=false;
 }
 };
 
-$("clear").onclick=clearEvents;
+$("copyTranscript").onclick=async()=>{
+if(!subtitles.length)return;
+
+const text=subtitles.map(s=>
+clock(s.start)+" "+s.text
+).join("\n");
+
+try{
+await navigator.clipboard.writeText(text);
+
+$("audioMessage").textContent=
+"Transcript copied.";
+}catch(e){
+$("audioMessage").textContent=
+"Clipboard access unavailable.";
+}
+};
 
 $("remove").onclick=()=>{
-v.pause();
-v.removeAttribute("src");
-v.load();
+generation++;
+video.pause();
 
-if(videoURL)URL.revokeObjectURL(videoURL);
-videoURL=null;
+file=null;
 
-$("controls").style.display="none";
-$("empty").style.display="block";
-$("filename").textContent="No video selected";
-$("message").textContent="";
-$("status").textContent=detector?
-"● ONLINE":"● LOADING";
+video.removeAttribute("src");
+video.load();
 
+if(url)URL.revokeObjectURL(url);
+url=null;
+
+points=null;
+previous=null;
+subtitles=[];
 history=[];
-drawGraph();
+
+ctx.clearRect(0,0,screen.width,screen.height);
+
+screen.width=720;
+screen.height=480;
+
+$("placeholder").style.display="block";
+$("controls").style.display="none";
+$("filename").textContent="No video selected";
+$("resolution").textContent="HD";
+$("message").textContent="";
+$("audioMessage").textContent="";
+$("transcript").textContent=
+"No transcript generated.";
+
+$("subtitle").style.display="none";
+
+$("status").textContent=
+detector?"● ONLINE":
+modelFailed?"● OFFLINE":"● LOADING";
+
 clearEvents();
-reset("AWAITING VIDEO");
+graphDraw();
+resetView();
+resetAudio();
+resetTracking("AWAITING VIDEO");
 };
 
-window.addEventListener("resize",sizeCanvas);
+document.querySelectorAll("[data-target]")
+.forEach(button=>{
+button.onclick=()=>{
+$(button.dataset.target).scrollIntoView({
+behavior:"smooth",
+block:"start"
+});
+};
+});
 
-if(window.ResizeObserver){
-new ResizeObserver(sizeCanvas).observe(v);
-}
-
-async function init(){
+async function initialize(){
 try{
 const {
 FaceLandmarker,
@@ -1036,29 +2158,36 @@ modelAssetPath:
 "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task",
 delegate:"CPU"
 },
-runningMode:"VIDEO",
-numFaces:1,
+runningMode:"IMAGE",
+numFaces:3,
 outputFaceBlendshapes:true,
-minFaceDetectionConfidence:0.5,
-minTrackingConfidence:0.5
+minFaceDetectionConfidence:.45,
+minFacePresenceConfidence:.45
 });
 
-$("status").textContent=v.paused?
-"● ONLINE":"● LIVE";
-
-requestAnimationFrame(loop);
+$("status").textContent="● ONLINE";
+lastAnalyzed=-1;
+dirty=true;
 
 }catch(e){
 console.error(e);
 modelFailed=true;
+
 $("status").textContent="● OFFLINE";
+
 $("message").textContent=
-"Could not load AI model. Check your internet connection and refresh Safari.";
+"Facial tracking model failed to load. "+
+"Check your internet and refresh Safari. "+
+"Video playback and manual zoom remain available.";
 }
 }
 
-drawGraph();
-init();
+applyView();
+graphDraw();
+requestAnimationFrame(loop);
+initialize();
+
 </script>
+
 </body>
 </html>
