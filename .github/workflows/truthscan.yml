@@ -1,0 +1,1517 @@
+name: TruthScan 4.2 - Mobile Speech Engine
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: truthscan-pages
+  cancel-in-progress: true
+
+jobs:
+
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Load TruthScan website
+        uses: actions/checkout@v4
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Prepare Emscripten WebAssembly compiler
+        uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: 3.1.74
+
+      - name: Prepare build folders
+        run: |
+          mkdir -p public
+          mkdir -p speech-build
+
+          cp index.html public/index.html
+
+      - name: Download Whisper.cpp source
+        run: |
+          git clone \
+            --depth 1 \
+            --branch v1.7.5 \
+            https://github.com/ggerganov/whisper.cpp.git \
+            speech-build/whisper
+
+      - name: Create lightweight Whisper interface
+        run: |
+          cat > speech-build/interface.cpp <<'EOF'
+
+          #include <emscripten/emscripten.h>
+          #include <cstdlib>
+          #include <cstddef>
+          #include <cstdint>
+          #include "whisper.h"
+
+          static whisper_context * context = nullptr;
+
+          extern "C" {
+
+            EMSCRIPTEN_KEEPALIVE
+            int ts_initialize(
+              unsigned char * data,
+              int size
+            ){
+
+              if(!data || size <= 0){
+                return -1;
+              }
+
+              if(context){
+                whisper_free(context);
+                context = nullptr;
+              }
+
+              auto params =
+                whisper_context_default_params();
+
+              params.use_gpu = false;
+
+              context =
+                whisper_init_from_buffer_with_params(
+                  data,
+                  static_cast<size_t>(size),
+                  params
+                );
+
+              return context ? 1 : 0;
+
+            }
+
+            EMSCRIPTEN_KEEPALIVE
+            int ts_transcribe(
+              float * samples,
+              int count
+            ){
+
+              if(!context || !samples || count <= 0){
+                return -1;
+              }
+
+              auto params =
+                whisper_full_default_params(
+                  WHISPER_SAMPLING_GREEDY
+                );
+
+              params.n_threads = 1;
+
+              params.language = "en";
+
+              params.translate = false;
+
+              params.print_progress = false;
+
+              params.print_realtime = false;
+
+              params.print_timestamps = false;
+
+              params.print_special = false;
+
+              params.no_context = true;
+
+              params.no_timestamps = false;
+
+              params.single_segment = false;
+
+              params.token_timestamps = false;
+
+              params.suppress_blank = true;
+
+              params.temperature = 0.0f;
+
+              params.temperature_inc = 0.0f;
+
+              params.greedy.best_of = 1;
+
+              return whisper_full(
+                context,
+                params,
+                samples,
+                count
+              );
+
+            }
+
+            EMSCRIPTEN_KEEPALIVE
+            int ts_segment_count(){
+
+              if(!context){
+                return 0;
+              }
+
+              return whisper_full_n_segments(
+                context
+              );
+
+            }
+
+            EMSCRIPTEN_KEEPALIVE
+            const char * ts_segment_text(int index){
+
+              if(!context){
+                return "";
+              }
+
+              return whisper_full_get_segment_text(
+                context,
+                index
+              );
+
+            }
+
+            EMSCRIPTEN_KEEPALIVE
+            double ts_segment_start(int index){
+
+              if(!context){
+                return 0;
+              }
+
+              return
+                whisper_full_get_segment_t0(
+                  context,
+                  index
+                ) / 100.0;
+
+            }
+
+            EMSCRIPTEN_KEEPALIVE
+            double ts_segment_end(int index){
+
+              if(!context){
+                return 0;
+              }
+
+              return
+                whisper_full_get_segment_t1(
+                  context,
+                  index
+                ) / 100.0;
+
+            }
+
+            EMSCRIPTEN_KEEPALIVE
+            void ts_release(){
+
+              if(context){
+
+                whisper_free(context);
+
+                context = nullptr;
+
+              }
+
+            }
+
+          }
+
+          EOF
+
+      - name: Configure single-threaded Whisper build
+        run: |
+          cat > speech-build/CMakeLists.txt <<'EOF'
+
+          cmake_minimum_required(VERSION 3.16)
+
+          project(
+            TruthScanSpeech
+            LANGUAGES C CXX
+          )
+
+          set(CMAKE_CXX_STANDARD 17)
+
+          set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+          set(
+            BUILD_SHARED_LIBS OFF
+            CACHE BOOL "" FORCE
+          )
+
+          set(
+            WHISPER_BUILD_TESTS OFF
+            CACHE BOOL "" FORCE
+          )
+
+          set(
+            WHISPER_BUILD_EXAMPLES OFF
+            CACHE BOOL "" FORCE
+          )
+
+          set(
+            WHISPER_BUILD_SERVER OFF
+            CACHE BOOL "" FORCE
+          )
+
+          set(
+            GGML_BUILD_TESTS OFF
+            CACHE BOOL "" FORCE
+          )
+
+          set(
+            GGML_BUILD_EXAMPLES OFF
+            CACHE BOOL "" FORCE
+          )
+
+          set(
+            GGML_NATIVE OFF
+            CACHE BOOL "" FORCE
+          )
+
+          set(
+            GGML_OPENMP OFF
+            CACHE BOOL "" FORCE
+          )
+
+          set(
+            GGML_BLAS OFF
+            CACHE BOOL "" FORCE
+          )
+
+          set(
+            GGML_METAL OFF
+            CACHE BOOL "" FORCE
+          )
+
+          set(
+            GGML_CUDA OFF
+            CACHE BOOL "" FORCE
+          )
+
+          add_compile_options(
+            -O3
+            -msimd128
+          )
+
+          add_subdirectory(whisper)
+
+          add_executable(
+            truthscan
+            interface.cpp
+          )
+
+          target_link_libraries(
+            truthscan
+            PRIVATE
+            whisper
+          )
+
+          target_include_directories(
+            truthscan
+            PRIVATE
+            ${CMAKE_CURRENT_SOURCE_DIR}/whisper/include
+          )
+
+          set_target_properties(
+            truthscan
+            PROPERTIES
+              OUTPUT_NAME "speech-engine"
+              SUFFIX ".js"
+              RUNTIME_OUTPUT_DIRECTORY
+              "${CMAKE_BINARY_DIR}/output"
+          )
+
+          target_link_options(
+            truthscan
+            PRIVATE
+
+            -O3
+            -msimd128
+
+            --no-entry
+
+            -sMODULARIZE=1
+
+            -sEXPORT_NAME=createTruthScanSpeech
+
+            -sENVIRONMENT=worker
+
+            -sALLOW_MEMORY_GROWTH=1
+
+            -sINITIAL_MEMORY=67108864
+
+            -sMAXIMUM_MEMORY=1073741824
+
+            -sSTACK_SIZE=8388608
+
+            -sNO_EXIT_RUNTIME=1
+
+            "-sEXPORTED_FUNCTIONS=['_malloc','_free']"
+
+            "-sEXPORTED_RUNTIME_METHODS=['UTF8ToString']"
+          )
+
+          EOF
+
+      - name: Remove upstream multithreaded build flags
+        run: |
+          python3 <<'PY'
+
+          from pathlib import Path
+
+          root = Path("speech-build/whisper")
+
+          for path in root.rglob("CMakeLists.txt"):
+
+              text = path.read_text()
+
+              updated = text.replace(
+                  "-pthread",
+                  ""
+              )
+
+              updated = updated.replace(
+                  "-sUSE_PTHREADS=1",
+                  ""
+              )
+
+              if updated != text:
+                  path.write_text(updated)
+
+          PY
+
+      - name: Compile mobile speech engine
+        run: |
+          emcmake cmake \
+            -S speech-build \
+            -B speech-build/build \
+            -DCMAKE_BUILD_TYPE=Release
+
+          cmake \
+            --build speech-build/build \
+            --target truthscan \
+            --parallel 2
+
+          cp \
+            speech-build/build/output/speech-engine.js \
+            public/speech-engine.js
+
+          cp \
+            speech-build/build/output/speech-engine.wasm \
+            public/speech-engine.wasm
+
+      - name: Download quantized English speech model
+        run: |
+          curl \
+            --fail \
+            --location \
+            --retry 4 \
+            --retry-delay 5 \
+            "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-tiny.en-q5_1.bin" \
+            --output public/whisper-tiny-en.bin
+
+          python3 <<'PY'
+
+          from pathlib import Path
+
+          model = Path(
+              "public/whisper-tiny-en.bin"
+          )
+
+          size = model.stat().st_size
+
+          print(
+              "Whisper model size:",
+              round(size / 1024 / 1024, 2),
+              "MB"
+          )
+
+          if size < 10_000_000:
+              raise RuntimeError(
+                  "Downloaded model is incomplete."
+              )
+
+          PY
+
+          cp \
+            speech-build/whisper/LICENSE \
+            public/WHISPER-LICENSE.txt
+
+      - name: Create isolated speech worker
+        run: |
+          cat > public/speech-worker.js <<'EOF'
+
+          /*
+            TRUTHSCAN 4.2
+            Isolated Whisper.cpp worker
+          */
+
+          let engine = null;
+
+          function send(type,data={}){
+
+            self.postMessage({
+              type,
+              ...data
+            });
+
+          }
+
+          function stage(id,title,detail){
+
+            send("stage",{
+              id,
+              title,
+              detail
+            });
+
+          }
+
+          function pause(ms){
+
+            return new Promise(
+              resolve=>setTimeout(resolve,ms)
+            );
+
+          }
+
+          async function loadModel(){
+
+            stage(
+              "model_request",
+              "Loading speech model",
+              "Requesting quantized English model…"
+            );
+
+            const response = await fetch(
+              "./whisper-tiny-en.bin"
+            );
+
+            if(!response.ok){
+
+              throw new Error(
+                "Model download failed: HTTP "+
+                response.status
+              );
+
+            }
+
+            const total = Number(
+              response.headers.get(
+                "Content-Length"
+              )
+            );
+
+            if(
+              !response.body ||
+              !Number.isFinite(total) ||
+              total<=0
+            ){
+
+              const data =
+                new Uint8Array(
+                  await response.arrayBuffer()
+                );
+
+              const pointer =
+                engine._malloc(data.length);
+
+              if(!pointer){
+
+                throw new Error(
+                  "Not enough memory for speech model."
+                );
+
+              }
+
+              engine.HEAPU8.set(
+                data,
+                pointer
+              );
+
+              return {
+                pointer,
+                size:data.length
+              };
+
+            }
+
+            const pointer =
+              engine._malloc(total);
+
+            if(!pointer){
+
+              throw new Error(
+                "Could not allocate model memory."
+              );
+
+            }
+
+            const reader =
+              response.body.getReader();
+
+            let loaded = 0;
+
+            let lastUpdate = 0;
+
+            try{
+
+              while(true){
+
+                const result =
+                  await reader.read();
+
+                if(result.done) break;
+
+                const chunk = result.value;
+
+                if(loaded+chunk.length>total){
+
+                  throw new Error(
+                    "Unexpected model size."
+                  );
+
+                }
+
+                engine.HEAPU8.set(
+                  chunk,
+                  pointer+loaded
+                );
+
+                loaded+=chunk.length;
+
+                const now = performance.now();
+
+                if(now-lastUpdate>150){
+
+                  lastUpdate = now;
+
+                  send("progress",{
+
+                    value:loaded/total*100,
+
+                    loaded,
+
+                    total
+
+                  });
+
+                }
+
+              }
+
+              if(loaded!==total){
+
+                throw new Error(
+                  "Incomplete model download."
+                );
+
+              }
+
+              send("progress",{
+                value:100,
+                loaded,
+                total
+              });
+
+              return {
+                pointer,
+                size:loaded
+              };
+
+            }catch(error){
+
+              engine._free(pointer);
+
+              throw error;
+
+            }
+
+          }
+
+          self.onmessage = async event=>{
+
+            let modelPointer = 0;
+
+            let audioPointer = 0;
+
+            try{
+
+              const samples = event.data;
+
+              if(
+                !(samples instanceof Float32Array)
+              ){
+
+                throw new Error(
+                  "Invalid audio sample format."
+                );
+
+              }
+
+              stage(
+
+                "wasm_script",
+
+                "Preparing AI engine",
+
+                "Loading native speech components…"
+
+              );
+
+              importScripts(
+                "./speech-engine.js"
+              );
+
+              stage(
+
+                "wasm_initialization",
+
+                "Initializing WebAssembly",
+
+                "Preparing single-threaded AI runtime…"
+
+              );
+
+              engine = await createTruthScanSpeech({
+
+                locateFile:name=>
+                  new URL(
+                    name,
+                    self.location.href
+                  ).href,
+
+                print:()=>{},
+
+                printErr:text=>{
+                  console.log(text);
+                },
+
+                onAbort:reason=>{
+
+                  send("error",{
+
+                    error:
+                      "WebAssembly aborted: "+
+                      String(reason)
+
+                  });
+
+                }
+
+              });
+
+              const model = await loadModel();
+
+              modelPointer = model.pointer;
+
+              stage(
+
+                "model_initialization",
+
+                "Initializing Whisper",
+
+                "Preparing the English speech model…"
+
+              );
+
+              await pause(150);
+
+              const initialized =
+                engine._ts_initialize(
+                  modelPointer,
+                  model.size
+                );
+
+              engine._free(modelPointer);
+
+              modelPointer = 0;
+
+              if(initialized!==1){
+
+                throw new Error(
+                  "Whisper model initialization failed."
+                );
+
+              }
+
+              stage(
+
+                "audio_allocation",
+
+                "Preparing audio",
+
+                "Allocating audio processing memory…"
+
+              );
+
+              await pause(100);
+
+              audioPointer =
+                engine._malloc(
+                  samples.byteLength
+                );
+
+              if(!audioPointer){
+
+                throw new Error(
+                  "Not enough audio processing memory."
+                );
+
+              }
+
+              engine.HEAPF32.set(
+                samples,
+                audioPointer/4
+              );
+
+              stage(
+
+                "speech_inference",
+
+                "Listening…",
+
+                "Recognizing English speech locally. "+
+                "Keep Safari open."
+
+              );
+
+              await pause(150);
+
+              const status =
+                engine._ts_transcribe(
+                  audioPointer,
+                  samples.length
+                );
+
+              engine._free(audioPointer);
+
+              audioPointer = 0;
+
+              if(status!==0){
+
+                throw new Error(
+                  "Whisper inference failed: "+
+                  status
+                );
+
+              }
+
+              stage(
+
+                "subtitle_generation",
+
+                "Synchronizing subtitles",
+
+                "Reading detected speech timestamps…"
+
+              );
+
+              const count =
+                engine._ts_segment_count();
+
+              const chunks = [];
+
+              for(let i=0;i<count;i++){
+
+                const pointer =
+                  engine._ts_segment_text(i);
+
+                const text =
+                  engine.UTF8ToString(
+                    pointer
+                  ).trim();
+
+                const start =
+                  engine._ts_segment_start(i);
+
+                const end =
+                  engine._ts_segment_end(i);
+
+                if(
+                  !text ||
+                  !Number.isFinite(start) ||
+                  !Number.isFinite(end) ||
+                  end<=start
+                ){
+
+                  continue;
+
+                }
+
+                chunks.push({
+
+                  text,
+
+                  timestamp:[
+                    start,
+                    end
+                  ]
+
+                });
+
+              }
+
+              stage(
+
+                "speech_cleanup",
+
+                "Finishing transcription",
+
+                "Releasing speech model memory…"
+
+              );
+
+              engine._ts_release();
+
+              send("result",{
+
+                result:{
+
+                  text:chunks.map(
+                    item=>item.text
+                  ).join(" "),
+
+                  chunks
+
+                }
+
+              });
+
+            }catch(error){
+
+              send("error",{
+
+                error:String(
+                  error?.message||
+                  error
+                )
+
+              });
+
+            }finally{
+
+              if(engine){
+
+                try{
+
+                  if(modelPointer){
+
+                    engine._free(
+                      modelPointer
+                    );
+
+                  }
+
+                  if(audioPointer){
+
+                    engine._free(
+                      audioPointer
+                    );
+
+                  }
+
+                  engine._ts_release();
+
+                }catch{}
+
+              }
+
+            }
+
+          };
+
+          EOF
+
+      - name: Create replacement transcription controller
+        run: |
+          cat > speech-build/replacement.js <<'EOF'
+
+          /* ==================================================
+             TRUTHSCAN 4.2
+             WHISPER.CPP CONTROLLER
+             ================================================== */
+
+          function diagnosticStage(id,description){
+
+            safeWrite(
+              "truthscan_last_stage_v42",
+              JSON.stringify({
+
+                id,
+
+                description,
+
+                time:new Date().toISOString(),
+
+                duration:
+                  Number(video.duration)||0,
+
+                fileSizeMB:file?
+                  Number(
+                    (
+                      file.size/1024/1024
+                    ).toFixed(2)
+                  ):0
+
+              })
+            );
+
+          }
+
+          function clearSpeechDiagnostic(){
+
+            safeRemove(
+              "truthscan_last_stage_v42"
+            );
+
+          }
+
+          async function recognizeAudio(samples,job){
+
+            let worker = null;
+
+            let timeout = null;
+
+            diagnosticStage(
+
+              "worker_creation",
+
+              "Creating isolated speech worker"
+
+            );
+
+            try{
+
+              return await new Promise(
+                (resolve,reject)=>{
+
+                  speechReject = reject;
+
+                  worker = new Worker(
+
+                    new URL(
+                      "./speech-worker.js",
+                      document.baseURI
+                    )
+
+                  );
+
+                  speechWorker = worker;
+
+                  timeout = setTimeout(()=>{
+
+                    reject(new Error(
+
+                      "Speech recognition timed out. "+
+                      "Close unnecessary tabs and "+
+                      "try again."
+
+                    ));
+
+                  },12*60*1000);
+
+                  worker.onerror = event=>{
+
+                    reject(new Error(
+
+                      event.message||
+
+                      "Speech engine failed to start."
+
+                    ));
+
+                  };
+
+                  worker.onmessage = event=>{
+
+                    if(job!==speechJob) return;
+
+                    const message = event.data;
+
+                    if(message.type==="stage"){
+
+                      diagnosticStage(
+
+                        message.id,
+
+                        message.title
+
+                      );
+
+                      processing(
+
+                        message.title,
+
+                        message.detail
+
+                      );
+
+                      if(
+                        message.id===
+                        "speech_inference"
+                      ){
+
+                        setRing(
+                          "WHISPER",
+                          "AI",
+                          "TRANSCRIBING"
+                        );
+
+                        tracking(
+                          "Listening...",
+                          "RECOGNIZING SPEECH"
+                        );
+
+                      }else if(
+
+                        message.id===
+                        "subtitle_generation"
+
+                      ){
+
+                        setRing(
+                          "SPEECH",
+                          "AI",
+                          "FINALIZING"
+                        );
+
+                        tracking(
+                          "Finalizing...",
+                          "SYNCHRONIZING"
+                        );
+
+                      }else if(
+
+                        message.id===
+                        "speech_cleanup"
+
+                      ){
+
+                        setRing(
+                          "SPEECH",
+                          100,
+                          "COMPLETE"
+                        );
+
+                        tracking(
+                          "Finishing...",
+                          "RELEASING MEMORY"
+                        );
+
+                      }else{
+
+                        setRing(
+                          "SPEECH",
+                          "AI",
+                          "INITIALIZING"
+                        );
+
+                        tracking(
+                          "Preparing...",
+                          "LOCAL SPEECH ENGINE"
+                        );
+
+                      }
+
+                    }else if(
+
+                      message.type==="progress"
+
+                    ){
+
+                      const percent = clamp(
+                        Number(message.value)||0,
+                        0,
+                        100
+                      );
+
+                      const loaded = (
+                        message.loaded/
+                        1024/1024
+                      ).toFixed(1);
+
+                      const total = (
+                        message.total/
+                        1024/1024
+                      ).toFixed(1);
+
+                      setRing(
+
+                        "WHISPER",
+
+                        percent,
+
+                        "DOWNLOADING"
+
+                      );
+
+                      tracking(
+
+                        "Loading AI...",
+
+                        "ENGLISH MODEL"
+
+                      );
+
+                      processing(
+
+                        "Loading speech model",
+
+                        loaded+
+                        " MB / "+
+                        total+
+                        " MB",
+
+                        percent
+
+                      );
+
+                    }else if(
+
+                      message.type==="result"
+
+                    ){
+
+                      clearSpeechDiagnostic();
+
+                      resolve(
+                        message.result
+                      );
+
+                    }else if(
+
+                      message.type==="error"
+
+                    ){
+
+                      reject(
+                        new Error(
+                          message.error
+                        )
+                      );
+
+                    }
+
+                  };
+
+                  worker.postMessage(
+
+                    samples,
+
+                    [samples.buffer]
+
+                  );
+
+                }
+              );
+
+            }finally{
+
+              clearTimeout(timeout);
+
+              worker?.terminate();
+
+              if(speechWorker===worker){
+
+                speechWorker = null;
+
+                speechReject = null;
+
+              }
+
+            }
+
+          }
+
+          EOF
+
+      - name: Upgrade existing TruthScan interface
+        run: |
+          python3 <<'PY'
+
+          from pathlib import Path
+
+          import re
+
+          path = Path("public/index.html")
+
+          html = path.read_text()
+
+          replacement = Path(
+              "speech-build/replacement.js"
+          ).read_text()
+
+          start = html.find(
+              "async function recognizeAudio("
+          )
+
+          end = html.find(
+              "function groupSpeech(",
+              start
+          )
+
+          if start < 0 or end < 0:
+
+              raise RuntimeError(
+                  "TruthScan 4.1 speech controller "
+                  "was not found in index.html."
+              )
+
+          html = (
+              html[:start]
+              +replacement
+              +"\n\n"
+              +html[end:]
+          )
+
+          html = html.replace(
+              "TruthScan 4.1",
+              "TruthScan 4.2"
+          )
+
+          html = html.replace(
+              "TRUTHSCAN 4.1",
+              "TRUTHSCAN 4.2"
+          )
+
+          html = html.replace(
+              '<div class="version">4.1</div>',
+              '<div class="version">4.2</div>'
+          )
+
+          html = html.replace(
+
+              "Speech recognition runs locally using Whisper.",
+
+              "Whisper.cpp Q5 speech recognition "
+              "runs locally in an isolated worker."
+
+          )
+
+          html = html.replace(
+
+              "safeWrite(CRASH_KEY,\"active\");",
+
+              """
+              safeWrite(CRASH_KEY,"active");
+
+              diagnosticStage(
+                "speech_started",
+                "Starting local transcription"
+              );
+              """
+
+          )
+
+          html = html.replace(
+
+              "samples = await extractAudio(blob,job);",
+
+              """
+              diagnosticStage(
+                "audio_extraction",
+                "Extracting original audio"
+              );
+
+              samples = await extractAudio(blob,job);
+              """
+
+          )
+
+          html = html.replace(
+
+              "await releaseVision();",
+
+              """
+              diagnosticStage(
+                "vision_cleanup",
+                "Releasing facial tracking model"
+              );
+
+              await releaseVision();
+              """
+
+          )
+
+          recovery_marker = (
+              "syncAuto(autoTranscribe);"
+          )
+
+          diagnostics = """
+
+          /* TRUTHSCAN 4.2 RECOVERY INFORMATION */
+
+          try{
+
+            const previous = JSON.parse(
+
+              safeRead(
+                "truthscan_last_stage_v42"
+              )||"null"
+
+            );
+
+            if(
+              previous&&
+              $("landingError").textContent.trim()
+            ){
+
+              $("landingError").textContent +=
+
+                "\\n\\nLast recorded stage: "+
+
+                previous.description+
+
+                "\\nVideo duration: "+
+
+                Number(
+                  previous.duration
+                ).toFixed(1)+
+
+                " seconds"+
+
+                "\\nRecording size: "+
+
+                previous.fileSizeMB+
+
+                " MB";
+
+              $("landingError").style.whiteSpace =
+                "pre-line";
+
+            }
+
+          }catch{}
+
+          """
+
+          if recovery_marker not in html:
+
+              raise RuntimeError(
+                  "Recovery settings were not found."
+              )
+
+          html = html.replace(
+
+              recovery_marker,
+
+              recovery_marker+
+              "\n"+
+              diagnostics,
+
+              1
+
+          )
+
+          html = html.replace(
+
+              "if(now-lastArt>=250)",
+
+              "if(now-lastArt>=700)"
+
+          )
+
+          html = html.replace(
+
+              "transcribing?8:mobile?16:24",
+
+              "transcribing?4:mobile?16:24"
+
+          )
+
+          html = html.replace(
+
+              "await wait(450);",
+
+              "await wait(900);"
+
+          )
+
+          path.write_text(html)
+
+          print(
+              "TruthScan 4.2 interface generated."
+          )
+
+          if "@huggingface/transformers" in html:
+
+              raise RuntimeError(
+                  "Old ONNX engine was not fully removed."
+              )
+
+          PY
+
+      - name: Validate generated JavaScript
+        run: |
+          python3 <<'PY'
+
+          from pathlib import Path
+
+          import re
+
+          html = Path(
+              "public/index.html"
+          ).read_text()
+
+          script = re.search(
+              r'<script type="module">(.*?)</script>',
+              html,
+              re.S
+          )
+
+          if not script:
+
+              raise RuntimeError(
+                  "Application script not found."
+              )
+
+          Path(
+              "speech-build/check.mjs"
+          ).write_text(
+              script.group(1)
+          )
+
+          PY
+
+          node --check speech-build/check.mjs
+
+          node --check public/speech-worker.js
+
+          node --check public/speech-engine.js
+
+          test -s public/index.html
+
+          test -s public/speech-engine.wasm
+
+          test -s public/whisper-tiny-en.bin
+
+          echo "TruthScan 4.2 build files:"
+
+          ls -lh public/
+
+      - name: Upload website
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy:
+
+    needs: build
+
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+
+      - name: Deploy TruthScan 4.2
+        id: deployment
+        uses: actions/deploy-pages@v4
