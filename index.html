@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06090f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TruthScan">
+<meta name="apple-mobile-web-app-status-bar-style"
+content="black-translucent">
+
+<title>TruthScan AI</title>
+
+<style>
+*{
+box-sizing:border-box;
+-webkit-tap-highlight-color:transparent;
+}
+:root{
+--green:#00efae;
+--red:#ff4764;
+--yellow:#ffbd47;
+--muted:#8796ac;
+--card:#101722;
+--border:#202c3c;
+}
+body{
+margin:0;
+background:#06090f;
+background-image:radial-gradient(
+ellipse at top,#10232a 0,transparent 420px);
+color:#f2f6ff;
+font-family:-apple-system,BlinkMacSystemFont,
+"SF Pro Display",Arial,sans-serif;
+min-height:100vh;
+}
+main{
+max-width:600px;
+margin:auto;
+padding:calc(18px + env(safe-area-inset-top))
+16px calc(35px + env(safe-area-inset-bottom));
+}
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:28px;
+}
+.logo{
+font-size:23px;
+font-weight:900;
+letter-spacing:-1px;
+}
+.logo span{color:var(--green)}
+.small{
+font-size:10px;
+color:var(--muted);
+letter-spacing:2px;
+margin-top:5px;
+}
+#status{
+border:1px solid #00efae33;
+background:#00efae0d;
+padding:9px 12px;
+border-radius:30px;
+font-size:10px;
+font-weight:700;
+color:var(--green);
+}
+.card{
+background:linear-gradient(140deg,#131c29,#0b111b);
+border:1px solid var(--border);
+border-radius:24px;
+padding:16px;
+margin-bottom:16px;
+box-shadow:0 12px 35px #0002;
+}
+.title{
+font-size:11px;
+letter-spacing:2px;
+color:var(--muted);
+font-weight:700;
+margin:3px 0 17px;
+}
+#viewer{
+position:relative;
+overflow:hidden;
+background:#03070b;
+border-radius:17px;
+min-height:230px;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+#media{
+position:relative;
+width:100%;
+}
+video{
+display:block;
+width:100%;
+max-height:55vh;
+object-fit:contain;
+}
+#mesh{
+position:absolute;
+pointer-events:none;
+z-index:2;
+}
+#empty{
+position:absolute;
+text-align:center;
+color:var(--muted);
+font-size:13px;
+padding:15px;
+}
+#empty b{
+color:white;
+display:block;
+font-size:19px;
+margin:15px;
+}
+.scanicon{
+color:var(--green);
+font-size:55px;
+text-shadow:0 0 25px #00efae55;
+}
+#alert{
+display:none;
+position:absolute;
+top:14px;
+left:10px;
+right:10px;
+padding:13px;
+border-radius:13px;
+background:#ed3048ef;
+box-shadow:0 0 30px #ff355533;
+text-align:center;
+font-size:12px;
+font-weight:800;
+z-index:5;
+pointer-events:none;
+animation:appear .25s ease;
+}
+@keyframes appear{
+from{opacity:0;transform:translateY(-12px)}
+to{opacity:1;transform:translateY(0)}
+}
+#tracking{
+position:absolute;
+bottom:12px;
+left:12px;
+font-size:10px;
+color:var(--green);
+padding:7px 10px;
+background:#000a;
+border-radius:8px;
+z-index:4;
+pointer-events:none;
+}
+.buttons{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+margin-top:14px;
+}
+button,.button{
+border:0;
+border-radius:15px;
+padding:15px 8px;
+font-size:14px;
+font-weight:700;
+text-align:center;
+font-family:inherit;
+cursor:pointer;
+background:#1c293b;
+color:white;
+touch-action:manipulation;
+}
+button:active,.button:active{
+transform:scale(.97);
+}
+.primary{
+background:var(--green);
+color:#031e16;
+}
+input[type=file]{display:none}
+#filename{
+color:var(--muted);
+font-size:11px;
+text-align:center;
+margin-top:12px;
+overflow-wrap:anywhere;
+}
+#controls{
+display:none;
+margin-top:15px;
+}
+#seek{
+width:100%;
+accent-color:var(--green);
+height:24px;
+margin:0;
+}
+.times{
+display:flex;
+justify-content:space-between;
+font-size:11px;
+color:var(--muted);
+font-variant-numeric:tabular-nums;
+}
+.transport{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:12px;
+margin-top:13px;
+}
+.transport button{
+min-width:48px;
+padding:12px;
+border-radius:14px;
+}
+#play{
+background:var(--green);
+color:#031e16;
+width:68px;
+font-size:18px;
+}
+#speed{
+font-size:12px;
+}
+.ring{
+--n:0;
+--c:var(--green);
+width:192px;
+height:192px;
+border-radius:50%;
+margin:12px auto;
+display:flex;
+align-items:center;
+justify-content:center;
+background:conic-gradient(
+var(--c) calc(var(--n) * 1%),
+#233041 0);
+box-shadow:0 0 40px #00efae09;
+}
+.inner{
+width:174px;
+height:174px;
+background:#0d1520;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+}
+#score{
+font-size:52px;
+font-weight:800;
+letter-spacing:-3px;
+font-variant-numeric:tabular-nums;
+color:var(--green);
+}
+.caption{
+font-size:10px;
+color:var(--muted);
+letter-spacing:2px;
+margin-top:5px;
+}
+#verdict{
+text-align:center;
+color:var(--green);
+font-weight:700;
+font-size:13px;
+letter-spacing:1px;
+padding:13px;
+margin:18px 0;
+background:#ffffff05;
+border-radius:14px;
+border:1px solid #ffffff0c;
+}
+.metric{margin:19px 0}
+.row{
+display:flex;
+justify-content:space-between;
+align-items:center;
+font-size:13px;
+margin-bottom:9px;
+}
+.row span:last-child{
+font-weight:700;
+font-variant-numeric:tabular-nums;
+}
+.track{
+height:7px;
+background:#202d40;
+border-radius:10px;
+overflow:hidden;
+}
+.fill{
+height:100%;
+background:var(--green);
+width:0;
+border-radius:10px;
+transition:width .15s linear;
+}
+#graph{
+width:100%;
+height:105px;
+display:block;
+background:#080f18;
+border-radius:14px;
+}
+#events{
+max-height:270px;
+overflow:auto;
+font-size:13px;
+color:var(--muted);
+}
+.event{
+width:100%;
+background:#ffffff04;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:7px;
+margin-bottom:8px;
+text-align:left;
+font-size:12px;
+}
+.event strong{color:var(--red)}
+.event time{color:var(--green)}
+.note{
+font-size:11px;
+color:var(--muted);
+line-height:1.7;
+text-align:center;
+margin-top:17px;
+}
+.setting{
+display:flex;
+justify-content:space-between;
+align-items:center;
+font-size:14px;
+padding:10px 0;
+}
+input[type=checkbox]{
+accent-color:var(--green);
+width:23px;
+height:23px;
+}
+#message{
+font-size:12px;
+line-height:1.6;
+color:#ffbd47;
+text-align:center;
+margin-top:10px;
+}
+footer{
+text-align:center;
+font-size:10px;
+letter-spacing:2px;
+color:#536479;
+margin:25px 0 10px;
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<header>
+<div>
+<div class="logo">TRUTH<span>SCAN</span></div>
+<div class="small">FACIAL ANALYSIS AI</div>
+</div>
+<div id="status">● LOADING</div>
+</header>
+
+<section class="card">
+<div class="title">01 / VIDEO SCANNER</div>
+
+<div id="viewer">
+<div id="media">
+<video id="video" playsinline preload="metadata"></video>
+<canvas id="mesh"></canvas>
+</div>
+
+<div id="empty">
+<div class="scanicon">◎</div>
+<b>Start a new scan</b>
+Select a video or record one below.
+</div>
+
+<div id="alert">
+⚠ SIGNIFICANT FACIAL MOVEMENT
+</div>
+
+<div id="tracking">STANDBY</div>
+</div>
+
+<div id="controls">
+<input id="seek" type="range"
+min="0" max="100" value="0" step="0.1">
+
+<div class="times">
+<span id="current">00:00</span>
+<span id="duration">00:00</span>
+</div>
+
+<div class="transport">
+<button id="back">−5s</button>
+<button id="play">▶</button>
+<button id="forward">+5s</button>
+<button id="speed">1×</button>
+</div>
+</div>
+
+<div class="buttons">
+<label class="button primary" for="upload">
+↑ Upload Video
+</label>
+
+<label class="button" for="record">
+◉ Record
+</label>
+</div>
+
+<input type="file" id="upload" accept="video/*">
+<input type="file" id="record"
+accept="video/*" capture="user">
+
+<div id="filename">No video selected</div>
+<div id="message"></div>
+</section>
+
+<section class="card">
+<div class="title">02 / LIVE ANALYSIS</div>
+
+<div class="ring" id="ring">
+<div class="inner">
+<div id="score">--</div>
+<div class="caption">FACIAL ACTIVITY</div>
+</div>
+</div>
+
+<div id="verdict">AWAITING VIDEO</div>
+
+<div class="metric">
+<div class="row">
+<span>Lip movement</span>
+<span id="lipText">0%</span>
+</div>
+<div class="track">
+<div class="fill" id="lip"></div>
+</div>
+</div>
+
+<div class="metric">
+<div class="row">
+<span>Eye closure</span>
+<span id="eyeText">0%</span>
+</div>
+<div class="track">
+<div class="fill" id="eye"></div>
+</div>
+</div>
+
+<div class="metric">
+<div class="row">
+<span>Eyebrow movement</span>
+<span id="browText">0%</span>
+</div>
+<div class="track">
+<div class="fill" id="brow"></div>
+</div>
+</div>
+
+<div class="metric">
+<div class="row">
+<span>Expression change</span>
+<span id="faceText">0%</span>
+</div>
+<div class="track">
+<div class="fill" id="face"></div>
+</div>
+</div>
+
+<div class="note">
+Activity is measured from facial movements.
+It is not a probability of lying.
+</div>
+</section>
+
+<section class="card">
+<div class="title">03 / ACTIVITY SIGNAL</div>
+<canvas id="graph" width="700" height="200"></canvas>
+</section>
+
+<section class="card">
+<div class="title">04 / DETECTION TIMELINE</div>
+<div id="events">No significant movements recorded.</div>
+<div class="note">
+Tap a recorded event to replay that moment.
+</div>
+</section>
+
+<section class="card">
+<div class="title">05 / SCANNER SETTINGS</div>
+
+<label class="setting">
+Show facial tracking points
+<input type="checkbox" id="showMesh" checked>
+</label>
+
+<label class="setting">
+Movement alert popups
+<input type="checkbox" id="showAlerts" checked>
+</label>
+
+<div class="buttons">
+<button id="clear">Clear history</button>
+<button id="remove">Remove video</button>
+</div>
+</section>
+
+<div class="note">
+Your video is processed on your device.
+This app does not upload the selected video.
+The tracking software and model load from external servers.
+Facial expressions cannot establish honesty or deception.
+</div>
+
+<footer>TRUTHSCAN • MOBILE EDITION 1.0</footer>
+
+</main>
+
+<script type="module">
+const $=id=>document.getElementById(id);
+const v=$("video");
+const mesh=$("mesh");
+const mc=mesh.getContext("2d");
+const graph=$("graph");
+const gc=graph.getContext("2d");
+const sample=document.createElement("canvas");
+const sc=sample.getContext("2d");
+
+let detector=null;
+let videoURL=null;
+let old=null;
+let score=0;
+let history=[];
+let lastTime=-1;
+let lastModelTime=0;
+let lastAlert=-100;
+let lastFrame=0;
+let alertTimer;
+let eventCount=0;
+let speedIndex=0;
+let modelFailed=false;
+const speeds=[1,0.5,0.25,1.5];
+const clamp=n=>Math.max(0,Math.min(100,n));
+
+function clock(n){
+if(!Number.isFinite(n))return "00:00";
+return String(Math.floor(n/60)).padStart(2,"0")
++":"+String(Math.floor(n%60)).padStart(2,"0");
+}
+
+function metric(id,n){
+n=Math.round(clamp(n));
+$(id).style.width=n+"%";
+$(id+"Text").textContent=n+"%";
+$(id).style.background=n>=70?
+"#ff4764":n>=40?"#ffbd47":"#00efae";
+}
+
+function gauge(n){
+n=Math.round(clamp(n));
+const color=n>=70?"#ff4764":
+n>=40?"#ffbd47":"#00efae";
+$("ring").style.setProperty("--n",n);
+$("ring").style.setProperty("--c",color);
+$("score").textContent=n+"%";
+$("score").style.color=color;
+$("verdict").style.color=color;
+$("verdict").textContent=n>=70?
+"HIGH FACIAL ACTIVITY":n>=40?
+"MODERATE FACIAL ACTIVITY":
+"LOW FACIAL ACTIVITY";
+}
+
+function reset(label){
+old=null;
+lastTime=-1;
+lastAlert=-100;
+score=0;
+gauge(0);
+$("score").textContent="--";
+$("verdict").textContent=label;
+$("tracking").textContent="STANDBY";
+$("alert").style.display="none";
+clearTimeout(alertTimer);
+["lip","eye","brow","face"].forEach(
+id=>metric(id,0));
+mc.clearRect(0,0,mesh.width,mesh.height);
+}
+
+function drawGraph(){
+const w=graph.width;
+const h=graph.height;
+gc.clearRect(0,0,w,h);
+gc.lineWidth=1;
+gc.strokeStyle="#192b3a";
+
+for(let x=0;x<w;x+=35){
+gc.beginPath();
+gc.moveTo(x,0);
+gc.lineTo(x,h);
+gc.stroke();
+}
+
+for(let y=0;y<h;y+=40){
+gc.beginPath();
+gc.moveTo(0,y);
+gc.lineTo(w,y);
+gc.stroke();
+}
+
+if(history.length<2)return;
+
+gc.beginPath();
+history.forEach((value,i)=>{
+const x=i*w/119;
+const y=h-8-value*(h-16)/100;
+if(i===0)gc.moveTo(x,y);
+else gc.lineTo(x,y);
+});
+gc.lineWidth=4;
+gc.strokeStyle="#00efae";
+gc.shadowColor="#00efae";
+gc.shadowBlur=10;
+gc.stroke();
+gc.shadowBlur=0;
+}
+
+function clearEvents(){
+eventCount=0;
+$("events").textContent=
+"No significant movements recorded.";
+}
+
+function eventAt(time,n){
+if(eventCount===0)$("events").innerHTML="";
+eventCount++;
+
+const button=document.createElement("button");
+button.className="event";
+
+const stamp=document.createElement("time");
+stamp.textContent=clock(time);
+const title=document.createElement("span");
+title.textContent="Facial movement";
+const number=document.createElement("strong");
+number.textContent=Math.round(n)+"%";
+
+button.append(stamp,title,number);
+
+button.onclick=()=>{
+v.currentTime=Math.max(0,time-1.5);
+$("viewer").scrollIntoView({
+behavior:"smooth",block:"center"});
+v.play().catch(()=>{
+$("message").textContent="Tap play to resume.";
+});
+};
+
+$("events").prepend(button);
+
+while($("events").children.length>60){
+$("events").lastChild.remove();
+}
+
+if($("showAlerts").checked){
+$("alert").style.display="block";
+clearTimeout(alertTimer);
+alertTimer=setTimeout(()=>{
+$("alert").style.display="none";
+},2000);
+}
+}
+
+function sizeCanvas(){
+if(!v.videoWidth||!v.clientWidth)return;
+const f=Math.min(
+v.clientWidth/v.videoWidth,
+v.clientHeight/v.videoHeight);
+
+const w=v.videoWidth*f;
+const h=v.videoHeight*f;
+
+mesh.style.width=w+"px";
+mesh.style.height=h+"px";
+mesh.style.left=(v.clientWidth-w)/2+"px";
+mesh.style.top=(v.clientHeight-h)/2+"px";
+mesh.width=Math.round(w*2);
+mesh.height=Math.round(h*2);
+
+const s=Math.min(1,
+640/Math.max(v.videoWidth,v.videoHeight));
+sample.width=Math.max(1,
+Math.round(v.videoWidth*s));
+sample.height=Math.max(1,
+Math.round(v.videoHeight*s));
+}
+
+function drawFace(points){
+const w=mesh.width;
+const h=mesh.height;
+mc.clearRect(0,0,w,h);
+
+if(!$("showMesh").checked)return;
+
+mc.fillStyle="rgba(0,255,188,.62)";
+
+for(const p of points){
+mc.beginPath();
+mc.arc(p.x*w,p.y*h,1.6,0,Math.PI*2);
+mc.fill();
+}
+
+const lips=[61,185,40,39,37,0,267,
+269,270,409,291,375,321,405,314,
+17,84,181,91,146,61];
+
+mc.strokeStyle="#00efae";
+mc.lineWidth=2.5;
+mc.beginPath();
+
+lips.forEach((id,i)=>{
+const p=points[id];
+if(!p)return;
+if(i===0)mc.moveTo(p.x*w,p.y*h);
+else mc.lineTo(p.x*w,p.y*h);
+});
+mc.stroke();
+}
+
+function analyze(result,t){
+const points=result.faceLandmarks?.[0];
+const categories=
+result.faceBlendshapes?.[0]?.categories;
+
+if(!points||!categories){
+reset("NO FACE DETECTED");
+$("tracking").textContent="SEARCHING";
+return;
+}
+
+$("tracking").textContent="● FACE TRACKED";
+drawFace(points);
+
+const current={};
+categories.forEach(c=>{
+current[c.categoryName]=c.score;
+});
+
+if(!old||lastTime<0){
+old=current;
+lastTime=t;
+$("verdict").textContent="TRACKING FACE";
+return;
+}
+
+const dt=t-lastTime;
+if(dt<0.085)return;
+
+if(dt>0.6){
+old=current;
+lastTime=t;
+return;
+}
+
+function motion(names,factor){
+let sum=0;
+for(const name of names){
+sum+=Math.abs(
+(current[name]||0)-(old[name]||0));
+}
+return clamp(sum/names.length*
+factor*(0.1/dt));
+}
+
+const lip=motion([
+"jawOpen","mouthPucker",
+"mouthFunnel","mouthClose",
+"mouthSmileLeft","mouthSmileRight"
+],1400);
+
+const eye=clamp(
+((current.eyeBlinkLeft||0)+
+(current.eyeBlinkRight||0))*50);
+
+const blink=motion([
+"eyeBlinkLeft","eyeBlinkRight"
+],400);
+
+const brow=motion([
+"browInnerUp","browDownLeft",
+"browDownRight","browOuterUpLeft",
+"browOuterUpRight"
+],1750);
+
+const face=motion([
+"cheekSquintLeft","cheekSquintRight",
+"noseSneerLeft","noseSneerRight",
+"mouthSmileLeft","mouthSmileRight",
+"mouthFrownLeft","mouthFrownRight"
+],2000);
+
+// Display heuristics for movement intensity.
+const raw=clamp(
+lip*.35+brow*.20+face*.30+blink*.15);
+
+score=score*.4+raw*.6;
+
+metric("lip",lip);
+metric("eye",eye);
+metric("brow",brow);
+metric("face",face);
+gauge(score);
+
+history.push(score);
+if(history.length>120)history.shift();
+drawGraph();
+
+if(score>=70&&t-lastAlert>4){
+lastAlert=t;
+eventAt(t,score);
+}
+
+old=current;
+lastTime=t;
+}
+
+function loop(now){
+requestAnimationFrame(loop);
+
+if(!detector||v.paused||v.ended||
+v.seeking||v.readyState<2||
+!sample.width||now-lastFrame<80)return;
+
+lastFrame=now;
+
+try{
+sc.drawImage(v,0,0,
+sample.width,sample.height);
+
+lastModelTime=Math.max(
+performance.now(),lastModelTime+1);
+
+const result=detector.detectForVideo(
+sample,lastModelTime);
+
+analyze(result,v.currentTime);
+}catch(e){
+console.error(e);
+$("message").textContent=
+"Tracking interrupted. Try a shorter video or reload.";
+}
+}
+
+function loadFile(file){
+if(!file)return;
+
+v.pause();
+if(videoURL)URL.revokeObjectURL(videoURL);
+
+videoURL=URL.createObjectURL(file);
+v.src=videoURL;
+v.load();
+
+$("empty").style.display="none";
+$("controls").style.display="block";
+$("filename").textContent=file.name;
+$("message").textContent=modelFailed?
+"Tracking model unavailable. Refresh and try again.":"";
+
+speedIndex=0;
+$("speed").textContent="1×";
+history=[];
+drawGraph();
+clearEvents();
+reset("PRESS PLAY");
+}
+
+["upload","record"].forEach(id=>{
+$(id).onchange=e=>{
+loadFile(e.target.files[0]);
+e.target.value="";
+};
+});
+
+v.onloadedmetadata=()=>{
+$("duration").textContent=clock(v.duration);
+$("seek").max=Number.isFinite(v.duration)?
+v.duration:100;
+requestAnimationFrame(sizeCanvas);
+};
+
+v.ontimeupdate=()=>{
+$("current").textContent=clock(v.currentTime);
+$("seek").value=v.currentTime;
+};
+
+v.onplay=()=>{
+$("play").textContent="Ⅱ";
+if(detector)$("status").textContent="● LIVE";
+};
+
+v.onpause=()=>{
+$("play").textContent="▶";
+if(detector)$("status").textContent="● PAUSED";
+};
+
+v.onended=()=>{
+$("status").textContent="● COMPLETE";
+$("tracking").textContent="FINISHED";
+};
+
+v.onseeking=()=>{
+reset("REPOSITIONING");
+history=[];
+drawGraph();
+};
+
+v.onseeked=()=>{
+$("verdict").textContent=v.paused?
+"PRESS PLAY":"TRACKING FACE";
+};
+
+v.onerror=()=>{
+if(!videoURL)return;
+$("message").textContent=
+"Cannot play this video. Try a compatible MP4 or MOV.";
+};
+
+$("play").onclick=()=>{
+if(v.paused){
+v.play().catch(()=>{
+$("message").textContent=
+"Unable to play video. Try another file.";
+});
+}else{
+v.pause();
+}
+};
+
+$("back").onclick=()=>{
+v.currentTime=Math.max(0,v.currentTime-5);
+};
+
+$("forward").onclick=()=>{
+if(Number.isFinite(v.duration)){
+v.currentTime=Math.min(
+v.duration,v.currentTime+5);
+}
+};
+
+$("speed").onclick=()=>{
+speedIndex=(speedIndex+1)%speeds.length;
+v.playbackRate=speeds[speedIndex];
+$("speed").textContent=
+speeds[speedIndex]+"×";
+};
+
+$("seek").oninput=e=>{
+v.currentTime=Number(e.target.value);
+};
+
+$("showMesh").onchange=()=>{
+if(!$("showMesh").checked){
+mc.clearRect(0,0,mesh.width,mesh.height);
+}
+};
+
+$("clear").onclick=clearEvents;
+
+$("remove").onclick=()=>{
+v.pause();
+v.removeAttribute("src");
+v.load();
+
+if(videoURL)URL.revokeObjectURL(videoURL);
+videoURL=null;
+
+$("controls").style.display="none";
+$("empty").style.display="block";
+$("filename").textContent="No video selected";
+$("message").textContent="";
+$("status").textContent=detector?
+"● ONLINE":"● LOADING";
+
+history=[];
+drawGraph();
+clearEvents();
+reset("AWAITING VIDEO");
+};
+
+window.addEventListener("resize",sizeCanvas);
+
+if(window.ResizeObserver){
+new ResizeObserver(sizeCanvas).observe(v);
+}
+
+async function init(){
+try{
+const {
+FaceLandmarker,
+FilesetResolver
+}=await import(
+"https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm"
+);
+
+const vision=await FilesetResolver
+.forVisionTasks(
+"https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"
+);
+
+detector=await FaceLandmarker
+.createFromOptions(vision,{
+baseOptions:{
+modelAssetPath:
+"https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task",
+delegate:"CPU"
+},
+runningMode:"VIDEO",
+numFaces:1,
+outputFaceBlendshapes:true,
+minFaceDetectionConfidence:0.5,
+minTrackingConfidence:0.5
+});
+
+$("status").textContent=v.paused?
+"● ONLINE":"● LIVE";
+
+requestAnimationFrame(loop);
+
+}catch(e){
+console.error(e);
+modelFailed=true;
+$("status").textContent="● OFFLINE";
+$("message").textContent=
+"Could not load AI model. Check your internet connection and refresh Safari.";
+}
+}
+
+drawGraph();
+init();
+</script>
+</body>
+</html>
