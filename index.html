@@ -2,12 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#05090e">
+<meta name="viewport"
+content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#03070b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TruthScan">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>TruthScan 3.0</title>
+<meta name="apple-mobile-web-app-status-bar-style"
+content="black-translucent">
+
+<title>TruthScan 4.0 — Cinematic Intelligence</title>
 
 <style>
 *{
@@ -16,53 +19,47 @@
 }
 
 :root{
-  --bg:#05090e;
-  --panel:#0b141e;
-  --line:rgba(158,219,241,.12);
-  --accent:#79f5f5;
-  --blue:#a0caff;
-  --white:#effaff;
-  --muted:#829dad;
-  --amber:#ffcf8f;
-}
-
-html{
-  scroll-behavior:smooth;
+  --bg:#03070b;
+  --cyan:#8af5fa;
+  --white:#f4fbff;
+  --muted:#8ba8b7;
+  --border:#a8eaff20;
   color-scheme:dark;
 }
 
-body{
+html,body{
   margin:0;
-  min-height:100vh;
+  width:100%;
+  min-height:100%;
+  background:var(--bg);
+  color:var(--white);
   font-family:-apple-system,BlinkMacSystemFont,
     "SF Pro Display",Arial,sans-serif;
-  background:
-    radial-gradient(ellipse at 75% 0%,
-      #0c2935 0%,transparent 38%),
-    radial-gradient(ellipse at 0% 30%,
-      #081e28 0%,transparent 42%),
-    var(--bg);
-  color:var(--white);
   -webkit-font-smoothing:antialiased;
 }
 
-button,input,select{
+body{
+  background:
+    radial-gradient(ellipse at 50% 0,
+      #102832 0,transparent 65%),
+    #03070b;
+}
+
+button,input,select,textarea{
   font:inherit;
 }
 
 button,.button{
-  cursor:pointer;
-  touch-action:manipulation;
-  border:1px solid var(--line);
-  background:#14232f;
-  color:#e7f6fc;
-  padding:13px 12px;
+  border:1px solid var(--border);
   border-radius:12px;
+  background:#14232e;
+  color:#eefaff;
+  padding:13px 16px;
   font-size:13px;
-  font-weight:650;
+  font-weight:600;
+  cursor:pointer;
   text-align:center;
-  transition:transform .18s ease,
-    background .2s ease;
+  touch-action:manipulation;
 }
 
 button:active,.button:active{
@@ -71,14 +68,11 @@ button:active,.button:active{
 
 button:disabled{
   opacity:.45;
-  cursor:default;
 }
 
 .primary{
-  background:linear-gradient(
-    130deg,#a4ffff,#5edce5
-  );
-  color:#04252b;
+  background:linear-gradient(135deg,#afffff,#59dce6);
+  color:#03232b;
   border:0;
 }
 
@@ -88,1712 +82,2078 @@ input[type=file]{
 
 input[type=range]{
   width:100%;
-  height:28px;
-  accent-color:var(--accent);
-  margin:0;
+  accent-color:var(--cyan);
 }
 
 input[type=checkbox]{
-  width:21px;
-  height:21px;
-  accent-color:var(--accent);
+  width:20px;
+  height:20px;
+  accent-color:var(--cyan);
 }
 
-main{
-  width:min(1250px,100%);
-  margin:auto;
-  padding:
-    calc(17px + env(safe-area-inset-top))
-    13px
-    calc(105px + env(safe-area-inset-bottom));
+input[type=text],select,textarea{
+  background:#07131e;
+  border:1px solid #a5e9ff22;
+  color:white;
+  padding:12px;
+  border-radius:10px;
+  min-width:0;
+  width:100%;
+  font-size:16px;
 }
 
-header{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  padding:3px 3px 20px;
-}
-
-.brand{
-  font-size:25px;
-  font-weight:780;
-  letter-spacing:-1.3px;
-}
-
-.brand span{
-  color:var(--accent);
-}
-
-.brand em{
-  font-style:normal;
-  font-size:12px;
-  font-weight:500;
-  letter-spacing:0;
-  color:#91aab9;
-}
-
-.sub,.badge,.title,.mono,
-.telemetry,.caption,.eyeLabel{
+.mono{
   font-family:ui-monospace,SFMono-Regular,
     Menlo,monospace;
 }
 
-.sub{
-  font-size:9px;
-  color:var(--muted);
-  letter-spacing:1.7px;
-  margin-top:6px;
+[hidden]{
+  display:none!important;
 }
 
-.badge{
-  font-size:9px;
-  background:#72f5f509;
-  color:var(--accent);
-  border:1px solid #72f5f52b;
-  padding:9px 11px;
-  border-radius:30px;
-  white-space:nowrap;
-}
+/* LANDING SCREEN */
 
-.layout{
-  display:grid;
-  grid-template-columns:minmax(0,1fr);
-  gap:14px;
-}
-
-.column{
-  display:flex;
-  flex-direction:column;
-  gap:14px;
-  min-width:0;
-}
-
-.card{
-  min-width:0;
-  padding:16px;
-  border:1px solid var(--line);
-  border-radius:20px;
-  background:linear-gradient(
-    145deg,
-    rgba(15,26,37,.94),
-    rgba(8,15,23,.93)
-  );
-  box-shadow:
-    inset 0 1px 0 #ffffff04,
-    0 16px 40px #0002;
-  scroll-margin-top:12px;
-}
-
-.title{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
-  font-size:10px;
-  font-weight:550;
-  letter-spacing:1.55px;
-  color:#a2b9c8;
-  margin:2px 0 16px;
-}
-
-.title span{
-  color:var(--accent);
-  letter-spacing:.3px;
-  text-align:right;
-}
-
-#scan{
-  padding:10px;
-}
-
-#scan>.title{
-  padding:6px 5px 0;
-}
-
-#viewer{
-  width:100%;
-  position:relative;
-  overflow:hidden;
-  border-radius:14px;
-  background:
-    radial-gradient(circle at center,
-      #102832,#02060b 75%);
-  border:1px solid #b2edff13;
-  min-height:215px;
+#landing{
+  min-height:100dvh;
+  padding:40px 22px;
   display:flex;
   align-items:center;
   justify-content:center;
-  isolation:isolate;
+  text-align:center;
+  overflow:hidden;
+  position:relative;
+}
+
+.welcome{
+  width:min(100%,420px);
+  position:relative;
+  z-index:2;
+}
+
+#introRing{
+  display:block;
+  width:200px;
+  height:200px;
+  margin:0 auto 16px;
+}
+
+.welcome h1{
+  font-size:39px;
+  font-weight:720;
+  letter-spacing:-2.2px;
+  margin:0;
+}
+
+.welcome h1 span{
+  color:var(--cyan);
+}
+
+.version{
+  color:#83afbf;
+  font:12px ui-monospace,monospace;
+  letter-spacing:1px;
+}
+
+.kicker{
+  font:10px ui-monospace,monospace;
+  color:#88aabb;
+  margin:15px 0 34px;
+  letter-spacing:3px;
+}
+
+.actions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.actions .button{
+  padding:17px 10px;
+}
+
+.note{
+  font-size:12px;
+  line-height:1.7;
+  color:#829bad;
+}
+
+#engineStatus{
+  font:10px ui-monospace,monospace;
+  margin:22px 0;
+  color:var(--cyan);
+  letter-spacing:1.1px;
+}
+
+#landingError{
+  color:#ffcf9b;
+  font-size:12px;
+  line-height:1.5;
+}
+
+/* CINEMATIC STAGE */
+
+#app{
+  min-height:100dvh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  background:#020508;
+}
+
+#theater{
+  width:100%;
+  max-width:1920px;
+  position:relative;
+  background:#000;
 }
 
 #stage{
   width:100%;
+  aspect-ratio:2/1;
   position:relative;
   overflow:hidden;
-  aspect-ratio:16/10;
+  isolation:isolate;
   background:#020609;
+  container-type:inline-size;
+  user-select:none;
+  -webkit-user-select:none;
+  touch-action:manipulation;
 }
 
-#source,#mesh{
-  position:absolute;
-  width:100%;
-  height:100%;
-  top:0;
-  left:0;
+#video{
   display:block;
-}
-
-#source{
-  object-fit:fill;
+  position:absolute;
+  max-width:none;
   transform-origin:0 0;
   pointer-events:none;
+  z-index:0;
 }
 
-#mesh{
+#wire{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
   z-index:2;
-  touch-action:manipulation;
-  cursor:crosshair;
 }
 
-#viewer::after{
-  content:"";
+#shade{
   position:absolute;
   inset:0;
   pointer-events:none;
-  z-index:3;
-  background:linear-gradient(
-    180deg,
-    #02070d55,
-    transparent 28%,
-    transparent 64%,
-    #02070d66
-  );
-}
-
-#placeholder{
-  position:absolute;
-  inset:0;
-  z-index:5;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  flex-direction:column;
-  color:var(--muted);
-  pointer-events:none;
-  font-size:12px;
+  z-index:1;
   background:
-    radial-gradient(circle,#102630,#040a10 78%);
+    linear-gradient(90deg,
+      rgba(2,8,13,.88) 0%,
+      rgba(3,9,15,.66) 18%,
+      rgba(3,9,15,.10) 39%,
+      rgba(3,9,15,.08) 56%,
+      rgba(3,9,15,.66) 80%,
+      rgba(3,9,15,.91) 100%),
+    linear-gradient(180deg,
+      rgba(0,3,7,.68) 0%,
+      transparent 17%,
+      transparent 61%,
+      rgba(1,5,10,.49) 81%,
+      rgba(1,5,10,.91) 100%);
 }
 
-#placeholder strong{
-  font-size:21px;
-  font-weight:650;
-  color:#effbff;
-  margin:16px 0 7px;
-  letter-spacing:-.5px;
-}
-
-.scanIcon{
-  width:75px;
-  height:75px;
-  border-radius:50%;
-  border:1px solid #72f5f550;
-  display:grid;
-  place-items:center;
-  position:relative;
-  font-size:42px;
-  color:var(--accent);
-  box-shadow:0 0 45px #72f5f514,
-    inset 0 0 30px #72f5f510;
-}
-
-.scanIcon::before{
-  content:"";
+#hud{
   position:absolute;
-  inset:-8px;
-  border-radius:50%;
-  border:1px dashed #72f5f52b;
-  animation:rotate 18s linear infinite;
+  inset:0;
+  z-index:3;
+  pointer-events:none;
+  color:#f1f8fb;
 }
 
-@keyframes rotate{
-  to{transform:rotate(360deg)}
-}
-
-.hud{
+.topbar{
   position:absolute;
-  top:10px;
-  left:10px;
-  right:10px;
-  z-index:7;
+  left:3.2%;
+  top:2.6%;
+  right:3.2%;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  pointer-events:none;
+  font-size:1.53cqw;
+  font-weight:500;
+  letter-spacing:-.035em;
+  text-shadow:0 2px 10px #000;
 }
 
-.hud span{
-  font:9px ui-monospace,monospace;
-  letter-spacing:.55px;
-  padding:7px 9px;
-  background:#050d15b8;
-  backdrop-filter:blur(14px);
-  -webkit-backdrop-filter:blur(14px);
-  border:1px solid #bcf3ff1b;
-  border-radius:8px;
-  color:var(--accent);
+.topbar strong{
+  font-weight:700;
 }
 
-#miniPanel{
+.topbar .divider{
+  color:#7593a3;
+  margin:0 .75cqw;
+}
+
+.topbar .right{
+  color:#a7bdc8;
+  font-size:.88cqw;
+  letter-spacing:.02em;
+}
+
+.statusDot{
+  display:inline-block;
+  width:.48cqw;
+  height:.48cqw;
+  margin-right:.5cqw;
+  border-radius:50%;
+  background:#92f6ee;
+  box-shadow:0 0 .7cqw #72f5f580;
+}
+
+#ocular{
   position:absolute;
-  right:12px;
-  top:48px;
-  z-index:6;
-  pointer-events:none;
-  width:108px;
-  display:none;
-  text-align:center;
-  background:radial-gradient(
-    circle,#04141bb5,transparent 71%
-  );
-}
-
-#miniRing{
-  width:100%;
-  display:block;
-}
-
-#miniValue{
-  position:absolute;
-  width:100%;
-  top:38%;
-  left:0;
-  font-size:22px;
-  font-weight:650;
-  color:#efffff;
-  text-shadow:0 2px 8px #000;
-}
-
-#miniLabel{
-  color:#a6e2e7;
-  font:8px ui-monospace,monospace;
-  letter-spacing:1.4px;
-  text-shadow:0 2px 6px #000;
-}
-
-#subtitle{
-  position:absolute;
-  z-index:8;
-  bottom:12px;
-  left:4%;
-  right:4%;
-  padding:10px 13px;
-  border-left:2px solid var(--accent);
-  color:white;
-  font-size:clamp(14px,2vw,25px);
-  font-weight:650;
-  line-height:1.35;
-  display:none;
-  pointer-events:none;
+  left:3.1%;
+  top:11.6%;
+  width:23.4%;
+  height:44%;
+  border-radius:1.55cqw;
   background:linear-gradient(
-    90deg,#030910e8,#03091077
+    145deg,#182733ba,#07131db3
   );
-  border-radius:3px 12px 12px 3px;
-  text-shadow:0 2px 4px #000;
+  border:1px solid #a9efff1a;
+  box-shadow:
+    inset 0 1px 0 #ffffff09,
+    0 1cqw 4cqw #0003;
+  backdrop-filter:blur(9px);
+  -webkit-backdrop-filter:blur(9px);
+  overflow:hidden;
 }
 
-#speakerLabel{
-  font:9px ui-monospace,monospace;
-  color:var(--accent);
-  letter-spacing:1.4px;
-  display:block;
-  margin-bottom:5px;
-}
-
-#popup{
+.ocularHead{
   position:absolute;
-  z-index:9;
-  bottom:12px;
-  left:10px;
-  right:10px;
-  padding:12px;
-  border-radius:11px;
-  color:#ddffff;
+  top:6%;
+  left:7%;
+  right:7%;
+  display:flex;
+  justify-content:space-between;
+  font: .72cqw ui-monospace,monospace;
+  color:#90acbd;
+  letter-spacing:.12cqw;
+}
+
+.ocularHead b{
+  font-weight:500;
+  color:#cadce7;
+}
+
+.eyeRow{
+  display:flex;
+  justify-content:space-evenly;
+  position:absolute;
+  top:13%;
+  width:100%;
+  height:50%;
+}
+
+.eyeRow canvas{
+  width:43%;
+  height:100%;
+  object-fit:contain;
+}
+
+.ocularData{
+  position:absolute;
+  top:63%;
+  left:7%;
+  right:7%;
+  border-top:1px solid #b4efff1c;
+  padding-top:3%;
+}
+
+.ocularData div{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:1.27cqw;
+  color:#b9d0dd;
+  line-height:1.85;
+  letter-spacing:-.025em;
+}
+
+.ocularData strong{
+  color:#ecfaff;
+  font-weight:550;
+  font-variant-numeric:tabular-nums;
+}
+
+#irisStatus{
+  color:#91eef6;
+}
+
+#eyeGraph{
+  position:absolute;
+  width:86%;
+  height:9%;
+  bottom:3%;
+  left:7%;
+}
+
+#latency{
+  position:absolute;
+  top:60.5%;
+  left:3.3%;
+  width:24%;
+  text-shadow:0 2px 9px #000;
+}
+
+.label{
+  color:#a6bfcc;
+  font:.83cqw ui-monospace,monospace;
+  letter-spacing:.12cqw;
+}
+
+.latencyRow{
+  display:flex;
+  align-items:center;
+  gap:.85cqw;
+  margin-top:.85cqw;
+}
+
+#clockFace{
+  width:4.5cqw;
+  height:4.5cqw;
+}
+
+#latencyValue{
+  font-size:4cqw;
+  line-height:1;
+  font-weight:500;
+  letter-spacing:-.18cqw;
+  font-variant-numeric:tabular-nums;
+}
+
+.seconds{
+  color:#9bf3f5;
+  font-size:2.2cqw;
+}
+
+#latencyState{
+  font:.73cqw ui-monospace,monospace;
+  letter-spacing:.09cqw;
+  line-height:1.5;
+  color:#adcad7;
+  white-space:pre-line;
+}
+
+/* RIGHT ANALYSIS INSTRUMENT */
+
+#analysisRing{
+  position:absolute;
+  width:28.1%;
+  aspect-ratio:1;
+  top:5.6%;
+  right:2.6%;
+}
+
+#ring{
+  position:absolute;
+  width:100%;
+  height:100%;
+  inset:0;
+}
+
+.ringText{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-shadow:0 0 1.2cqw #000;
+}
+
+.ringText .label{
+  color:#afdae0;
+  letter-spacing:.17cqw;
+  font-size:.93cqw;
+}
+
+#coverage{
+  margin:.55cqw 0;
+  font-size:5.1cqw;
+  font-weight:570;
+  letter-spacing:-.23cqw;
+  line-height:1.12;
+  font-variant-numeric:tabular-nums;
+}
+
+#coverage small{
+  color:#9ceaf0;
+  font-size:2.7cqw;
+  margin-left:.18cqw;
+}
+
+#ringWave{
+  display:block;
+  width:8.2cqw;
+  height:1.1cqw;
+  margin-top:.4cqw;
+}
+
+#trackingInfo{
+  position:absolute;
+  top:63.3%;
+  right:3.4%;
+  width:26.5%;
   text-align:center;
-  background:#102735ee;
-  border:1px solid #72f5f536;
-  font-size:11px;
-  display:none;
+}
+
+#trackingTitle{
+  font-size:2.4cqw;
+  font-weight:520;
+  letter-spacing:-.09cqw;
+  text-shadow:0 2px 10px #000;
+}
+
+#trackingDetail{
+  margin-top:.92cqw;
+  color:#9bd8df;
+  font:.85cqw ui-monospace,monospace;
+  letter-spacing:.14cqw;
+}
+
+#info{
+  position:absolute;
+  top:77%;
+  left:67.5%;
+  right:3.3%;
+  border-top:1px solid #b7eaff27;
+  padding-top:1.05cqw;
+}
+
+.infoRow{
+  display:flex;
+  align-items:center;
+  gap:1.05cqw;
+  color:#a9c3d1;
+  font-size:1.37cqw;
+  line-height:2.3;
+  white-space:nowrap;
+  letter-spacing:-.035em;
+}
+
+.infoRow svg{
+  width:1.65cqw;
+  height:1.65cqw;
+  fill:none;
+  stroke:#b3d2e1;
+  stroke-width:1.5;
+  flex-shrink:0;
+}
+
+.infoRow b{
+  color:#f1f8ff;
+  font-weight:550;
+}
+
+.infoRow span{
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+/* CINEMATIC SUBTITLES */
+
+#captionsHUD{
+  position:absolute;
+  bottom:3.8%;
+  left:3.3%;
+  width:61%;
+  text-shadow:0 2px 14px #000;
+}
+
+#speakerLine{
+  display:flex;
+  gap:.9cqw;
+  align-items:center;
+  color:#d6f8ff;
+  font:.99cqw ui-monospace,monospace;
+  letter-spacing:.10cqw;
+  margin-bottom:1.4cqw;
+}
+
+#speakerWave{
+  width:2.6cqw;
+  height:2cqw;
+}
+
+#speakerKind{
+  font-size:.86cqw;
+  color:#86a2b4;
+  border-left:1px solid #8ca7b85c;
+  padding-left:.9cqw;
+}
+
+#captionText{
+  font-size:3.25cqw;
+  line-height:1.15;
+  font-weight:630;
+  letter-spacing:-.12cqw;
+  color:#effaff;
+  max-width:100%;
+  overflow-wrap:anywhere;
+}
+
+#captionText .spoken{
+  color:#99eced;
+}
+
+#captionText .future{
+  color:#b6c6cf;
+  opacity:.62;
+}
+
+/* PLAYBACK CONTROLS */
+
+#controls{
+  position:absolute;
+  left:1%;
+  right:1%;
+  bottom:1.8%;
+  z-index:10;
+  padding:10px;
+  border-radius:15px;
+  background:#050d15e8;
+  border:1px solid #b7eaff1b;
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  transition:opacity .25s ease;
+}
+
+#controls.sleep{
+  opacity:0;
   pointer-events:none;
 }
 
-#viewer.expanded{
-  position:fixed;
-  inset:0;
-  width:100vw;
-  height:100dvh;
-  z-index:100;
-  background:#000;
-  border:0;
-  border-radius:0;
+#seek{
+  margin:0;
+  display:block;
+  height:18px;
 }
 
-#viewer.expanded #stage{
-  width:min(100vw,calc(100dvh * var(--ratio,1.6)));
-  height:auto;
-}
-
-#viewer.expanded .hud{
-  top:calc(14px + env(safe-area-inset-top));
-}
-
-#fullButtons{
-  display:none;
-  position:absolute;
-  z-index:12;
-  bottom:calc(14px + env(safe-area-inset-bottom));
-  right:14px;
-  gap:8px;
-}
-
-#viewer.expanded #fullButtons{
+.controlRow{
   display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:5px;
+  margin-top:5px;
 }
 
-#viewer.expanded #subtitle{
-  bottom:calc(72px + env(safe-area-inset-bottom));
+.controlRow button{
+  border:0;
+  background:transparent;
+  border-radius:8px;
+  padding:7px 9px;
+  min-width:31px;
+  font-size:14px;
 }
 
-#viewer.expanded #miniPanel{
-  width:min(20vw,220px);
+#play{
+  color:var(--cyan);
+  font-size:19px;
 }
 
-#fullButtons button{
-  background:#0c1b29dd;
-  backdrop-filter:blur(16px);
+#time{
+  color:#b8d3df;
+  font:11px ui-monospace,monospace;
+  white-space:nowrap;
+}
+
+#below{
+  width:min(100%,1100px);
+  padding:13px 16px
+    calc(15px + env(safe-area-inset-bottom));
 }
 
 .telemetry{
   display:flex;
   flex-wrap:wrap;
+  gap:9px;
+  align-items:center;
   justify-content:space-between;
-  gap:6px;
-  color:#839fae;
-  font-size:9px;
-  padding:13px 3px 4px;
+  color:#84a2b2;
+  font:10px ui-monospace,monospace;
 }
 
 .telemetry b{
-  font-weight:550;
-  color:#b8f9fc;
+  font-weight:500;
+  color:#b1efee;
 }
 
-.grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:9px;
-  margin-top:13px;
+.quickActions{
+  display:flex;
+  gap:8px;
+  margin-top:15px;
 }
 
-#filename{
-  text-align:center;
-  overflow-wrap:anywhere;
-  color:var(--muted);
-  font-size:11px;
-  margin-top:12px;
-}
-
-#message,#audioMessage{
-  margin-top:9px;
+.quickActions button{
+  flex:1;
+  padding:12px 5px;
   font-size:12px;
-  color:var(--amber);
-  line-height:1.55;
 }
 
-#controls{
+#notice{
+  color:#afccda;
+  font-size:12px;
+  line-height:1.6;
+  margin-top:13px;
+  overflow-wrap:anywhere;
+}
+
+#app.cinema{
+  background:#000;
+}
+
+#app.cinema #below{
   display:none;
-  margin:10px 2px;
 }
 
-.times{
+#app.cinema #theater{
+  width:min(100vw,200dvh);
+  max-width:none;
+}
+
+@media(orientation:landscape){
+  #app{
+    min-height:100dvh;
+  }
+
+  #theater{
+    width:min(100vw,200dvh);
+  }
+
+  #app:not(.cinema){
+    justify-content:flex-start;
+  }
+}
+
+@media(orientation:portrait){
+  #app{
+    justify-content:flex-start;
+    padding-top:env(safe-area-inset-top);
+  }
+
+  #app.cinema{
+    position:fixed;
+    inset:0;
+    z-index:40;
+    display:grid;
+    place-items:center;
+    padding:0;
+    overflow:hidden;
+  }
+
+  #app.cinema #theater{
+    width:min(100dvh,200vw);
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) rotate(90deg);
+  }
+
+  #app:not(.cinema) #controls{
+    position:relative;
+    inset:auto;
+    border-radius:0;
+    background:#0b151e;
+    opacity:1;
+    pointer-events:auto;
+  }
+
+  #app:not(.cinema) #controls .optional{
+    display:none;
+  }
+
+  #app:not(.cinema) .controlRow{
+    gap:2px;
+  }
+
+  #app:not(.cinema) .controlRow button{
+    padding:8px 5px;
+    font-size:13px;
+  }
+
+  #app:not(.cinema) #time{
+    font-size:10px;
+  }
+}
+
+/* SETTINGS DRAWER */
+
+#backdrop{
+  position:fixed;
+  inset:0;
+  background:#0009;
+  z-index:100;
+}
+
+#drawer{
+  position:fixed;
+  z-index:101;
+  right:0;
+  top:0;
+  bottom:0;
+  width:min(100%,470px);
+  background:#09121bee;
+  backdrop-filter:blur(28px);
+  -webkit-backdrop-filter:blur(28px);
+  border-left:1px solid #a5e9ff20;
+  overflow:auto;
+  padding:
+    calc(18px + env(safe-area-inset-top))
+    18px
+    calc(35px + env(safe-area-inset-bottom));
+}
+
+.drawerHead{
   display:flex;
   justify-content:space-between;
-  color:#8ba9b9;
-  font-size:11px;
-  font-variant-numeric:tabular-nums;
+  align-items:center;
+  margin-bottom:14px;
 }
 
-.transport,.speeds{
-  display:flex;
-  gap:6px;
-  margin-top:11px;
+.drawerHead h2{
+  margin:0;
+  font-size:23px;
+  letter-spacing:-.8px;
 }
 
-.transport button{
-  min-width:0;
-  flex:1;
-  padding:12px 3px;
-  font-size:12px;
+.drawerTitle{
+  font:11px ui-monospace,monospace;
+  letter-spacing:1.4px;
+  color:var(--cyan);
+  margin:25px 0 13px;
 }
 
-#play{
-  flex:1.35;
-  font-size:18px;
-}
-
-.speeds button{
-  flex:1;
-  min-width:0;
-  font-size:11px;
-  padding:9px 1px;
-  background:#0d1b26;
-}
-
-.speeds .active{
-  color:var(--accent);
-  border-color:#72f5f54a;
-  background:#72f5f511;
-}
-
-.row,.setting{
+.setting{
   display:flex;
   justify-content:space-between;
   align-items:center;
   gap:12px;
-  font-size:13px;
+  font-size:14px;
+  margin:15px 0;
 }
 
-.row{
-  margin:12px 0 5px;
-}
-
-.row span:last-child{
-  color:var(--accent);
-  font-weight:600;
-  font-variant-numeric:tabular-nums;
-}
-
-.setting{
-  padding:9px 0;
-}
-
-.note{
-  color:var(--muted);
-  font-size:11px;
-  line-height:1.65;
-  margin-top:12px;
+.setting b{
+  color:var(--cyan);
+  font-weight:500;
 }
 
 .full{
   width:100%;
-  margin-top:11px;
+  display:block;
+  margin-top:10px;
 }
 
-.eyeGrid{
+.two{
   display:grid;
   grid-template-columns:1fr 1fr;
-  gap:9px;
-}
-
-.eyeUnit{
-  border-radius:14px;
-  overflow:hidden;
-  background:#050c12;
-  border:1px solid var(--line);
-}
-
-.eyeUnit canvas{
-  width:100%;
-  display:block;
-}
-
-.eyeLabel{
-  display:flex;
-  justify-content:space-between;
-  gap:4px;
-  padding:10px;
-  color:#8da9b8;
-  font-size:9px;
-  letter-spacing:.5px;
-}
-
-.eyeLabel b{
-  color:var(--accent);
-  font-weight:500;
-  letter-spacing:0;
-}
-
-.eyeMetrics{
-  display:grid;
-  grid-template-columns:1fr 1fr 1fr;
-  gap:7px;
-  margin-top:12px;
-}
-
-.eyeMetric{
-  border:1px solid #a5e9ff0d;
-  border-radius:13px;
-  text-align:center;
-  padding:14px 4px;
-  background:#a5e9ff04;
-}
-
-.eyeMetric strong{
-  color:#e5ffff;
-  font-weight:550;
-  font-size:23px;
-  letter-spacing:-.7px;
-  font-variant-numeric:tabular-nums;
-}
-
-.eyeMetric small{
-  display:block;
-  font:9px ui-monospace,monospace;
-  color:#7799ab;
-  margin-top:7px;
-}
-
-#mouthbox{
-  position:relative;
-  overflow:hidden;
-  border:1px solid var(--line);
-  background:#04090e;
-  border-radius:13px;
-}
-
-#mouth{
-  display:block;
-  width:100%;
-}
-
-#mouthEmpty{
-  position:absolute;
-  inset:0;
-  display:grid;
-  place-items:center;
-  color:var(--muted);
-  text-align:center;
-  font-size:12px;
-}
-
-.ring{
-  width:min(270px,79vw);
-  aspect-ratio:1;
-  margin:0 auto;
-  position:relative;
-  display:grid;
-  place-items:center;
-}
-
-#ringCanvas{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  pointer-events:none;
-}
-
-.ringInner{
-  width:62%;
-  height:62%;
-  border-radius:50%;
-  background:radial-gradient(
-    circle,#102c39aa,#050e15aa
-  );
-  border:1px solid #72f5f510;
-  z-index:2;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
   gap:8px;
+  margin-top:10px;
 }
 
-#score{
-  font-size:49px;
-  font-weight:600;
-  letter-spacing:-2.5px;
-  color:#e6ffff;
-  font-variant-numeric:tabular-nums;
-}
-
-.caption{
-  color:#8db8c6;
-  font-size:9px;
-  letter-spacing:1.2px;
-}
-
-#result{
-  background:#72f5f506;
-  border:1px solid #72f5f515;
-  border-radius:12px;
-  padding:14px;
-  margin:10px 0 19px;
-  text-align:center;
-  color:var(--accent);
-  font:10px ui-monospace,monospace;
-  letter-spacing:1.3px;
-}
-
-.metric{
-  margin-bottom:17px;
-}
-
-.track{
-  height:5px;
-  border-radius:20px;
-  overflow:hidden;
-  background:#1b2c38;
-}
-
-.fill{
-  width:0;
-  height:100%;
-  background:linear-gradient(
-    90deg,#42b8ca,#9effff
-  );
-  border-radius:20px;
-  transition:width .15s ease-out;
-}
-
-#graph{
-  display:block;
-  width:100%;
-  height:125px;
-  border-radius:12px;
-  border:1px solid #a5e9ff0e;
-  background:#050b11;
-}
-
-#events,#transcript{
-  max-height:360px;
-  overflow-y:auto;
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.6;
+#transcript{
   margin-top:12px;
 }
 
-.event{
-  width:100%;
-  display:flex;
-  align-items:center;
-  gap:12px;
-  text-align:left;
-  font-size:12px;
-  padding:12px;
-  margin-bottom:7px;
+.segment{
+  border:1px solid #a5e9ff13;
+  border-radius:14px;
   background:#ffffff04;
+  padding:12px;
+  margin-bottom:10px;
 }
 
-.event time{
-  white-space:nowrap;
-  color:var(--accent);
+.segment button{
+  color:#a9eff2;
+  padding:8px 10px;
+  margin-bottom:8px;
   font:11px ui-monospace,monospace;
 }
 
-.event strong{
-  margin-left:auto;
-  color:#bdecff;
+.segment textarea{
+  resize:vertical;
+  min-height:70px;
+  margin-top:8px;
+  font-size:14px;
+  line-height:1.5;
 }
 
-.transcriptItem{
-  padding:9px 0;
-  border-bottom:1px solid #ffffff0b;
-}
-
-.transcriptItem .event{
-  font-weight:500;
-  line-height:1.55;
-}
-
-.speakerControls{
-  display:flex;
-  gap:8px;
-}
-
-.speakerControls select{
-  flex:1;
-  min-width:0;
-  background:#10212e;
-  color:#bcf6ff;
-  border:1px solid #a5e9ff20;
-  padding:10px;
-  border-radius:9px;
+#speechStatus{
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  color:#a8cbd8;
   font-size:12px;
-}
-
-.speakerControls button{
-  padding:10px 15px;
-  font-size:11px;
-}
-
-#interviewStats{
+  line-height:1.6;
   margin-top:13px;
-  padding:14px;
-  border:1px solid #72f5f510;
+}
+
+#progress{
+  width:100%;
+  accent-color:var(--cyan);
+  margin-top:12px;
+}
+
+#mouth{
+  width:100%;
   border-radius:12px;
-  font-size:12px;
-  line-height:1.8;
-  color:#b1d4df;
-  white-space:pre-line;
-  background:#72f5f505;
-}
-
-nav{
-  position:fixed;
-  bottom:0;
-  left:0;
-  right:0;
-  z-index:30;
-  padding:9px 5px
-    calc(9px + env(safe-area-inset-bottom));
-  display:flex;
-  justify-content:space-evenly;
-  background:#071019ee;
-  backdrop-filter:blur(20px);
-  -webkit-backdrop-filter:blur(20px);
-  border-top:1px solid #a5e9ff15;
-}
-
-nav button{
-  background:none;
-  border:0;
-  padding:4px;
-  color:#8ca9ba;
-  font-size:10px;
-  min-width:55px;
-}
-
-nav b{
-  display:block;
-  color:var(--accent);
-  font-size:21px;
-  font-weight:450;
-  margin-bottom:4px;
-}
-
-footer{
-  text-align:center;
-  color:#56798c;
-  font:9px ui-monospace,monospace;
-  letter-spacing:1.6px;
-  margin-top:25px;
-}
-
-@media(min-width:900px){
-  .layout{
-    grid-template-columns:
-      minmax(0,1.7fr) minmax(320px,1fr);
-    gap:17px;
-    align-items:start;
-  }
-
-  #miniPanel{
-    width:148px;
-  }
-
-  #miniValue{
-    font-size:29px;
-  }
-}
-
-@media(max-width:450px){
-  #miniPanel{
-    width:79px;
-    right:5px;
-    top:42px;
-  }
-
-  #miniValue{
-    font-size:16px;
-  }
-
-  #miniLabel{
-    font-size:7px;
-    letter-spacing:.6px;
-  }
-
-  .card{
-    padding:14px;
-  }
-
-  #scan{
-    padding:9px;
-  }
+  background:#03080d;
 }
 
 @media(prefers-reduced-motion:reduce){
   *{
-    animation:none!important;
     transition:none!important;
-    scroll-behavior:auto!important;
+    animation:none!important;
   }
 }
 </style>
+
+<script src="https://cdn.jsdelivr.net/npm/delaunator@5.0.1/delaunator.min.js"></script>
 </head>
 
 <body>
 
-<main>
+<input id="upload" type="file" accept="video/*">
+<input id="record" type="file"
+accept="video/*" capture="environment">
+<input id="subtitleFile" type="file"
+accept=".srt,.vtt,.json,.txt">
+<input id="audioFile" type="file" accept="audio/*">
 
-<header>
-  <div>
-    <div class="brand">
-      TRUTH<span>SCAN</span> <em>3.0</em>
-    </div>
-    <div class="sub">INTERVIEW ANALYSIS ENGINE</div>
-  </div>
-  <div id="status" class="badge">● LOADING</div>
-</header>
+<section id="landing">
 
-<div class="layout">
+  <div class="welcome">
 
-<div class="column">
+    <canvas id="introRing"
+      width="500" height="500"></canvas>
 
-<section id="scan" class="card">
+    <h1>TRUTH<span>SCAN</span></h1>
 
-  <div class="title">
-    01 / VIDEO INTELLIGENCE
-    <span id="resolution">STANDBY</span>
-  </div>
+    <div class="version">4.0</div>
 
-  <div id="viewer">
-
-    <div id="stage">
-      <video id="source"
-        playsinline preload="auto"></video>
-
-      <canvas id="mesh"
-        width="960" height="600"></canvas>
+    <div class="kicker">
+      CINEMATIC INTERVIEW INTELLIGENCE
     </div>
 
-    <div id="placeholder">
-      <div class="scanIcon">◎</div>
-      <strong>Analyze an interview</strong>
-      <span>Choose a video or record new footage</span>
+    <div class="actions">
+
+      <label class="button primary" for="upload">
+        ↑ Upload video
+      </label>
+
+      <label class="button" for="record">
+        ◉ Record video
+      </label>
+
     </div>
 
-    <div class="hud">
-      <span id="tracking">STANDBY</span>
-      <span id="zoomHud">1.0×</span>
+    <div id="engineStatus">
+      INITIALIZING VISION ENGINE
     </div>
 
-    <div id="miniPanel">
-      <canvas id="miniRing"
-        width="260" height="260"></canvas>
-      <div id="miniValue">--</div>
-      <div id="miniLabel">ACTIVITY</div>
-    </div>
+    <div id="landingError"></div>
 
-    <div id="subtitle">
-      <span id="speakerLabel"></span>
-      <span id="subtitleText"></span>
-    </div>
-
-    <div id="popup"></div>
-
-    <div id="fullButtons">
-      <button id="fullPlay">▶</button>
-      <button id="exitFull">✕ Exit</button>
+    <div class="note">
+      Local facial tracking · Ocular instruments
+      <br>
+      Interview subtitles · Response timing
+      <br><br>
+      Landscape orientation recommended.
     </div>
 
   </div>
-
-  <div class="telemetry">
-    <span>UI <b id="renderFPS">--</b></span>
-    <span>VISION <b id="detectFPS">--</b></span>
-    <span id="engineName">LOADING</span>
-    <span id="landmarkCount">-- POINTS</span>
-  </div>
-
-  <div id="controls">
-
-    <input type="range" id="seek"
-      min="0" max="100" step=".01" value="0">
-
-    <div class="times">
-      <span id="current">00:00</span>
-      <span id="duration">00:00</span>
-    </div>
-
-    <div class="transport">
-      <button id="back">−5s</button>
-      <button id="prev">◁</button>
-      <button class="primary" id="play">▶</button>
-      <button id="next">▷</button>
-      <button id="forward">+5s</button>
-    </div>
-
-    <div class="speeds">
-      <button data-rate=".1">0.1×</button>
-      <button data-rate=".25">0.25×</button>
-      <button data-rate=".5">0.5×</button>
-      <button data-rate="1" class="active">1×</button>
-      <button data-rate="1.5">1.5×</button>
-      <button data-rate="2">2×</button>
-    </div>
-
-  </div>
-
-  <div class="grid">
-    <label class="button primary" for="upload">
-      ↑ Upload Video
-    </label>
-
-    <label class="button" for="record">
-      ◉ Record
-    </label>
-  </div>
-
-  <input type="file" id="upload" accept="video/*">
-
-  <input type="file" id="record"
-    accept="video/*" capture="environment">
-
-  <div id="filename">No footage selected</div>
-
-  <div id="message"></div>
 
 </section>
 
-<section class="card" id="zoomSection">
+<section id="app" hidden>
 
-  <div class="title">
-    02 / OPTICAL CONTROLS
-    <span>VIEW</span>
+  <div id="theater">
+
+    <div id="stage">
+
+      <video id="video"
+        playsinline
+        preload="auto"></video>
+
+      <div id="shade"></div>
+
+      <canvas id="wire"
+        width="1440" height="720"></canvas>
+
+      <div id="hud">
+
+        <div class="topbar">
+
+          <div>
+            <strong>TruthScan 4.0</strong>
+            <span class="divider">│</span>
+            Interview Intelligence
+          </div>
+
+          <div class="right">
+            <i class="statusDot"></i>
+            <span id="hudEngine">
+              INITIALIZING
+            </span>
+          </div>
+
+        </div>
+
+        <div id="ocular">
+
+          <div class="ocularHead">
+            <span>OCULAR ANALYSIS</span>
+            <b id="pointLabel">-- PT</b>
+          </div>
+
+          <div class="eyeRow">
+
+            <canvas id="leftEye"
+              width="280" height="280"></canvas>
+
+            <canvas id="rightEye"
+              width="280" height="280"></canvas>
+
+          </div>
+
+          <div class="ocularData">
+
+            <div>
+              <span>Blink rate</span>
+              <strong id="blinkRate">-- /min</strong>
+            </div>
+
+            <div>
+              <span>Iris tracking</span>
+              <strong id="irisStatus">Searching</strong>
+            </div>
+
+          </div>
+
+          <canvas id="eyeGraph"
+            width="480" height="48"></canvas>
+
+        </div>
+
+        <div id="latency">
+
+          <div class="label">RESPONSE LATENCY</div>
+
+          <div class="latencyRow">
+
+            <canvas id="clockFace"
+              width="140" height="140"></canvas>
+
+            <div>
+              <span id="latencyValue">--</span>
+              <span class="seconds">s</span>
+            </div>
+
+            <div id="latencyState">AWAITING
+SPEECH</div>
+
+          </div>
+
+        </div>
+
+        <div id="analysisRing">
+
+          <canvas id="ring"
+            width="640" height="640"></canvas>
+
+          <div class="ringText">
+
+            <div class="label" id="ringTop">
+              SUBJECT
+            </div>
+
+            <div id="coverage">--</div>
+
+            <div class="label" id="ringBottom">
+              TRACKING
+            </div>
+
+            <canvas id="ringWave"
+              width="220" height="35"></canvas>
+
+          </div>
+
+        </div>
+
+        <div id="trackingInfo">
+
+          <div id="trackingTitle">
+            Searching...
+          </div>
+
+          <div id="trackingDetail">
+            FACIAL DETECTION
+          </div>
+
+        </div>
+
+        <div id="info">
+
+          <div class="infoRow">
+
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="7" r="4"/>
+              <path d="M4 21v-3a8 7 0 0 1 16 0v3"/>
+            </svg>
+
+            <span>
+              Subject:
+              <b id="subjectHUD">Subject 01</b>
+            </span>
+
+          </div>
+
+          <div class="infoRow">
+
+            <svg viewBox="0 0 24 24">
+              <path d="M2 12Q12-2 22 12Q12 26 2 12Z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+
+            <span>
+              Face tracking:
+              <b id="faceHUD">Searching</b>
+            </span>
+
+          </div>
+
+          <div class="infoRow">
+
+            <svg viewBox="0 0 24 24">
+              <path d="M3 9v6M7 5v14M11 2v20M15 5v14M19 8v8M23 10v4"/>
+            </svg>
+
+            <span>
+              Voice input:
+              <b id="voiceHUD">Standby</b>
+            </span>
+
+          </div>
+
+        </div>
+
+        <div id="captionsHUD">
+
+          <div id="speakerLine">
+
+            <canvas id="speakerWave"
+              width="90" height="60"></canvas>
+
+            <span id="speakerName">TRUTHSCAN</span>
+
+            <span id="speakerKind">
+              INTERVIEW MODE
+            </span>
+
+          </div>
+
+          <div id="captionText">
+            Ready to analyze.
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div id="controls">
+
+      <input id="seek" type="range"
+        min="0" max="100" step=".01" value="0">
+
+      <div class="controlRow">
+
+        <button id="back">−5</button>
+
+        <button id="prev" class="optional">◁</button>
+
+        <button id="play">▶</button>
+
+        <button id="next" class="optional">▷</button>
+
+        <button id="forward">+5</button>
+
+        <span id="time">00:00 / 00:00</span>
+
+        <button id="speed">1×</button>
+
+        <button id="cc">CC</button>
+
+        <button id="settings">⚙</button>
+
+        <button id="cinema">⛶</button>
+
+      </div>
+
+    </div>
+
   </div>
 
-  <div class="row">
-    <span>Digital zoom</span>
-    <span id="zoomText">1.0×</span>
+  <div id="below">
+
+    <div class="telemetry">
+
+      <span>UI <b id="fps">--</b></span>
+
+      <span>VISION <b id="visionFPS">--</b></span>
+
+      <span id="delegate">LOADING</span>
+
+      <span id="resolution">--</span>
+
+    </div>
+
+    <div class="quickActions">
+
+      <button class="primary" id="wide">
+        ⛶ Cinematic
+      </button>
+
+      <button id="speechButton">
+        ✦ Subtitles
+      </button>
+
+      <button id="openSettings">
+        Settings
+      </button>
+
+    </div>
+
+    <div id="notice">
+      Tap a face to select it. Use cinematic mode
+      for the complete landscape HUD.
+    </div>
+
+  </div>
+
+</section>
+
+<div id="backdrop" hidden></div>
+
+<aside id="drawer" hidden>
+
+  <div class="drawerHead">
+    <h2>TruthScan</h2>
+    <button id="closeDrawer">✕</button>
+  </div>
+
+  <div class="drawerTitle">INTERVIEW</div>
+
+  <input id="subjectName" type="text"
+    value="Subject 01"
+    placeholder="Visible subject name">
+
+  <input id="interviewerName" type="text"
+    value="Interviewer"
+    placeholder="Interviewer name"
+    style="margin-top:8px">
+
+  <div class="two">
+
+    <label class="button" for="upload">
+      New video
+    </label>
+
+    <button id="remove">Remove video</button>
+
+  </div>
+
+  <div id="speechSection">
+
+    <div class="drawerTitle">
+      AI TRANSCRIPTION
+    </div>
+
+    <button id="transcribe" class="primary full">
+      ✦ Generate English subtitles
+    </button>
+
+    <button id="cancelSpeech" class="full" hidden>
+      Cancel processing
+    </button>
+
+    <progress id="progress" hidden></progress>
+
+    <div id="speechStatus">
+      Generate subtitles from your video or import
+      an existing subtitle file.
+    </div>
+
+    <div class="two">
+
+      <label class="button" for="subtitleFile">
+        Import SRT / VTT
+      </label>
+
+      <label class="button" for="audioFile">
+        Separate audio
+      </label>
+
+    </div>
+
+    <label class="setting">
+      Show cinematic subtitles
+      <input id="showSubs" type="checkbox" checked>
+    </label>
+
+    <div class="note">
+      Local Whisper requires an internet connection
+      for its first model download. Short clips work
+      best on iPhone. Speaker roles can be imported
+      or assigned below. Unlabeled speech is not
+      automatically attributed to a person.
+    </div>
+
+    <div class="two">
+
+      <button id="exportSRT">Export SRT</button>
+
+      <button id="exportJSON">Export JSON</button>
+
+    </div>
+
+    <div id="transcript"></div>
+
+  </div>
+
+  <div class="drawerTitle">VISUAL TRACKING</div>
+
+  <label class="setting">
+    Facial wireframe
+    <input id="showMesh" type="checkbox" checked>
+  </label>
+
+  <label class="setting">
+    Facial surface shading
+    <input id="showSurface" type="checkbox" checked>
+  </label>
+
+  <label class="setting">
+    Eye connection lines
+    <input id="showConnectors" type="checkbox" checked>
+  </label>
+
+  <label class="setting">
+    Automatic face centering
+    <input id="follow" type="checkbox" checked>
+  </label>
+
+  <label class="setting">
+    All analysis instruments
+    <input id="showHUD" type="checkbox" checked>
+  </label>
+
+  <div class="setting">
+    <span>Magnification</span>
+    <b id="zoomValue">1.0×</b>
   </div>
 
   <input id="zoom" type="range"
-    min="1" max="20" step=".1" value="1">
+    min="1" max="8" step=".1" value="1">
 
-  <div class="row">
+  <div class="setting">
+    <span>Wireframe visibility</span>
+    <b id="opacityValue">65%</b>
+  </div>
+
+  <input id="meshOpacity" type="range"
+    min="10" max="100" value="65">
+
+  <div class="setting">
     <span>Brightness</span>
-    <span id="brightnessText">100%</span>
+    <b id="brightnessValue">100%</b>
   </div>
 
   <input id="brightness" type="range"
-    min="40" max="220" value="100">
+    min="50" max="175" value="100">
 
-  <div class="row">
+  <div class="setting">
     <span>Contrast</span>
-    <span id="contrastText">100%</span>
+    <b id="contrastValue">105%</b>
   </div>
 
   <input id="contrast" type="range"
-    min="40" max="220" value="100">
+    min="50" max="180" value="105">
 
-  <div class="row">
-    <span>Colour saturation</span>
-    <span id="saturationText">100%</span>
-  </div>
-
-  <input id="saturation" type="range"
-    min="0" max="200" value="100">
-
-  <label class="setting">
-    Automatic face following
-    <input id="followFace" type="checkbox" checked>
-  </label>
-
-  <div class="grid">
-    <button id="resetZoom">Reset view</button>
-    <button id="fullscreen">⛶ Full screen</button>
-  </div>
-
-  <div class="note">
-    Tap a face to select and magnify it.
-    Following uses position and face size, not
-    identity recognition. Digital zoom cannot
-    recover detail missing from the original video.
-  </div>
-
-</section>
-
-<section class="card" id="captions">
-
-  <div class="title">
-    03 / INTERVIEW TRANSCRIPT
-    <span>WHISPER AI</span>
-  </div>
-
-  <button id="transcribe" class="primary full">
-    ✦ Generate English subtitles
+  <button id="resetView" class="full">
+    Reset subject and view
   </button>
 
-  <div id="audioMessage"></div>
+  <div class="drawerTitle">MOUTH MAGNIFICATION</div>
 
-  <label class="setting">
-    Show subtitles on footage
-    <input id="showSubs" type="checkbox" checked>
-  </label>
+  <canvas id="mouth" width="600" height="250"></canvas>
 
-  <div id="transcript">
-    No transcript generated.
+  <div id="mouthInfo" class="note">
+    Waiting for visible landmarks.
   </div>
 
-  <div id="interviewStats">
-    Generate subtitles and assign each speaker.
-  </div>
+  <div class="drawerTitle">MEASUREMENT HISTORY</div>
 
-  <div class="grid">
-    <button id="copyTranscript">
-      Copy transcript
-    </button>
-
-    <button id="exportSRT">
-      Export SRT
-    </button>
-  </div>
-
-  <div class="note">
-    Speech is transcribed locally using an optional
-    downloaded model. Assign interviewer and subject
-    labels manually. A subtitle segment can contain
-    more than one speaker. Verify the transcript
-    against the original recording.
-  </div>
-
-</section>
-
-<section class="card" id="audio">
-
-  <div class="title">
-    04 / AUDIO PROCESSING
-    <span>DSP</span>
-  </div>
-
-  <div class="row">
-    <span>Voice amplification</span>
-    <span id="gainText">100%</span>
-  </div>
-
-  <input id="gain" type="range"
-    min="0" max="400" value="100">
-
-  <label class="setting">
-    Speech frequency filter
-    <input type="checkbox" id="speechFilter">
-  </label>
-
-  <button class="full" id="resetAudio">
-    Reset audio
+  <button id="exportData" class="full">
+    Export tracking data CSV
   </button>
 
-  <div class="note">
-    The filter reduces low and high frequencies.
-    Amplification also increases background noise.
-    Start with low headphone volume.
-  </div>
+  <div class="drawerTitle">ENGINE INFORMATION</div>
 
-</section>
-
-<section class="card" id="logs">
-
-  <div class="title">
-    05 / ACTIVITY HISTORY
-    <span id="eventCount">0 EVENTS</span>
-  </div>
-
-  <div id="events">
-    No activity events recorded.
-  </div>
-
-  <div class="grid">
-    <button id="clearLogs">Clear history</button>
-    <button id="exportLogs">Export CSV</button>
-  </div>
+  <div id="diagnostic" class="note"></div>
 
   <div class="note">
-    Tap an activity event to replay that moment.
-    Events describe observed movement, not truth
-    or deception.
+    The coverage percentage describes successful
+    selected-face detections among recent analyzed
+    frames. Initial calibration collects five
+    seconds of usable tracking observations.
+    <br><br>
+    Iris instruments are visualizations driven by
+    detected landmarks, not photographs of the
+    actual iris texture. Blink estimates depend on
+    visibility and inference speed.
+    <br><br>
+    Response latency uses labeled speech timestamps.
+    Facial measurements do not establish honesty,
+    deception, intent or emotional state.
+    <br><br>
+    Video processing occurs locally. External AI
+    models and libraries are downloaded over the
+    internet.
   </div>
 
-</section>
-
-</div>
-
-<div class="column">
-
-<section class="card" id="ocular">
-
-  <div class="title">
-    06 / OCULAR TRACKING
-    <span id="ocularStatus">STANDBY</span>
-  </div>
-
-  <div class="eyeGrid">
-
-    <div class="eyeUnit">
-      <canvas id="irisL"
-        width="360" height="210"></canvas>
-
-      <div class="eyeLabel">
-        LEFT EYE
-        <b id="irisLState">--</b>
-      </div>
-    </div>
-
-    <div class="eyeUnit">
-      <canvas id="irisR"
-        width="360" height="210"></canvas>
-
-      <div class="eyeLabel">
-        RIGHT EYE
-        <b id="irisRState">--</b>
-      </div>
-    </div>
-
-  </div>
-
-  <div class="eyeMetrics">
-
-    <div class="eyeMetric">
-      <strong id="blinkCount">--</strong>
-      <small>BLINKS</small>
-    </div>
-
-    <div class="eyeMetric">
-      <strong id="blinkRate">--</strong>
-      <small>PER MINUTE</small>
-    </div>
-
-    <div class="eyeMetric">
-      <strong id="irisOffset">--</strong>
-      <small>IRIS OFFSET</small>
-    </div>
-
-  </div>
-
-  <div class="note">
-    Iris offset estimates horizontal iris position
-    within the visible eyes. It is not calibrated
-    gaze direction. Blink rate appears after
-    15 seconds of continuous tracking.
-  </div>
-
-</section>
-
-<section class="card" id="analysis">
-
-  <div class="title">
-    07 / FACIAL ANALYSIS
-    <span>LIVE SIGNAL</span>
-  </div>
-
-  <div class="ring">
-
-    <canvas id="ringCanvas"
-      width="520" height="520"></canvas>
-
-    <div class="ringInner">
-
-      <div class="caption">FACIAL</div>
-
-      <div id="score">--</div>
-
-      <div class="caption">ACTIVITY</div>
-
-    </div>
-
-  </div>
-
-  <div id="result">AWAITING FOOTAGE</div>
-
-  <div id="metrics"></div>
-
-  <div class="note">
-    Values are normalized movement indicators.
-    Talking, blinking, expressions and head
-    movement increase activity. These measurements
-    cannot determine whether a statement is true.
-  </div>
-
-</section>
-
-<section class="card" id="mouthSection">
-
-  <div class="title">
-    08 / MOUTH TRACKING
-    <span id="mouthQuality">WAITING</span>
-  </div>
-
-  <div id="mouthbox">
-
-    <canvas id="mouth"
-      width="600" height="250"></canvas>
-
-    <div id="mouthEmpty">
-      Waiting for a visible face
-    </div>
-
-  </div>
-
-  <div class="row">
-    <span>Mouth opening</span>
-    <span id="openingText">--</span>
-  </div>
-
-  <div class="track">
-    <div id="opening" class="fill"></div>
-  </div>
-
-  <div class="row">
-    <span>Original mouth width</span>
-    <span id="mouthPixels">--</span>
-  </div>
-
-  <div class="note">
-    Magnification shows visible lip movements.
-    Detail depends on the original video
-    resolution, lighting and orientation.
-  </div>
-
-</section>
-
-<section class="card">
-
-  <div class="title">
-    09 / ACTIVITY SIGNAL
-    <span>RECENT</span>
-  </div>
-
-  <canvas id="graph"
-    width="720" height="230"></canvas>
-
-</section>
-
-<section class="card" id="settings">
-
-  <div class="title">
-    10 / ENGINE SETTINGS
-    <span>V3.0</span>
-  </div>
-
-  <label class="setting">
-    Facial reconstruction overlay
-    <input type="checkbox" id="showMesh" checked>
-  </label>
-
-  <label class="setting">
-    Iris crosshairs
-    <input type="checkbox" id="showIris" checked>
-  </label>
-
-  <label class="setting">
-    Video activity indicator
-    <input type="checkbox" id="showRing" checked>
-  </label>
-
-  <label class="setting">
-    Mouth magnification
-    <input type="checkbox" id="showMouth" checked>
-  </label>
-
-  <label class="setting">
-    Activity notifications
-    <input type="checkbox" id="showAlerts">
-  </label>
-
-  <div class="row">
-    <span>Activity threshold</span>
-    <span id="thresholdText">70%</span>
-  </div>
-
-  <input type="range" id="threshold"
-    min="20" max="95" value="70">
-
-  <button id="remove" class="full">
-    Remove current footage
-  </button>
-
-</section>
-
-</div>
-
-</div>
-
-<div class="note" style="text-align:center">
-  Video analysis runs in your browser. External
-  libraries and AI models are downloaded over the
-  internet. This implementation does not upload
-  selected recordings to a transcription server.
-  Only analyze recordings you have permission to use.
-</div>
-
-<footer>
-  TRUTHSCAN 3.0 • LOCAL ANALYSIS ENGINE
-</footer>
-
-</main>
-
-<nav>
-  <button data-target="scan"><b>⌂</b>Home</button>
-  <button data-target="ocular"><b>◉</b>Eyes</button>
-  <button data-target="analysis"><b>◎</b>Analysis</button>
-  <button data-target="captions"><b>≋</b>Interview</button>
-  <button data-target="settings"><b>⚙</b>Settings</button>
-</nav>
+</aside>
 
 <script type="module">
 
 /* ==========================================================
-   TRUTHSCAN 3.0 — CORE
+   TRUTHSCAN 4.0
    ========================================================== */
 
 const $ = id => document.getElementById(id);
 
-const video = $("source");
+const video = $("video");
 
-const mesh = $("mesh");
-const ctx = mesh.getContext("2d");
+const wire = $("wire");
+const ctx = wire.getContext("2d");
 
-const mouth = $("mouth");
-const mc = mouth.getContext("2d");
+const leftEye = $("leftEye").getContext("2d");
+const rightEye = $("rightEye").getContext("2d");
 
-const graph = $("graph");
-const gc = graph.getContext("2d");
+const graph = $("eyeGraph").getContext("2d");
 
-const eyeL = $("irisL").getContext("2d");
-const eyeR = $("irisR").getContext("2d");
+const ring = $("ring").getContext("2d");
 
-const ring = $("ringCanvas");
-const rc = ring.getContext("2d");
+const intro = $("introRing").getContext("2d");
 
-const mini = $("miniRing");
-const miniCtx = mini.getContext("2d");
+const clockCtx = $("clockFace").getContext("2d");
+
+const waveCtx = $("ringWave").getContext("2d");
+
+const speakerCtx = $("speakerWave").getContext("2d");
+
+const mouthCtx = $("mouth").getContext("2d");
 
 const sample = document.createElement("canvas");
-const sc = sample.getContext("2d");
 
-const clamp = (n,a=0,b=100) =>
+const sampleCtx = sample.getContext("2d");
+
+const PI = Math.PI;
+const TAU = PI*2;
+
+const clamp = (n,a=0,b=1)=>
   Math.max(a,Math.min(b,n));
 
-const reduceMotion = matchMedia(
+const reducedMotion = matchMedia(
   "(prefers-reduced-motion: reduce)"
 ).matches;
 
 let file = null;
-let url = null;
-
+let fileURL = null;
 let detector = null;
-let modelFailed = false;
-let edges = [];
+let engine = "LOADING";
 
-let generation = 0;
-
-let points = null;
+let face = null;
+let displayedFace = null;
 let anchor = null;
 let selected = false;
 
-let centerX = .5;
-let centerY = .5;
+let viewport = {
+  x:0,y:0,w:1440,h:720
+};
+
+let focusX = .5;
+let focusY = .5;
 
 let lastSeen = -Infinity;
-let lastDetection = -Infinity;
-let lastTimestamp = 0;
 let lastFrame = -1;
-let detectionCost = 22;
-let detectionInterval = 35;
+let lastDetect = -Infinity;
+let lastTimestamp = 0;
 
-let previous = null;
-let previousTime = -1;
-let previousNose = null;
+let interval = 36;
+let inferenceCost = 22;
 
-let score = 0;
-let displayedScore = 0;
+let lastMeasureTime = -1;
+let calibration = 0;
 
 let history = [];
-let events = [];
-let subtitles = [];
-
-let lastAlert = -100;
-let popupTimer = null;
-
+let eyeHistory = [];
+let measurements = [];
 let blinkTimes = [];
 let blinkClosed = false;
 let blinkStart = 0;
-let eyeStart = null;
-let irisPosition = 0;
+let trackingStart = null;
 
-let renderFrames = 0;
-let detectFrames = 0;
-let fpsTime = performance.now();
+let eyeState = [
+  {x:0,y:0,open:1,valid:false},
+  {x:0,y:0,open:1,valid:false}
+];
 
-let lastRing = 0;
-let lastError = 0;
+let frameCounter = 0;
+let detectionCounter = 0;
+let fpsStart = performance.now();
 
-let audioContext = null;
-let audioSource = null;
-let gainNode = null;
-let highPass = null;
-let lowPass = null;
-let compressor = null;
+let triangulation = null;
+let meshEdges = [];
 
-let transcriber = null;
-let transcribing = false;
+let lastArt = 0;
+let lastEyeDraw = 0;
+let lastDiagnostic = 0;
 
 let dirty = true;
+let controlTimer;
 
-const metrics = {
-  lip:"Lip movement",
-  eye:"Eye closure",
-  brow:"Eyebrow movement",
-  expression:"Expression change",
-  head:"Head movement"
-};
+let subtitles = [];
+let captionKey = "";
+let lastSpeaker = "";
 
-for(const [id,label] of Object.entries(metrics)){
-  $("metrics").insertAdjacentHTML("beforeend",`
-    <div class="metric">
-      <div class="row">
-        <span>${label}</span>
-        <span id="${id}Text">0%</span>
-      </div>
-      <div class="track">
-        <div class="fill" id="${id}"></div>
-      </div>
-    </div>
-  `);
+let speechJob = 0;
+let speechWorker = null;
+let transcribing = false;
+let runSpeechReject = null;
+
+let generation = 0;
+
+let soundLevel = 0;
+let audioContext = null;
+let analyser = null;
+let audioSource = null;
+let audioValues = null;
+
+const faceIDs = [
+  10,338,297,332,284,251,389,356,454,
+  323,361,288,397,365,379,378,400,377,
+  152,148,176,149,150,136,172,58,132,
+  93,234,127,162,21,54,103,67,109,
+
+  70,105,107,55,
+  336,334,300,285,
+
+  33,160,158,133,153,144,
+  362,385,387,263,373,380,
+
+  168,6,197,195,5,1,2,98,327,
+
+  61,37,0,267,291,314,17,84,
+
+  50,280,101,330,205,425,
+
+  13,14,9,151,199
+];
+
+const uniqueIDs = [...new Set(faceIDs)];
+
+const $all = selector =>
+  [...document.querySelectorAll(selector)];
+
+function clock(s){
+  if(!Number.isFinite(s)) return "00:00";
+
+  s = Math.max(0,s);
+
+  return String(Math.floor(s/60)).padStart(2,"0")+
+    ":"+
+    String(Math.floor(s%60)).padStart(2,"0");
 }
 
-function clock(seconds){
-  if(!Number.isFinite(seconds)) return "00:00";
-
-  seconds = Math.max(0,seconds);
-
-  return String(Math.floor(seconds/60))
-    .padStart(2,"0")+":"+
-    String(Math.floor(seconds%60))
-    .padStart(2,"0");
-}
-
-function metric(id,value){
-  const n = Math.round(clamp(value));
-
-  $(id+"Text").textContent = n+"%";
-  $(id).style.width = n+"%";
-}
-
-function gauge(value){
-  const n = Math.round(clamp(value));
-
-  $("score").textContent = n+"%";
-  $("miniValue").textContent = n+"%";
-
-  $("result").textContent =
-    n>=70 ? "ELEVATED FACIAL ACTIVITY" :
-    n>=40 ? "MODERATE FACIAL ACTIVITY" :
-    "LOW FACIAL ACTIVITY";
-}
-
-function download(text,type,name){
+function download(text,name,type){
   const blob = new Blob([text],{type});
 
-  const href = URL.createObjectURL(blob);
+  const url = URL.createObjectURL(blob);
 
   const a = document.createElement("a");
 
-  a.href = href;
+  a.href = url;
   a.download = name;
 
   document.body.append(a);
-
   a.click();
   a.remove();
 
-  setTimeout(
-    ()=>URL.revokeObjectURL(href),
-    15000
-  );
+  setTimeout(()=>URL.revokeObjectURL(url),15000);
+}
+
+function notice(text){
+  $("notice").textContent = text;
+}
+
+function errorText(error){
+  return String(
+    error?.message||error||"Unknown error"
+  ).slice(0,450);
 }
 
 /* ==========================================================
-   ORGANIC ANIMATED INDICATOR
+   FLUID ENERGY RING
    ========================================================== */
 
-function drawRing(now){
-  if(now-lastRing<32) return;
+function energyRing(g,t,intensity=0){
+  const w = g.canvas.width;
 
-  lastRing = now;
+  g.clearRect(0,0,w,w);
 
-  displayedScore +=
-    (score-displayedScore)*.12;
+  g.save();
 
-  const t = reduceMotion ? 0 : now*.001;
+  g.translate(w/2,w/2);
 
-  const amount = displayedScore/100;
+  g.scale(w/640,w/640);
 
-  rc.clearRect(0,0,520,520);
-
-  rc.save();
-  rc.translate(260,260);
-
-  const glow = rc.createRadialGradient(
-    0,0,125,0,0,255
+  const glow = g.createRadialGradient(
+    0,0,145,0,0,315
   );
 
-  glow.addColorStop(0,"rgba(70,220,245,0)");
-  glow.addColorStop(.56,"rgba(75,241,255,.09)");
-  glow.addColorStop(1,"rgba(70,220,245,0)");
+  glow.addColorStop(0,"rgba(15,80,100,0)");
+  glow.addColorStop(.42,"rgba(39,216,240,.09)");
+  glow.addColorStop(.65,"rgba(53,231,255,.12)");
+  glow.addColorStop(1,"rgba(25,190,235,0)");
 
-  rc.fillStyle = glow;
+  g.fillStyle = glow;
 
-  rc.beginPath();
-  rc.arc(0,0,255,0,Math.PI*2);
-  rc.fill();
+  g.beginPath();
+  g.arc(0,0,318,0,TAU);
+  g.fill();
 
-  for(let i=0;i<120;i++){
-    const a = i/120*Math.PI*2;
-    const r = 235;
-    const length = i%10===0 ? 11 : 3;
+  g.strokeStyle = "rgba(136,233,250,.25)";
+  g.lineWidth = 1.3;
 
-    rc.strokeStyle = i%10===0
-      ? "rgba(156,247,255,.58)"
-      : "rgba(156,247,255,.19)";
+  g.beginPath();
+  g.arc(0,0,284,0,TAU);
+  g.stroke();
 
-    rc.lineWidth = 1.2;
+  for(let i=0;i<180;i++){
+    const a = i/180*TAU;
+    const r = 287;
 
-    rc.beginPath();
+    const length = i%15===0
+      ? 12 : i%5===0 ? 6 : 3;
 
-    rc.moveTo(
+    g.strokeStyle = i%15===0
+      ? "rgba(192,255,255,.8)"
+      : "rgba(109,231,249,.35)";
+
+    g.beginPath();
+
+    g.moveTo(
       Math.cos(a)*r,
       Math.sin(a)*r
     );
 
-    rc.lineTo(
+    g.lineTo(
       Math.cos(a)*(r+length),
       Math.sin(a)*(r+length)
     );
 
-    rc.stroke();
+    g.stroke();
   }
 
-  rc.globalCompositeOperation = "lighter";
+  g.globalCompositeOperation = "lighter";
 
-  for(let layer=0;layer<16;layer++){
-    const q = layer/15;
+  function position(a,q,layer){
+    return 224+
+      Math.sin(a*3+t*.76+q*2.9+layer)*
+        (19+intensity*6)+
+      Math.cos(a*2-t*.57+q*4.2+layer)*18+
+      Math.sin(a*5+t*.43+q*3.1)*10+
+      Math.cos(a*7-t*.28+q*1.6)*3+
+      q*21;
+  }
 
-    rc.beginPath();
+  for(let layer=0;layer<2;layer++){
+    for(let i=0;i<23;i++){
+      const q = i/22;
 
-    for(let i=0;i<=160;i++){
-      const a = i/160*Math.PI*2;
+      g.beginPath();
 
-      const r =
-        183+q*16+
-        Math.sin(a*3+t*.85+q*3.1)*
-          (12+amount*8)+
-        Math.cos(a*5-t*.62+q*2.7)*8+
-        Math.sin(a*2+t*.48+q*6.2)*12+
-        Math.cos(a*7+t*.35+q*1.7)*3;
+      for(let j=0;j<=180;j++){
+        const a = j/180*TAU;
 
-      const x = Math.cos(a)*r;
-      const y = Math.sin(a)*r;
+        const r = position(a,q,layer*1.8);
 
-      if(i===0) rc.moveTo(x,y);
-      else rc.lineTo(x,y);
+        const x = Math.cos(a)*r;
+        const y = Math.sin(a)*r;
+
+        if(j===0) g.moveTo(x,y);
+        else g.lineTo(x,y);
+      }
+
+      g.closePath();
+
+      g.lineWidth = 1.1+q*.6;
+
+      g.strokeStyle =
+        `rgba(70,223,249,${.065+q*.052})`;
+
+      g.stroke();
     }
-
-    rc.closePath();
-
-    rc.lineWidth = 1.15;
-
-    rc.strokeStyle =
-      `rgba(92,235,255,${.09+q*.12})`;
-
-    rc.stroke();
   }
 
-  for(let i=0;i<150;i++){
-    const a = i*2.39996+t*.04;
+  for(let i=0;i<280;i++){
+    const a = i*2.399963+t*.055;
 
-    const r = 209+
-      Math.sin(i*8.12+t*.65)*16;
+    const r = 252+
+      Math.sin(i*7.31+t*.6)*26;
 
-    rc.fillStyle =
-      `rgba(174,255,255,${
-        .19+.14*Math.cos(i+t)
-      })`;
+    const brightness =
+      .18+.15*Math.cos(i+t*.9);
 
-    rc.fillRect(
+    g.fillStyle =
+      `rgba(164,251,255,${brightness})`;
+
+    g.fillRect(
       Math.cos(a)*r,
       Math.sin(a)*r,
-      1.9,1.9
+      1.8,1.8
     );
   }
 
-  rc.restore();
+  g.restore();
+}
 
-  if(file&&$("showRing").checked){
-    miniCtx.clearRect(0,0,260,260);
-    miniCtx.drawImage(ring,0,0,260,260);
+/* ==========================================================
+   OCULAR INSTRUMENTS
+   ========================================================== */
+
+function drawOcular(g,state,t){
+  g.clearRect(0,0,280,280);
+
+  g.save();
+  g.translate(140,140);
+
+  const glow = g.createRadialGradient(
+    0,0,5,0,0,130
+  );
+
+  glow.addColorStop(0,"#133945");
+  glow.addColorStop(.45,"#123847");
+  glow.addColorStop(.75,"#0c2634");
+  glow.addColorStop(1,"#030b11");
+
+  g.fillStyle = glow;
+
+  g.beginPath();
+  g.arc(0,0,120,0,TAU);
+  g.fill();
+
+  for(let i=0;i<4;i++){
+    g.beginPath();
+
+    g.arc(0,0,94+i*8,0,TAU);
+
+    g.lineWidth = i===0?2:1;
+
+    g.strokeStyle =
+      `rgba(137,238,251,${.17+i*.045})`;
+
+    g.stroke();
+  }
+
+  for(let i=0;i<120;i++){
+    const a = i/120*TAU;
+
+    const length = i%10===0?14:5;
+
+    g.strokeStyle = i%10===0
+      ? "#a0ecf5"
+      : "#5e9ca7";
+
+    g.lineWidth = i%10===0?2:1;
+
+    g.beginPath();
+
+    g.moveTo(Math.cos(a)*109,Math.sin(a)*109);
+
+    g.lineTo(
+      Math.cos(a)*(109+length),
+      Math.sin(a)*(109+length)
+    );
+
+    g.stroke();
+  }
+
+  g.save();
+
+  g.beginPath();
+  g.arc(0,0,95,0,TAU);
+  g.clip();
+
+  g.scale(
+    1,
+    state.valid?Math.max(.08,state.open):1
+  );
+
+  g.translate(state.x*32,state.y*24);
+
+  const gradient = g.createRadialGradient(
+    0,0,18,0,0,92
+  );
+
+  gradient.addColorStop(0,"#88ffff");
+  gradient.addColorStop(.32,"#3294a8");
+  gradient.addColorStop(.77,"#174357");
+  gradient.addColorStop(1,"#04131c");
+
+  g.globalAlpha = state.valid?1:.35;
+
+  g.fillStyle = gradient;
+
+  g.beginPath();
+  g.arc(0,0,89,0,TAU);
+  g.fill();
+
+  g.globalCompositeOperation = "lighter";
+
+  for(let i=0;i<200;i++){
+    const a = i/200*TAU;
+
+    const r1 = 25+
+      Math.sin(i*5.17)*7;
+
+    const r2 = 66+
+      Math.sin(i*17.3)*15+
+      Math.cos(i*4.41)*6;
+
+    const bend = Math.sin(i*13.5)*.04;
+
+    g.strokeStyle =
+      `rgba(111,235,255,${
+        .08+.11*(1+Math.sin(i*19.33))
+      })`;
+
+    g.lineWidth = .7+
+      Math.abs(Math.sin(i*1.43))*1.1;
+
+    g.beginPath();
+
+    g.moveTo(
+      Math.cos(a)*r1,
+      Math.sin(a)*r1
+    );
+
+    g.lineTo(
+      Math.cos(a+bend)*r2,
+      Math.sin(a+bend)*r2
+    );
+
+    g.stroke();
+  }
+
+  g.globalCompositeOperation = "source-over";
+
+  g.fillStyle = "#04121c";
+
+  g.beginPath();
+  g.arc(0,0,25,0,TAU);
+  g.fill();
+
+  g.strokeStyle = "#9ef7ff";
+  g.lineWidth = 2;
+
+  g.beginPath();
+  g.arc(0,0,25,0,TAU);
+  g.stroke();
+
+  g.fillStyle = "#ddffff";
+
+  g.beginPath();
+  g.arc(-5,-6,4,0,TAU);
+  g.fill();
+
+  g.strokeStyle = "#c9ffffaa";
+  g.lineWidth = 1.5;
+
+  g.beginPath();
+  g.moveTo(-45,0);
+  g.lineTo(45,0);
+  g.moveTo(0,-45);
+  g.lineTo(0,45);
+  g.stroke();
+
+  g.restore();
+
+  g.strokeStyle = "#8af5fa88";
+  g.lineWidth = 2.6;
+
+  g.beginPath();
+  g.arc(0,0,103,t*.12,t*.12+1.15);
+  g.stroke();
+
+  g.restore();
+}
+
+function drawClock(seconds){
+  const g = clockCtx;
+
+  g.clearRect(0,0,140,140);
+
+  g.save();
+  g.translate(70,70);
+
+  g.strokeStyle = "#6cb7c566";
+  g.lineWidth = 1.8;
+
+  g.beginPath();
+  g.arc(0,0,62,0,TAU);
+  g.stroke();
+
+  for(let i=0;i<40;i++){
+    const a = i/40*TAU;
+
+    const size = i%5===0?10:4;
+
+    g.strokeStyle = i%5===0
+      ? "#9ceef4"
+      : "#527884";
+
+    g.beginPath();
+
+    g.moveTo(
+      Math.cos(a)*55,
+      Math.sin(a)*55
+    );
+
+    g.lineTo(
+      Math.cos(a)*(55-size),
+      Math.sin(a)*(55-size)
+    );
+
+    g.stroke();
+  }
+
+  const angle =
+    -PI/2+((seconds||0)%10)/10*TAU;
+
+  g.strokeStyle = "#b2ffff";
+  g.lineWidth = 3;
+
+  g.beginPath();
+  g.moveTo(0,0);
+
+  g.lineTo(
+    Math.cos(angle)*43,
+    Math.sin(angle)*43
+  );
+
+  g.stroke();
+
+  g.fillStyle = "#acffff";
+
+  g.beginPath();
+  g.arc(0,0,4,0,TAU);
+  g.fill();
+
+  g.restore();
+}
+
+function drawEyeGraph(){
+  const g = graph;
+
+  const w = g.canvas.width;
+  const h = g.canvas.height;
+
+  g.clearRect(0,0,w,h);
+
+  g.strokeStyle = "#78daed22";
+  g.lineWidth = 1;
+
+  g.beginPath();
+  g.moveTo(0,h*.5);
+  g.lineTo(w,h*.5);
+  g.stroke();
+
+  if(eyeHistory.length<2) return;
+
+  g.strokeStyle = "#9ff7f4";
+  g.lineWidth = 2.5;
+  g.shadowColor = "#77faff";
+  g.shadowBlur = 6;
+
+  g.beginPath();
+
+  eyeHistory.forEach((value,i)=>{
+    const x = w*(i+120-eyeHistory.length)/119;
+
+    const y = 5+(1-value)*(h-10);
+
+    if(i===0) g.moveTo(x,y);
+    else g.lineTo(x,y);
+  });
+
+  g.stroke();
+
+  g.shadowBlur = 0;
+}
+
+/* ==========================================================
+   REAL AUDIO WAVEFORM
+   ========================================================== */
+
+function startSound(){
+  if(audioContext){
+    audioContext.resume().catch(()=>{});
+    return;
+  }
+
+  try{
+    const AC = window.AudioContext||
+      window.webkitAudioContext;
+
+    if(!AC) return;
+
+    audioContext = new AC();
+
+    analyser = audioContext.createAnalyser();
+
+    analyser.fftSize = 256;
+
+    analyser.smoothingTimeConstant = .76;
+
+    audioValues = new Uint8Array(
+      analyser.frequencyBinCount
+    );
+
+    audioSource =
+      audioContext.createMediaElementSource(video);
+
+    audioSource.connect(analyser);
+
+    analyser.connect(audioContext.destination);
+
+    audioContext.resume().catch(()=>{});
+
+  }catch(error){
+    console.warn("Waveform unavailable",error);
+  }
+}
+
+function drawSound(){
+  if(analyser&&audioValues){
+    analyser.getByteFrequencyData(audioValues);
+
+    soundLevel =
+      audioValues.slice(0,32)
+        .reduce((a,b)=>a+b,0)/(32*255);
+  }
+
+  for(const g of [waveCtx,speakerCtx]){
+    const w = g.canvas.width;
+    const h = g.canvas.height;
+
+    g.clearRect(0,0,w,h);
+
+    const bars = g===waveCtx?48:15;
+
+    const step = w/bars;
+
+    for(let i=0;i<bars;i++){
+      const index = Math.floor(i/bars*48);
+
+      const raw = audioValues&&
+        !video.paused
+        ? audioValues[index]/255
+        : 0;
+
+      const envelope =
+        Math.sin((i+.5)/bars*PI);
+
+      const height =
+        2+raw*h*.9*envelope;
+
+      g.fillStyle = "#a3f4ef";
+
+      g.fillRect(
+        i*step,
+        (h-height)/2,
+        Math.max(1,step*.54),
+        height
+      );
+    }
   }
 }
 
 /* ==========================================================
-   ZOOM AND VIDEO TRANSFORM
+   VIDEO COMPOSITION
    ========================================================== */
 
-function crop(){
-  const z = Number($("zoom").value);
+function updateViewport(){
+  const vw = video.videoWidth;
+  const vh = video.videoHeight;
 
-  const size = 1/z;
+  if(!vw||!vh) return;
 
-  return {
-    x:clamp(centerX-size/2,0,1-size),
-    y:clamp(centerY-size/2,0,1-size),
-    size,z
-  };
-}
+  const W = wire.width;
+  const H = wire.height;
 
-function applyView(){
-  const c = crop();
+  const zoom = Number($("zoom").value);
 
-  const zoomLabel = c.z.toFixed(1)+"×";
+  const scale = Math.max(W/vw,H/vh)*zoom;
 
-  $("zoomText").textContent = zoomLabel;
-  $("zoomHud").textContent = zoomLabel;
+  const w = vw*scale;
+  const h = vh*scale;
 
-  video.style.transform =
-    `translate(${-c.x*c.z*100}%,${
-      -c.y*c.z*100}%) scale(${c.z})`;
+  const x = clamp(
+    W/2-focusX*w,W-w,0
+  );
 
-  for(const id of [
-    "brightness","contrast","saturation"
-  ]){
-    $(id+"Text").textContent =
-      $(id).value+"%";
-  }
+  const y = clamp(
+    H/2-focusY*h,H-h,0
+  );
 
-  const filters =
+  viewport = {x,y,w,h};
+
+  video.style.width = w/W*100+"%";
+  video.style.height = h/H*100+"%";
+
+  video.style.left = x/W*100+"%";
+  video.style.top = y/H*100+"%";
+
+  video.style.filter =
     `brightness(${$("brightness").value}%) `+
-    `contrast(${$("contrast").value}%) `+
-    `saturate(${$("saturation").value}%)`;
+    `contrast(${$("contrast").value}%)`;
 
-  video.style.filter = filters;
-  mouth.style.filter = filters;
+  $("zoomValue").textContent =
+    zoom.toFixed(1)+"×";
+
+  $("brightnessValue").textContent =
+    $("brightness").value+"%";
+
+  $("contrastValue").textContent =
+    $("contrast").value+"%";
 
   dirty = true;
 }
 
-function resetView(){
-  centerX = .5;
-  centerY = .5;
-
-  $("zoom").value = 1;
-  $("brightness").value = 100;
-  $("contrast").value = 100;
-  $("saturation").value = 100;
-
-  applyView();
+function position(p){
+  return {
+    x:viewport.x+p.x*viewport.w,
+    y:viewport.y+p.y*viewport.h
+  };
 }
 
 function setupVideo(){
@@ -1802,295 +2162,572 @@ function setupVideo(){
 
   if(!w||!h) return;
 
-  const displayScale = Math.min(
-    1,1280/Math.max(w,h)
-  );
-
-  mesh.width = Math.max(
-    1,Math.round(w*displayScale)
-  );
-
-  mesh.height = Math.max(
-    1,Math.round(h*displayScale)
-  );
-
-  const inferenceScale = Math.min(
-    1,720/Math.max(w,h)
+  const scale = Math.min(
+    1,800/Math.max(w,h)
   );
 
   sample.width = Math.max(
-    1,Math.round(w*inferenceScale)
+    1,Math.round(w*scale)
   );
 
   sample.height = Math.max(
-    1,Math.round(h*inferenceScale)
-  );
-
-  $("stage").style.aspectRatio = w+"/"+h;
-
-  $("viewer").style.setProperty(
-    "--ratio",w/h
+    1,Math.round(h*scale)
   );
 
   $("resolution").textContent = w+"×"+h;
 
-  $("duration").textContent =
-    clock(video.duration);
-
   $("seek").max =
     Number.isFinite(video.duration)
-      ? video.duration : 100;
+      ? video.duration:100;
 
-  applyView();
+  updateViewport();
 
   lastFrame = -1;
-  dirty = true;
+
+  updateTime();
 }
 
 /* ==========================================================
-   OCULAR TRACKING
+   SPARSE FACIAL RECONSTRUCTION
    ========================================================== */
 
-function blankEye(g){
-  const w = g.canvas.width;
-  const h = g.canvas.height;
+function createGeometry(points){
+  triangulation = [];
+  meshEdges = [];
 
-  g.clearRect(0,0,w,h);
+  if(typeof window.Delaunator==="undefined"){
+    notice(
+      "Triangulation library unavailable. "+
+      "Facial contours remain available."
+    );
+    return;
+  }
 
-  g.fillStyle = "#050c12";
-  g.fillRect(0,0,w,h);
+  const coords = uniqueIDs.map(id=>[
+    points[id].x*video.videoWidth,
+    points[id].y*video.videoHeight
+  ]);
 
-  g.save();
-  g.translate(w/2,h/2);
+  const d = window.Delaunator.from(coords);
 
-  for(let i=0;i<3;i++){
-    g.beginPath();
+  const list = d.triangles;
 
-    g.arc(
-      0,0,32+i*22,0,Math.PI*2
+  const edgeKeys = new Set();
+
+  for(let i=0;i<list.length;i+=3){
+    const a = uniqueIDs[list[i]];
+    const b = uniqueIDs[list[i+1]];
+    const c = uniqueIDs[list[i+2]];
+
+    triangulation.push([a,b,c]);
+
+    for(const [p,q] of [
+      [a,b],[b,c],[c,a]
+    ]){
+      const key =
+        Math.min(p,q)+":"+Math.max(p,q);
+
+      if(!edgeKeys.has(key)){
+        edgeKeys.add(key);
+        meshEdges.push([p,q]);
+      }
+    }
+  }
+}
+
+function drawFacialGraph(){
+  const W = wire.width;
+  const H = wire.height;
+
+  ctx.clearRect(0,0,W,H);
+
+  if(!displayedFace||
+    !$("showMesh").checked) return;
+
+  const points = displayedFace;
+
+  if(!triangulation){
+    createGeometry(points);
+  }
+
+  const mapped = points.map(position);
+
+  const opacity =
+    Number($("meshOpacity").value)/100;
+
+  const faceWidth = Math.abs(
+    mapped[454].x-mapped[234].x
+  );
+
+  const lineWidth = clamp(
+    faceWidth/330,.7,1.8
+  );
+
+  ctx.save();
+
+  ctx.lineJoin = "round";
+  ctx.lineCap = "round";
+
+  if($("showSurface").checked){
+    for(const triangle of triangulation){
+      const a = mapped[triangle[0]];
+      const b = mapped[triangle[1]];
+      const c = mapped[triangle[2]];
+
+      const z = (
+        points[triangle[0]].z+
+        points[triangle[1]].z+
+        points[triangle[2]].z
+      )/3;
+
+      const alpha = clamp(
+        .025-z*.18,.009,.055
+      )*opacity;
+
+      ctx.fillStyle =
+        `rgba(204,236,255,${alpha})`;
+
+      ctx.beginPath();
+
+      ctx.moveTo(a.x,a.y);
+      ctx.lineTo(b.x,b.y);
+      ctx.lineTo(c.x,c.y);
+
+      ctx.closePath();
+      ctx.fill();
+    }
+  }
+
+  for(const [a,b] of meshEdges){
+    const p = mapped[a];
+    const q = mapped[b];
+
+    const depth = (
+      points[a].z+points[b].z
+    )/2;
+
+    const alpha = clamp(
+      .53-depth*1.25,.25,.75
+    )*opacity;
+
+    ctx.strokeStyle =
+      `rgba(238,246,255,${alpha})`;
+
+    ctx.lineWidth = lineWidth;
+
+    ctx.beginPath();
+    ctx.moveTo(p.x,p.y);
+    ctx.lineTo(q.x,q.y);
+    ctx.stroke();
+  }
+
+  function contour(ids,color,width){
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+
+    ctx.beginPath();
+
+    ids.forEach((id,i)=>{
+      const p = mapped[id];
+
+      if(!p) return;
+
+      if(i===0) ctx.moveTo(p.x,p.y);
+      else ctx.lineTo(p.x,p.y);
+    });
+
+    ctx.closePath();
+    ctx.stroke();
+  }
+
+  contour(faceIDs.slice(0,36),
+    `rgba(245,252,255,${opacity*.73})`,
+    lineWidth*1.1
+  );
+
+  contour([
+    61,185,40,39,37,0,267,269,
+    270,409,291,375,321,405,314,
+    17,84,181,91,146
+  ],
+    `rgba(255,245,250,${opacity*.84})`,
+    lineWidth*1.1
+  );
+
+  for(const ids of [
+    [33,160,158,133,153,144],
+    [362,385,387,263,373,380]
+  ]){
+    contour(ids,
+      `rgba(211,249,255,${opacity*.95})`,
+      lineWidth*1.35
+    );
+  }
+
+  const radius = clamp(
+    faceWidth/180,1.05,2.45
+  );
+
+  ctx.fillStyle =
+    `rgba(250,254,255,${opacity*.98})`;
+
+  ctx.shadowColor = "#ebffff";
+  ctx.shadowBlur = 2;
+
+  ctx.beginPath();
+
+  for(const id of uniqueIDs){
+    const p = mapped[id];
+
+    ctx.moveTo(p.x+radius,p.y);
+
+    ctx.arc(
+      p.x,p.y,radius,0,TAU
+    );
+  }
+
+  ctx.fill();
+
+  ctx.shadowBlur = 0;
+
+  if(points.length>=478&&!blinkClosed){
+    for(const id of [468,473]){
+      const center = mapped[id];
+      const edge = mapped[id+1];
+
+      const r = Math.hypot(
+        center.x-edge.x,
+        center.y-edge.y
+      );
+
+      if(r<1) continue;
+
+      ctx.strokeStyle =
+        "rgba(157,243,255,.83)";
+
+      ctx.lineWidth = 1.5;
+
+      ctx.beginPath();
+
+      ctx.arc(
+        center.x,center.y,r*1.1,0,TAU
+      );
+
+      ctx.stroke();
+
+      ctx.strokeStyle =
+        "rgba(229,255,255,.62)";
+
+      ctx.beginPath();
+
+      ctx.arc(
+        center.x,center.y,r*1.42,
+        -.5,1.5
+      );
+
+      ctx.stroke();
+
+      ctx.fillStyle = "#ddffff";
+
+      ctx.beginPath();
+
+      ctx.arc(
+        center.x,center.y,1.65,0,TAU
+      );
+
+      ctx.fill();
+    }
+
+    if($("showConnectors").checked){
+      const a = mapped[468];
+      const b = mapped[473];
+
+      const left = a.x<b.x?a:b;
+      const right = a.x<b.x?b:a;
+
+      ctx.strokeStyle =
+        "rgba(170,229,244,.38)";
+
+      ctx.lineWidth = 1;
+
+      ctx.beginPath();
+
+      ctx.moveTo(W*.266,H*.282);
+
+      ctx.lineTo(
+        left.x-22,left.y
+      );
+
+      ctx.stroke();
+
+      ctx.beginPath();
+
+      ctx.moveTo(right.x+22,right.y);
+
+      ctx.lineTo(W*.714,H*.328);
+
+      ctx.stroke();
+
+      ctx.fillStyle = "#c2faff";
+
+      for(const [x,y] of [
+        [W*.266,H*.282],
+        [W*.714,H*.328]
+      ]){
+        ctx.beginPath();
+        ctx.arc(x,y,2.6,0,TAU);
+        ctx.fill();
+      }
+    }
+  }
+
+  ctx.restore();
+}
+
+/* ==========================================================
+   TRACKING LOGIC
+   ========================================================== */
+
+function chooseFace(faces){
+  let best = Infinity;
+  let index = -1;
+
+  const target = anchor||{
+    x:focusX,y:focusY
+  };
+
+  faces.forEach((candidate,i)=>{
+    const nose = candidate[1];
+
+    if(!nose) return;
+
+    const size = Math.hypot(
+      candidate[454].x-candidate[234].x,
+      candidate[454].y-candidate[234].y
     );
 
-    g.strokeStyle = "#1e3c4b";
-    g.lineWidth = 1;
+    const dist = Math.hypot(
+      nose.x-target.x,
+      nose.y-target.y
+    );
 
-    g.stroke();
+    const sizeCost = target.size
+      ? Math.abs(size-target.size)*.65
+      : 0;
+
+    const cost = dist+sizeCost;
+
+    if(cost<best){
+      best = cost;
+      index = i;
+    }
+  });
+
+  if(anchor?.size&&
+    best>Math.max(.17,anchor.size*.9)){
+    return -1;
   }
 
-  g.strokeStyle = "#203e4a";
+  if(selected&&!anchor?.size&&best>.3){
+    return -1;
+  }
 
-  g.beginPath();
-  g.moveTo(-100,0);
-  g.lineTo(100,0);
-  g.moveTo(0,-80);
-  g.lineTo(0,80);
-  g.stroke();
-
-  g.restore();
+  return index;
 }
 
-function clearEyes(){
-  blankEye(eyeL);
-  blankEye(eyeR);
+function stabilize(raw,dt){
+  if(!face||face.length!==raw.length){
+    return raw.map(p=>({
+      x:p.x,y:p.y,z:p.z||0
+    }));
+  }
 
-  $("ocularStatus").textContent = "STANDBY";
+  const motion = Math.hypot(
+    raw[1].x-face[1].x,
+    raw[1].y-face[1].y
+  );
 
-  $("irisLState").textContent = "--";
-  $("irisRState").textContent = "--";
+  const response = 20+
+    Math.min(85,motion*3100);
 
-  $("irisOffset").textContent = "--";
+  const alpha = 1-Math.exp(
+    -response*clamp(dt,.008,.15)
+  );
+
+  for(let i=0;i<raw.length;i++){
+    const p = raw[i];
+
+    const a = i>=468
+      ? Math.max(alpha,.72)
+      : alpha;
+
+    face[i].x += (p.x-face[i].x)*a;
+    face[i].y += (p.y-face[i].y)*a;
+
+    face[i].z +=
+      ((p.z||0)-face[i].z)*a;
+  }
+
+  return face;
 }
 
-function resetBlinks(){
+function interpolateFace(){
+  if(!face) return;
+
+  if(!displayedFace||
+    displayedFace.length!==face.length){
+    displayedFace = face.map(p=>({...p}));
+
+    dirty = true;
+    return;
+  }
+
+  let moving = false;
+
+  for(let i=0;i<face.length;i++){
+    const a = displayedFace[i];
+    const b = face[i];
+
+    const dx = b.x-a.x;
+    const dy = b.y-a.y;
+
+    if(Math.abs(dx)+Math.abs(dy)>.00002){
+      moving = true;
+    }
+
+    a.x += dx*.57;
+    a.y += dy*.57;
+    a.z += (b.z-a.z)*.57;
+  }
+
+  if(moving) dirty = true;
+}
+
+function resetTracking(keepAnchor=false){
+  face = null;
+  displayedFace = null;
+
+  if(!keepAnchor){
+    anchor = null;
+    selected = false;
+  }
+
+  triangulation = null;
+  meshEdges = [];
+
+  lastSeen = -Infinity;
+  lastFrame = -1;
+
+  trackingStart = null;
   blinkTimes = [];
   blinkClosed = false;
-  eyeStart = null;
-  irisPosition = 0;
 
-  $("blinkCount").textContent = "--";
-  $("blinkRate").textContent = "--";
+  eyeHistory = [];
+
+  eyeState.forEach(s=>{
+    s.x = 0;
+    s.y = 0;
+    s.open = 1;
+    s.valid = false;
+  });
+
+  $("blinkRate").textContent = "-- /min";
+  $("irisStatus").textContent = "Searching";
+  $("faceHUD").textContent = "Searching";
+  $("pointLabel").textContent = "-- PT";
+
+  ctx.clearRect(0,0,wire.width,wire.height);
+
+  mouthCtx.clearRect(0,0,600,250);
+
+  $("mouthInfo").textContent =
+    "Waiting for visible landmarks.";
+
+  drawEyeGraph();
+
+  dirty = true;
 }
 
-function drawEye(g,face,ids){
-  const a = face[ids[0]];
-  const b = face[ids[1]];
-  const iris = face[ids[2]];
+function resetMeasurements(){
+  calibration = 0;
+  history = [];
+  lastMeasureTime = -1;
 
-  if(!a||!b||!iris){
-    blankEye(g);
-    return null;
-  }
+  $("coverage").textContent = "--";
 
-  const vw = video.videoWidth;
-  const vh = video.videoHeight;
+  $("trackingTitle").textContent = "Searching...";
 
-  const ax = a.x*vw;
-  const ay = a.y*vh;
+  $("trackingDetail").textContent =
+    "FACIAL DETECTION";
 
-  const bx = b.x*vw;
-  const by = b.y*vh;
-
-  const ix = iris.x*vw;
-  const iy = iris.y*vh;
-
-  const width = Math.hypot(
-    bx-ax,by-ay
-  );
-
-  if(width<8){
-    blankEye(g);
-    return null;
-  }
-
-  const w = g.canvas.width;
-  const h = g.canvas.height;
-
-  const sw = Math.min(
-    vw,vh*w/h,width*1.85
-  );
-
-  const sh = sw*h/w;
-
-  const cx = (ax+bx)/2;
-  const cy = (ay+by)/2;
-
-  const sx = clamp(cx-sw/2,0,vw-sw);
-  const sy = clamp(cy-sh/2,0,vh-sh);
-
-  g.clearRect(0,0,w,h);
-
-  g.drawImage(
-    video,
-    sx,sy,sw,sh,
-    0,0,w,h
-  );
-
-  const x = (ix-sx)/sw*w;
-  const y = (iy-sy)/sh*h;
-
-  const rim = face[ids[2]+1];
-
-  const radius = rim
-    ? clamp(
-        Math.hypot(
-          (rim.x-iris.x)*vw,
-          (rim.y-iris.y)*vh
-        )*w/sw,
-        5,80
-      )
-    : 18;
-
-  g.fillStyle = "#00233725";
-  g.fillRect(0,0,w,h);
-
-  if($("showIris").checked&&!blinkClosed){
-    g.save();
-
-    g.translate(x,y);
-
-    g.strokeStyle = "#8afaff";
-    g.lineWidth = 1.6;
-
-    g.beginPath();
-    g.arc(0,0,radius,0,Math.PI*2);
-    g.stroke();
-
-    g.beginPath();
-    g.arc(0,0,radius+9,-.6,1.3);
-    g.stroke();
-
-    g.beginPath();
-    g.arc(0,0,radius+9,2.54,4.44);
-    g.stroke();
-
-    g.strokeStyle = "#c8ffff99";
-
-    g.beginPath();
-
-    g.moveTo(-w,0);
-    g.lineTo(-radius-6,0);
-
-    g.moveTo(radius+6,0);
-    g.lineTo(w,0);
-
-    g.moveTo(0,-h);
-    g.lineTo(0,-radius-6);
-
-    g.moveTo(0,radius+6);
-    g.lineTo(0,h);
-
-    g.stroke();
-
-    g.fillStyle = "#d9ffff";
-
-    g.beginPath();
-    g.arc(0,0,2.8,0,Math.PI*2);
-    g.fill();
-
-    g.restore();
-  }
-
-  const left = Math.min(ax,bx);
-  const right = Math.max(ax,bx);
-
-  return clamp(
-    (ix-left)/Math.max(1,right-left),
-    0,1
-  );
+  $("ringBottom").textContent = "TRACKING";
 }
 
-function renderEyes(face){
-  if(!face||face.length<478){
-    clearEyes();
-    return;
+function updateCoverage(time,success){
+  const dt = lastMeasureTime<0
+    ? 0:time-lastMeasureTime;
+
+  if(success&&dt>0&&dt<.5){
+    calibration = Math.min(
+      5,calibration+dt
+    );
   }
 
-  const left = drawEye(
-    eyeL,face,[362,263,473]
+  lastMeasureTime = time;
+
+  history.push({time,success});
+
+  history = history.filter(
+    item=>time-item.time<=10
   );
 
-  const right = drawEye(
-    eyeR,face,[33,133,468]
+  const valid = history.reduce(
+    (n,item)=>n+(item.success?1:0),0
   );
 
-  $("irisLState").textContent =
-    left===null?"LOW DETAIL":"TRACKING";
+  const coverage = history.length
+    ? valid/history.length*100:0;
 
-  $("irisRState").textContent =
-    right===null?"LOW DETAIL":"TRACKING";
+  if(calibration<5){
+    $("ringBottom").textContent = "CALIBRATION";
 
-  if(left===null||right===null){
-    $("ocularStatus").textContent = "LOW DETAIL";
-    $("irisOffset").textContent = "--";
-    return;
+    $("coverage").innerHTML =
+      (calibration/5*100).toFixed(1)+
+      "<small>%</small>";
+
+    $("trackingTitle").textContent =
+      success?"Calibrating...":"Searching...";
+
+    $("trackingDetail").textContent =
+      "LANDMARK ACQUISITION";
+
+  }else{
+    $("ringBottom").textContent = "COVERAGE";
+
+    $("coverage").innerHTML =
+      coverage.toFixed(1)+"<small>%</small>";
+
+    $("trackingTitle").textContent =
+      success?"Tracking active":"Reacquiring...";
+
+    $("trackingDetail").textContent =
+      "SUBJECT TRACKING";
   }
 
-  if(blinkClosed){
-    $("ocularStatus").textContent = "CLOSURE";
-    $("irisOffset").textContent = "--";
-    return;
-  }
-
-  const offset =
-    ((left+right)/2-.5)*100;
-
-  irisPosition +=
-    (offset-irisPosition)*.25;
-
-  const n = Math.round(irisPosition);
-
-  $("irisOffset").textContent =
-    (n>0?"+":"")+n+"%";
-
-  $("ocularStatus").textContent = "● TRACKING";
+  return coverage;
 }
 
-function updateBlinks(values,time){
+function processEyes(values,time){
+  if(!face||face.length<478) return;
+
   const left = values.eyeBlinkLeft;
   const right = values.eyeBlinkRight;
 
   if(left==null||right==null) return;
 
-  if(eyeStart===null) eyeStart = time;
+  if(trackingStart===null){
+    trackingStart = time;
+  }
 
   if(!blinkClosed&&left>.52&&right>.52){
     blinkClosed = true;
@@ -2100,940 +2737,586 @@ function updateBlinks(values,time){
   if(blinkClosed&&left<.29&&right<.29){
     const duration = time-blinkStart;
 
-    if(duration>=.045&&duration<=.65){
+    if(duration>.035&&duration<.7){
       blinkTimes.push(time);
     }
 
     blinkClosed = false;
   }
 
-  const elapsed = time-eyeStart;
-
-  const recent = blinkTimes.filter(
+  blinkTimes = blinkTimes.filter(
     t=>time-t<=60
   );
 
-  $("blinkCount").textContent =
-    blinkTimes.length;
+  const elapsed = time-trackingStart;
 
   $("blinkRate").textContent =
     elapsed>=15
-      ? Math.round(
-          recent.length*60/Math.min(60,elapsed)
-        )
-      : "--";
+      ? (blinkTimes.length*60/
+        Math.min(60,elapsed)).toFixed(1)+
+        " /min"
+      : "-- /min";
+
+  $("irisStatus").textContent =
+    blinkClosed?"Closure":"Tracking";
+
+  const openness =
+    clamp(1-(left+right)/2);
+
+  eyeHistory.push(openness);
+
+  if(eyeHistory.length>120){
+    eyeHistory.shift();
+  }
+
+  drawEyeGraph();
+
+  const groups = [
+    [33,133,468,right],
+    [362,263,473,left]
+  ];
+
+  groups.forEach(([a,b,c,closure],i)=>{
+    const p = face[a];
+    const q = face[b];
+    const iris = face[c];
+
+    const vw = video.videoWidth;
+    const vh = video.videoHeight;
+
+    const dx = (q.x-p.x)*vw;
+    const dy = (q.y-p.y)*vh;
+
+    const width = Math.hypot(dx,dy);
+
+    const state = eyeState[i];
+
+    if(width<8){
+      state.valid = false;
+      return;
+    }
+
+    const cx = (p.x+q.x)/2;
+    const cy = (p.y+q.y)/2;
+
+    const offsetX = (iris.x-cx)*vw;
+    const offsetY = (iris.y-cy)*vh;
+
+    const axisX = dx/width;
+    const axisY = dy/width;
+
+    const horizontal =
+      (offsetX*axisX+offsetY*axisY)/width;
+
+    const vertical =
+      (-offsetX*axisY+offsetY*axisX)/width;
+
+    state.x += (
+      clamp(horizontal*5,-1,1)-state.x
+    )*.36;
+
+    state.y += (
+      clamp(vertical*7,-1,1)-state.y
+    )*.36;
+
+    state.open += (
+      clamp(1-closure)-state.open
+    )*.7;
+
+    state.valid = true;
+  });
 }
 
-/* ==========================================================
-   MOUTH TRACKING
-   ========================================================== */
-
-function clearMouth(){
-  mc.clearRect(0,0,mouth.width,mouth.height);
-
-  $("mouthEmpty").style.display = "grid";
-
-  $("mouthEmpty").textContent =
-    $("showMouth").checked
-      ? "Waiting for a visible face"
-      : "Mouth tracking disabled";
-
-  $("mouthQuality").textContent = "WAITING";
-  $("mouthPixels").textContent = "--";
-  $("openingText").textContent = "--";
-  $("opening").style.width = "0%";
-}
-
-function drawMouth(face){
-  if(!$("showMouth").checked) return;
-
-  const left = face[61];
-  const right = face[291];
-  const top = face[13];
-  const bottom = face[14];
-
-  if(!left||!right||!top||!bottom) return;
+function drawMouth(){
+  if(!face||$("drawer").hidden) return;
 
   const vw = video.videoWidth;
   const vh = video.videoHeight;
 
-  const x1 = left.x*vw;
-  const y1 = left.y*vh;
+  const a = face[61];
+  const b = face[291];
+  const top = face[13];
+  const bottom = face[14];
 
-  const x2 = right.x*vw;
-  const y2 = right.y*vh;
+  const width = Math.hypot(
+    (b.x-a.x)*vw,
+    (b.y-a.y)*vh
+  );
 
-  const width = Math.hypot(x2-x1,y2-y1);
+  if(width<4) return;
 
-  if(width<3){
-    clearMouth();
-    return;
-  }
-
-  const cx = (x1+x2)/2;
+  const cx = (a.x+b.x)*vw/2;
   const cy = (top.y+bottom.y)*vh/2;
 
-  const sw = Math.min(vw,vh*2.4,width*1.9);
-  const sh = sw/2.4;
+  const w = Math.min(
+    width*1.9,vw,vh*2.4
+  );
 
-  const sx = clamp(cx-sw/2,0,vw-sw);
-  const sy = clamp(cy-sh/2,0,vh-sh);
+  const h = w/2.4;
 
-  mc.drawImage(
+  mouthCtx.drawImage(
     video,
-    sx,sy,sw,sh,
-    0,0,mouth.width,mouth.height
+    clamp(cx-w/2,0,vw-w),
+    clamp(cy-h/2,0,vh-h),
+    w,h,
+    0,0,600,250
   );
 
-  $("mouthEmpty").style.display = "none";
-
-  $("mouthPixels").textContent =
-    Math.round(width)+" px";
-
-  $("mouthQuality").textContent =
-    width>=90?"HIGH DETAIL":
-    width>=45?"MEDIUM DETAIL":
-    width>=20?"LOW DETAIL":
-    "VERY LOW DETAIL";
-
-  const opening = Math.hypot(
-    (top.x-bottom.x)*vw,
-    (top.y-bottom.y)*vh
-  );
-
-  metric("opening",opening/width*180);
-}
-
-/* ==========================================================
-   FACIAL MESH RENDERING
-   ========================================================== */
-
-function drawMesh(){
-  const w = mesh.width;
-  const h = mesh.height;
-
-  ctx.clearRect(0,0,w,h);
-
-  if(!points||!$("showMesh").checked) return;
-
-  const face = points;
-  const c = crop();
-
-  const X = p => (p.x-c.x)*c.z*w;
-  const Y = p => (p.y-c.y)*c.z*h;
-
-  const faceWidth = Math.abs(
-    X(face[454])-X(face[234])
-  );
-
-  const line = clamp(
-    faceWidth/460,.55,1.45
-  );
-
-  ctx.save();
-
-  ctx.lineCap = "round";
-  ctx.lineJoin = "round";
-
-  ctx.lineWidth = line;
-  ctx.strokeStyle = "rgba(232,245,255,.24)";
-
-  ctx.beginPath();
-
-  for(const edge of edges){
-    const a = face[edge.start];
-    const b = face[edge.end];
-
-    if(!a||!b) continue;
-
-    ctx.moveTo(X(a),Y(a));
-    ctx.lineTo(X(b),Y(b));
-  }
-
-  ctx.stroke();
-
-  function contour(ids,color,width){
-    ctx.beginPath();
-
-    let started = false;
-
-    for(const index of ids){
-      const p = face[index];
-
-      if(!p) continue;
-
-      if(!started){
-        ctx.moveTo(X(p),Y(p));
-        started = true;
-      }else{
-        ctx.lineTo(X(p),Y(p));
-      }
-    }
-
-    ctx.closePath();
-    ctx.strokeStyle = color;
-    ctx.lineWidth = width;
-    ctx.stroke();
-  }
-
-  contour([
-    10,338,297,332,284,251,389,356,454,
-    323,361,288,397,365,379,378,400,377,
-    152,148,176,149,150,136,172,58,132,
-    93,234,127,162,21,54,103,67,109
-  ],"rgba(244,252,255,.48)",line*1.3);
-
-  contour([
-    61,185,40,39,37,0,267,269,
-    270,409,291,375,321,405,314,
-    17,84,181,91,146
-  ],"rgba(246,252,255,.56)",line*1.25);
-
-  contour([
-    33,160,158,133,153,144
-  ],"rgba(180,247,255,.69)",line*1.3);
-
-  contour([
-    362,385,387,263,373,380
-  ],"rgba(180,247,255,.69)",line*1.3);
-
-  const dot = clamp(
-    faceWidth/280,.75,1.9
-  );
-
-  ctx.fillStyle = "rgba(235,249,255,.80)";
-
-  ctx.beginPath();
-
-  for(let i=0;i<468;i+=3){
-    const p = face[i];
-
-    if(!p) continue;
-
-    const x = X(p);
-    const y = Y(p);
-
-    ctx.moveTo(x+dot,y);
-    ctx.arc(x,y,dot,0,Math.PI*2);
-  }
-
-  ctx.fill();
-
-  if(
-    $("showIris").checked&&
-    face.length>=478&&
-    !blinkClosed
-  ){
-    for(const id of [468,473]){
-      const p = face[id];
-      const rim = face[id+1];
-
-      const x = X(p);
-      const y = Y(p);
-
-      const r = Math.hypot(
-        X(rim)-x,Y(rim)-y
-      );
-
-      if(r<1) continue;
-
-      ctx.strokeStyle =
-        "rgba(137,250,255,.86)";
-
-      ctx.lineWidth = line*1.5;
-
-      ctx.beginPath();
-      ctx.arc(x,y,r,0,Math.PI*2);
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.arc(x,y,r*1.35,-.62,1.52);
-      ctx.stroke();
-
-      ctx.fillStyle = "#e1ffff";
-
-      ctx.beginPath();
-      ctx.arc(x,y,dot,0,Math.PI*2);
-      ctx.fill();
-    }
-  }
-
-  ctx.restore();
-}
-
-/* ==========================================================
-   TRACKING STABILIZATION
-   ========================================================== */
-
-function stabilize(face,dt){
-  if(!points||points.length!==face.length){
-    return face.map(p=>({
-      x:p.x,
-      y:p.y,
-      z:p.z||0
-    }));
-  }
-
-  const speed = Math.hypot(
-    face[1].x-points[1].x,
-    face[1].y-points[1].y
-  );
-
-  const response =
-    17+Math.min(65,speed*2600);
-
-  const alpha = 1-Math.exp(
-    -response*clamp(dt,.008,.12)
-  );
-
-  for(let i=0;i<face.length;i++){
-    const p = face[i];
-
-    const f = i>=468
-      ? Math.max(alpha,.68)
-      : alpha;
-
-    points[i].x += (p.x-points[i].x)*f;
-    points[i].y += (p.y-points[i].y)*f;
-
-    points[i].z +=
-      ((p.z||0)-points[i].z)*f;
-  }
-
-  return points;
-}
-
-function selectFace(faces){
-  if(!faces.length) return -1;
-
-  const reference = anchor||{
-    x:centerX,
-    y:centerY
-  };
-
-  let best = Infinity;
-  let index = -1;
-
-  faces.forEach((face,i)=>{
-    const nose = face[1];
-
-    if(!nose) return;
-
-    const size = Math.hypot(
-      face[454].x-face[234].x,
-      face[454].y-face[234].y
-    );
-
-    const distance = Math.hypot(
-      nose.x-reference.x,
-      nose.y-reference.y
-    );
-
-    const sizePenalty = reference.size
-      ? Math.abs(size-reference.size)*.65
-      : 0;
-
-    const cost = distance+sizePenalty;
-
-    if(cost<best){
-      best = cost;
-      index = i;
-    }
-  });
-
-  if(anchor?.size&&points&&
-    best>Math.max(.17,anchor.size*.85)){
-    return -1;
-  }
-
-  if(selected&&!points&&best>.26){
-    return -1;
-  }
-
-  return index;
-}
-
-function clearTracking(label,keepAnchor=false){
-  points = null;
-  previous = null;
-  previousTime = -1;
-  previousNose = null;
-
-  score = 0;
-
-  if(!keepAnchor){
-    anchor = null;
-    selected = false;
-  }
-
-  lastSeen = -Infinity;
-  lastFrame = -1;
-
-  resetBlinks();
-  clearEyes();
-  clearMouth();
-
-  ctx.clearRect(0,0,mesh.width,mesh.height);
-
-  $("score").textContent = "--";
-  $("miniValue").textContent = "--";
-  $("result").textContent = label;
-  $("landmarkCount").textContent = "-- POINTS";
-  $("tracking").textContent = "STANDBY";
-
-  for(const id of Object.keys(metrics)){
-    metric(id,0);
-  }
-
-  clearTimeout(popupTimer);
-
-  $("popup").style.display = "none";
-
-  dirty = true;
-}
-
-/* ==========================================================
-   ACTIVITY GRAPH AND EVENT HISTORY
-   ========================================================== */
-
-function drawGraph(){
-  const w = graph.width;
-  const h = graph.height;
-
-  gc.clearRect(0,0,w,h);
-
-  gc.lineWidth = 1;
-  gc.strokeStyle = "#142936";
-
-  for(let x=0;x<w;x+=36){
-    gc.beginPath();
-    gc.moveTo(x,0);
-    gc.lineTo(x,h);
-    gc.stroke();
-  }
-
-  for(let y=0;y<h;y+=46){
-    gc.beginPath();
-    gc.moveTo(0,y);
-    gc.lineTo(w,y);
-    gc.stroke();
-  }
-
-  const threshold = Number($("threshold").value);
-
-  const ty = h-10-threshold*(h-20)/100;
-
-  gc.setLineDash([6,8]);
-  gc.strokeStyle = "#ffcf8f55";
-
-  gc.beginPath();
-  gc.moveTo(0,ty);
-  gc.lineTo(w,ty);
-  gc.stroke();
-
-  gc.setLineDash([]);
-
-  if(history.length<2) return;
-
-  gc.beginPath();
-
-  history.forEach((n,i)=>{
-    const x = i*w/119;
-    const y = h-10-n*(h-20)/100;
-
-    if(i===0) gc.moveTo(x,y);
-    else gc.lineTo(x,y);
-  });
-
-  gc.lineWidth = 3;
-  gc.strokeStyle = "#79f5f5";
-  gc.shadowColor = "#79f5f5";
-  gc.shadowBlur = 9;
-
-  gc.stroke();
-
-  gc.shadowBlur = 0;
-}
-
-function renderEvents(){
-  const box = $("events");
-
-  box.replaceChildren();
-
-  if(!events.length){
-    box.textContent =
-      "No activity events recorded.";
-  }
-
-  for(const item of [...events].reverse()){
-    const button = document.createElement("button");
-
-    button.className = "event";
-
-    const t = document.createElement("time");
-    t.textContent = clock(item.time);
-
-    const label = document.createElement("span");
-    label.textContent = "Facial activity";
-
-    const val = document.createElement("strong");
-    val.textContent = item.activity+"%";
-
-    button.append(t,label,val);
-
-    button.onclick = ()=>{
-      seekTo(item.time-1,true);
-
-      $("scan").scrollIntoView({
-        behavior:"smooth"
-      });
-    };
-
-    box.append(button);
-  }
-
-  $("eventCount").textContent =
-    events.length+" EVENTS";
-}
-
-function addEvent(time,value){
-  if(events.some(
-    e=>Math.abs(e.time-time)<.6
-  )) return;
-
-  events.push({
-    time,
-    activity:Math.round(value)
-  });
-
-  if(events.length>150) events.shift();
-
-  renderEvents();
-
-  if($("showAlerts").checked){
-    $("popup").textContent =
-      "FACIAL ACTIVITY • "+
-      Math.round(value)+"%";
-
-    $("popup").style.display = "block";
-
-    clearTimeout(popupTimer);
-
-    popupTimer = setTimeout(()=>{
-      $("popup").style.display = "none";
-    },1700);
-  }
-}
-
-/* ==========================================================
-   FACIAL ACTIVITY MEASUREMENTS
-   ========================================================== */
-
-function analyzeMovement(values,nose,time){
-  if(!previous||previousTime<0){
-    previous = values;
-
-    previousNose = {
-      x:nose.x,y:nose.y
-    };
-
-    previousTime = time;
-
-    $("result").textContent = "TRACKING FACE";
-
-    return;
-  }
-
-  const dt = time-previousTime;
-
-  if(dt>=0&&dt<.075) return;
-
-  if(dt<=0||dt>.65){
-    previous = values;
-
-    previousNose = {
-      x:nose.x,y:nose.y
-    };
-
-    previousTime = time;
-
-    return;
-  }
-
-  function motion(names,factor){
-    let total = 0;
-
-    for(const name of names){
-      total += Math.abs(
-        (values[name]||0)-
-        (previous[name]||0)
-      );
-    }
-
-    return clamp(
-      total/names.length*factor*(.1/dt)
-    );
-  }
-
-  const lips = motion([
-    "jawOpen",
-    "mouthPucker",
-    "mouthFunnel",
-    "mouthClose",
-    "mouthSmileLeft",
-    "mouthSmileRight"
-  ],1400);
-
-  const eye = clamp(
-    ((values.eyeBlinkLeft||0)+
-    (values.eyeBlinkRight||0))*50
-  );
-
-  const blink = motion([
-    "eyeBlinkLeft",
-    "eyeBlinkRight"
-  ],400);
-
-  const brows = motion([
-    "browInnerUp",
-    "browDownLeft",
-    "browDownRight",
-    "browOuterUpLeft",
-    "browOuterUpRight"
-  ],1750);
-
-  const expression = motion([
-    "cheekSquintLeft",
-    "cheekSquintRight",
-    "noseSneerLeft",
-    "noseSneerRight",
-    "mouthSmileLeft",
-    "mouthSmileRight",
-    "mouthFrownLeft",
-    "mouthFrownRight"
-  ],2000);
-
-  const head = clamp(
-    Math.hypot(
-      nose.x-previousNose.x,
-      nose.y-previousNose.y
-    )*1600*(.1/dt)
-  );
-
-  const raw = clamp(
-    lips*.30+
-    brows*.20+
-    expression*.25+
-    blink*.15+
-    head*.10
-  );
-
-  score = score*.42+raw*.58;
-
-  metric("lip",lips);
-  metric("eye",eye);
-  metric("brow",brows);
-  metric("expression",expression);
-  metric("head",head);
-
-  gauge(score);
-
-  history.push(score);
-
-  if(history.length>120) history.shift();
-
-  drawGraph();
-
-  if(
-    score>=Number($("threshold").value)&&
-    time-lastAlert>4
-  ){
-    lastAlert = time;
-
-    addEvent(time,score);
-  }
-
-  previous = values;
-
-  previousNose = {
-    x:nose.x,y:nose.y
-  };
-
-  previousTime = time;
+  $("mouthInfo").textContent =
+    "Original mouth width: "+
+    Math.round(width)+" pixels";
 }
 
 function processResult(result,now,time){
   const faces = result.faceLandmarks||[];
 
-  const index = selectFace(faces);
+  const index = chooseFace(faces);
+
+  const coverage = updateCoverage(
+    time,index>=0
+  );
 
   if(index<0){
-    if(points&&now-lastSeen<220){
-      $("tracking").textContent =
-        "● REACQUIRING";
-      return;
-    }
+    $("faceHUD").textContent = "Searching";
 
-    if(points){
-      clearTracking(
-        "SEARCHING FOR FACE",
-        true
-      );
+    if(face&&now-lastSeen>240){
+      resetTracking(true);
     }
-
-    $("tracking").textContent = "SEARCHING";
 
     return;
   }
 
-  const face = faces[index];
+  const candidate = faces[index];
 
-  const dt = points
-    ? (now-lastSeen)/1000
-    : .033;
+  const dt = face
+    ? (now-lastSeen)/1000:.033;
 
-  points = stabilize(face,dt);
+  face = stabilize(candidate,dt);
 
-  const nose = points[1];
+  lastSeen = now;
+
+  const nose = face[1];
 
   anchor = {
     x:nose.x,
     y:nose.y,
     size:Math.hypot(
-      points[454].x-points[234].x,
-      points[454].y-points[234].y
+      face[454].x-face[234].x,
+      face[454].y-face[234].y
     )
   };
 
-  lastSeen = now;
+  $("pointLabel").textContent =
+    uniqueIDs.length+" PT";
 
-  const categories =
-    result.faceBlendshapes?.[index]?.categories;
+  $("faceHUD").textContent =
+    face.length+" points";
 
-  if(categories){
-    const values = {};
+  const values = {};
 
-    for(const item of categories){
-      values[item.categoryName] =
-        item.score;
-    }
-
-    updateBlinks(values,time);
-
-    analyzeMovement(values,nose,time);
+  for(const c of
+    result.faceBlendshapes?.[index]?.categories||[]
+  ){
+    values[c.categoryName] = c.score;
   }
 
-  $("tracking").textContent =
-    selected
-      ? "● SUBJECT SELECTED"
-      : "● FACE TRACKED";
+  processEyes(values,time);
 
-  $("landmarkCount").textContent =
-    points.length+" POINTS";
+  if($("follow").checked){
+    const targetX = (
+      face[234].x+face[454].x
+    )/2;
+
+    const targetY = (
+      face[10].y+face[152].y
+    )/2;
+
+    focusX += (targetX-focusX)*.105;
+    focusY += (targetY-focusY)*.105;
+
+    updateViewport();
+  }
 
   if(
-    $("followFace").checked&&
-    Number($("zoom").value)>1
+    measurements.length===0||
+    Math.abs(
+      time-measurements[measurements.length-1].time
+    )>=.15
   ){
-    const x = (
-      points[234].x+
-      points[454].x
-    )/2;
+    measurements.push({
+      time,
+      coverage,
+      leftBlink:values.eyeBlinkLeft??null,
+      rightBlink:values.eyeBlinkRight??null,
+      irisX:eyeState[0].valid
+        ? eyeState[0].x:null,
+      irisY:eyeState[0].valid
+        ? eyeState[0].y:null
+    });
 
-    const y = (
-      points[10].y+
-      points[152].y
-    )/2;
-
-    centerX += (x-centerX)*.17;
-    centerY += (y-centerY)*.17;
-
-    applyView();
+    if(measurements.length>30000){
+      measurements.shift();
+    }
   }
 
-  renderEyes(points);
-  drawMouth(points);
-
+  drawMouth();
   dirty = true;
 }
 
 /* ==========================================================
-   AUDIO PROCESSING
+   TIMED SUBTITLES
    ========================================================== */
 
-function startAudio(){
-  try{
-    if(!audioContext){
-      const AC =
-        window.AudioContext||
-        window.webkitAudioContext;
-
-      if(!AC) return;
-
-      audioContext = new AC();
-
-      gainNode = audioContext.createGain();
-
-      highPass = audioContext.createBiquadFilter();
-      highPass.type = "highpass";
-
-      lowPass = audioContext.createBiquadFilter();
-      lowPass.type = "lowpass";
-
-      compressor =
-        audioContext.createDynamicsCompressor();
-
-      compressor.threshold.value = -6;
-
-      audioSource =
-        audioContext.createMediaElementSource(
-          video
-        );
-
-      audioSource.connect(highPass);
-      highPass.connect(lowPass);
-      lowPass.connect(gainNode);
-      gainNode.connect(compressor);
-      compressor.connect(audioContext.destination);
-
-      applyAudio();
-    }
-
-    audioContext.resume().catch(()=>{});
-
-  }catch(error){
-    console.error(error);
-
-    $("audioMessage").textContent =
-      "Audio enhancement unavailable in this browser.";
+function roleName(role){
+  if(role==="interviewer"){
+    return $("interviewerName").value.trim()||
+      "Interviewer";
   }
+
+  if(role==="subject"){
+    return $("subjectName").value.trim()||
+      "Subject 01";
+  }
+
+  return "Speech";
 }
 
-function applyAudio(){
-  $("gainText").textContent =
-    $("gain").value+"%";
-
-  if(!gainNode) return;
-
-  const filter = $("speechFilter").checked;
-
-  gainNode.gain.value =
-    Number($("gain").value)/100;
-
-  highPass.frequency.value =
-    filter?150:20;
-
-  lowPass.frequency.value =
-    filter?4200:
-    Math.min(
-      20000,audioContext.sampleRate/2-1
-    );
-}
-
-function resetAudio(){
-  $("gain").value = 100;
-  $("speechFilter").checked = false;
-
-  applyAudio();
-}
-
-/* ==========================================================
-   TRANSCRIPT AND SPEAKER LABELS
-   ========================================================== */
-
-function speakerName(item){
-  return item.speaker==="interviewer"
-    ? "INTERVIEWER"
-    : item.speaker==="subject"
-    ? "SUBJECT"
+function roleKind(role){
+  return role==="interviewer"
+    ? "OFF CAMERA"
+    : role==="subject"
+    ? "ON CAMERA"
     : "UNASSIGNED";
 }
 
-function updateSubtitle(){
-  const box = $("subtitle");
+function parseTime(text){
+  const parts = String(text)
+    .trim()
+    .replace(",",".")
+    .split(":")
+    .map(Number);
 
-  if(!$("showSubs").checked||
-    !subtitles.length){
-    box.style.display = "none";
+  if(parts.some(n=>!Number.isFinite(n))){
+    return NaN;
+  }
+
+  if(parts.length===3){
+    return parts[0]*3600+
+      parts[1]*60+parts[2];
+  }
+
+  if(parts.length===2){
+    return parts[0]*60+parts[1];
+  }
+
+  return parts[0];
+}
+
+function normalizeText(text){
+  return String(text||"")
+    .replace(/<[^>]*>/g,"")
+    .replace(/\s+/g," ")
+    .trim();
+}
+
+function readRole(text){
+  const raw = String(text||"").trim();
+
+  const match = raw.match(
+    /^(?:\[|<v\s+)?(interviewer|questioner|host|subject|guest|respondent)(?:\]|>|:)\s*/i
+  );
+
+  if(!match){
+    return {speaker:"",text:normalizeText(raw)};
+  }
+
+  const role = match[1].toLowerCase();
+
+  return {
+    speaker:[
+      "interviewer","questioner","host"
+    ].includes(role)
+      ? "interviewer":"subject",
+
+    text:normalizeText(raw.slice(match[0].length))
+  };
+}
+
+function parseCaptions(raw,name){
+  if(name.toLowerCase().endsWith(".json")){
+    const data = JSON.parse(raw);
+
+    const items = Array.isArray(data)
+      ? data:data.segments||data.chunks||[];
+
+    return items.map(item=>{
+      const parsed = readRole(item.text);
+
+      const label = String(
+        item.speaker||item.role||""
+      ).toLowerCase();
+
+      return {
+        start:Number(
+          item.start??item.timestamp?.[0]
+        ),
+
+        end:Number(
+          item.end??item.timestamp?.[1]
+        ),
+
+        text:parsed.text,
+
+        speaker:[
+          "subject","interviewer"
+        ].includes(label)
+          ? label:parsed.speaker,
+
+        words:Array.isArray(item.words)
+          ? item.words:[]
+      };
+    });
+  }
+
+  const blocks = raw
+    .replace(/\r/g,"")
+    .replace(/^\uFEFF/,"")
+    .split(/\n\s*\n/);
+
+  const result = [];
+
+  for(const block of blocks){
+    const lines = block.split("\n");
+
+    const index = lines.findIndex(
+      l=>l.includes("-->")
+    );
+
+    if(index<0) continue;
+
+    const match = lines[index].match(
+      /([\d:.,]+)\s*-->\s*([\d:.,]+)/
+    );
+
+    if(!match) continue;
+
+    const content = lines.slice(index+1)
+      .join(" ");
+
+    const parsed = readRole(content);
+
+    result.push({
+      start:parseTime(match[1]),
+      end:parseTime(match[2]),
+      text:parsed.text,
+      speaker:parsed.speaker,
+      words:[]
+    });
+  }
+
+  return result;
+}
+
+function installSubtitles(items){
+  const valid = items.filter(item=>
+    Number.isFinite(item.start)&&
+    Number.isFinite(item.end)&&
+    item.end>item.start&&
+    item.text?.trim()
+  ).sort((a,b)=>a.start-b.start);
+
+  if(!valid.length){
+    throw new Error(
+      "No valid timestamped subtitle entries found."
+    );
+  }
+
+  subtitles = valid;
+
+  captionKey = "";
+
+  $("showSubs").checked = true;
+
+  renderTranscript();
+  updateCaptions();
+
+  speechStatus(
+    subtitles.length+
+    " subtitle segments ready. "+
+    "Assign speaker roles to enable latency timing."
+  );
+}
+
+function setLatency(value,label){
+  $("latencyValue").textContent =
+    Number.isFinite(value)
+      ? value.toFixed(1):"--";
+
+  $("latencyState").textContent = label;
+
+  drawClock(value||0);
+}
+
+function findActiveIndex(time){
+  let low = 0;
+  let high = subtitles.length-1;
+  let last = -1;
+
+  while(low<=high){
+    const mid = (low+high)>>1;
+
+    if(subtitles[mid].start<=time){
+      last = mid;
+      low = mid+1;
+    }else{
+      high = mid-1;
+    }
+  }
+
+  return last;
+}
+
+function updateCaptions(){
+  const box = $("captionsHUD");
+
+  if(!$("showSubs").checked){
+    box.hidden = true;
     return;
   }
 
   const time = video.currentTime;
 
-  const item = subtitles.find(
-    s=>time>=s.start&&time<s.end
-  );
+  if(!subtitles.length){
+    box.hidden = false;
 
-  if(!item){
-    box.style.display = "none";
+    $("speakerName").textContent =
+      transcribing?"SPEECH ENGINE":"TRUTHSCAN";
+
+    $("speakerKind").textContent =
+      "INTERVIEW MODE";
+
+    $("captionText").textContent =
+      transcribing
+        ? "Transcribing..."
+        : video.paused&&time<.1
+        ? "Ready to analyze."
+        : "";
+
+    if(!transcribing&&time>.1){
+      box.hidden = true;
+    }
+
+    $("voiceHUD").textContent = "Standby";
+
+    setLatency(null,"AWAITING\nSPEECH");
+
     return;
   }
 
-  const key =
-    item.start+"|"+item.speaker+"|"+item.text;
+  const index = findActiveIndex(time);
 
-  if(box.dataset.key!==key){
-    box.dataset.key = key;
+  const candidate = subtitles[index];
 
-    $("speakerLabel").textContent =
-      speakerName(item);
+  const current = candidate&&time<candidate.end
+    ? candidate:null;
 
-    $("subtitleText").textContent = item.text;
+  const prev = subtitles[index-1];
 
-    const color =
-      item.speaker==="interviewer"
-        ? "#a6caff"
-        : item.speaker==="subject"
-        ? "#79f5f5"
-        : "#ccdde5";
+  if(current?.speaker==="subject"&&
+    prev?.speaker==="interviewer"){
 
-    $("speakerLabel").style.color = color;
+    const delay = current.start-prev.end;
 
-    box.style.borderLeftColor = color;
+    setLatency(
+      delay>=0?delay:null,
+      delay>=0?"RESPONSE\nDETECTED":"OVERLAPPING\nSPEECH"
+    );
+
+  }else if(
+    candidate?.speaker==="interviewer"&&
+    time>=candidate.end&&
+    time-candidate.end<30
+  ){
+    setLatency(
+      time-candidate.end,
+      "AWAITING\nREPLY"
+    );
+
+  }else if(current?.speaker==="interviewer"){
+    setLatency(null,"QUESTION\nACTIVE");
+
+  }else{
+    setLatency(null,"AWAITING\nTURN");
   }
 
-  box.style.display = "block";
-}
+  if(!current){
+    box.hidden = true;
 
-function updateInterviewStats(){
-  let questions = 0;
-  let answers = 0;
+    $("voiceHUD").textContent = "Standby";
 
-  const delays = [];
+    captionKey = "";
 
-  for(let i=0;i<subtitles.length;i++){
-    const current = subtitles[i];
-    const prev = subtitles[i-1];
+    return;
+  }
 
-    if(current.speaker==="interviewer"){
-      questions++;
-    }
+  box.hidden = false;
 
-    if(current.speaker==="subject"){
-      answers++;
+  const speaker = roleName(current.speaker);
 
-      if(prev?.speaker==="interviewer"){
-        const gap = current.start-prev.end;
+  const words = current.words||[];
 
-        if(gap>=0&&gap<30){
-          delays.push(gap);
-        }
+  const wordIndex = words.findIndex(
+    w=>time>=Number(w.start)&&
+       time<Number(w.end)
+  );
+
+  const key = [
+    index,current.text,current.speaker,
+    speaker,wordIndex
+  ].join("|");
+
+  if(key===captionKey) return;
+
+  captionKey = key;
+
+  $("speakerName").textContent =
+    speaker.toUpperCase();
+
+  $("speakerKind").textContent =
+    roleKind(current.speaker);
+
+  $("voiceHUD").textContent = speaker;
+
+  const target = $("captionText");
+
+  target.replaceChildren();
+
+  if(words.length){
+    words.forEach((word,i)=>{
+      const span = document.createElement("span");
+
+      span.textContent =
+        (i?" ":"")+
+        String(word.word||word.text||"").trim();
+
+      if(i===wordIndex){
+        span.className = "spoken";
+      }else if(Number(word.start)>time){
+        span.className = "future";
       }
-    }
+
+      target.append(span);
+    });
+  }else{
+    target.textContent = current.text;
   }
 
-  const average = delays.length
-    ? delays.reduce((a,b)=>a+b,0)/delays.length
-    : null;
+  const length = current.text.length;
 
-  $("interviewStats").textContent =
-    "Interviewer segments: "+questions+
-    "\nSubject segments: "+answers+
-    "\nMeasured turn gaps: "+delays.length+
-    "\nAverage turn gap: "+
-    (average===null?"--":average.toFixed(2)+"s")+
-    "\n\nTiming is approximate and depends "+
-    "on the subtitle boundaries.";
+  target.style.fontSize =
+    length>115?"2.05cqw":
+    length>80?"2.4cqw":
+    length>50?"2.8cqw":"3.25cqw";
 }
 
 function renderTranscript(){
@@ -3041,57 +3324,35 @@ function renderTranscript(){
 
   box.replaceChildren();
 
-  if(!subtitles.length){
-    box.textContent =
-      "No usable speech detected.";
+  subtitles.forEach((item,i)=>{
+    const row = document.createElement("div");
 
-    updateInterviewStats();
+    row.className = "segment";
 
-    return;
-  }
+    const jump = document.createElement("button");
 
-  for(const item of subtitles){
-    const wrapper = document.createElement("div");
+    jump.textContent =
+      "▶ "+clock(item.start)+" — "+clock(item.end);
 
-    wrapper.className = "transcriptItem";
+    jump.onclick = ()=>{
+      closeDrawer();
 
-    const button = document.createElement("button");
+      seekTo(item.start);
 
-    button.className = "event";
-
-    const t = document.createElement("time");
-
-    t.textContent = clock(item.start);
-
-    const words = document.createElement("span");
-
-    words.textContent = item.text;
-
-    button.append(t,words);
-
-    button.onclick = ()=>{
-      seekTo(item.start,true);
-
-      $("scan").scrollIntoView({
-        behavior:"smooth"
-      });
+      playVideo();
     };
-
-    const controls = document.createElement("div");
-
-    controls.className = "speakerControls";
 
     const select = document.createElement("select");
 
-    for(const [value,label] of [
-      ["","Unassigned speaker"],
+    for(const [value,title] of [
+      ["","Unassigned voice"],
       ["interviewer","Interviewer / off-camera"],
       ["subject","Visible subject"]
     ]){
       const option = document.createElement("option");
 
       option.value = value;
-      option.textContent = label;
+      option.textContent = title;
 
       select.append(option);
     }
@@ -3101,230 +3362,56 @@ function renderTranscript(){
     select.onchange = ()=>{
       item.speaker = select.value;
 
-      updateSubtitle();
-      updateInterviewStats();
+      captionKey = "";
+      updateCaptions();
     };
 
-    const edit = document.createElement("button");
+    const text = document.createElement("textarea");
 
-    edit.textContent = "Edit";
+    text.value = item.text;
 
-    edit.onclick = ()=>{
-      const text = prompt(
-        "Correct this subtitle:",
-        item.text
-      );
+    text.oninput = ()=>{
+      item.text = text.value;
 
-      if(text?.trim()){
-        item.text = text.trim();
+      item.words = [];
 
-        words.textContent = item.text;
+      captionKey = "";
 
-        updateSubtitle();
-      }
+      updateCaptions();
     };
 
-    controls.append(select,edit);
+    row.append(jump,select,text);
 
-    wrapper.append(button,controls);
-
-    box.append(wrapper);
-  }
-
-  updateInterviewStats();
+    box.append(row);
+  });
 }
 
-$("transcribe").onclick = async()=>{
-  if(!file){
-    $("audioMessage").textContent =
-      "Select a video first.";
-    return;
-  }
+$("subtitleFile").onchange = async e=>{
+  const chosen = e.target.files[0];
 
-  if(transcribing) return;
+  e.target.value = "";
 
-  if(
-    !Number.isFinite(video.duration)||
-    video.duration>300||
-    file.size>100*1024*1024
-  ){
-    $("audioMessage").textContent =
-      "For local iPhone transcription, use "+
-      "a video under 5 minutes and 100 MB.";
-    return;
-  }
+  if(!chosen) return;
 
-  const job = generation;
-  const selectedFile = file;
-
-  transcribing = true;
-
-  $("transcribe").disabled = true;
-
-  video.pause();
+  cancelTranscription();
 
   try{
-    $("audioMessage").textContent =
-      "Extracting the audio track…";
+    const raw = await chosen.text();
 
-    const offline = new OfflineAudioContext(
-      1,16000,16000
+    installSubtitles(
+      parseCaptions(raw,chosen.name)
     );
-
-    const buffer = await selectedFile.arrayBuffer();
-
-    const decoded =
-      await offline.decodeAudioData(buffer);
-
-    if(job!==generation) return;
-
-    const samples =
-      new Float32Array(decoded.length);
-
-    for(
-      let channel=0;
-      channel<decoded.numberOfChannels;
-      channel++
-    ){
-      const data = decoded.getChannelData(channel);
-
-      for(let i=0;i<data.length;i++){
-        samples[i] +=
-          data[i]/decoded.numberOfChannels;
-      }
-    }
-
-    let energy = 0;
-
-    for(let i=0;i<samples.length;i+=10){
-      energy += samples[i]*samples[i];
-    }
-
-    const rms = Math.sqrt(
-      energy/Math.max(
-        1,Math.ceil(samples.length/10)
-      )
-    );
-
-    if(rms<.0003){
-      $("audioMessage").textContent =
-        "Audio is silent or too faint.";
-      return;
-    }
-
-    if(!transcriber){
-      $("audioMessage").textContent =
-        "Downloading Whisper AI. "+
-        "Keep Safari open during the first download.";
-
-      const {pipeline,env} = await import(
-        "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.2/+esm"
-      );
-
-      env.allowLocalModels = false;
-
-      if(env.backends?.onnx?.wasm){
-        env.backends.onnx.wasm.numThreads = 1;
-      }
-
-      transcriber = await pipeline(
-        "automatic-speech-recognition",
-        "Xenova/whisper-tiny.en",
-        {
-          device:"wasm",
-          dtype:"q8"
-        }
-      );
-    }
-
-    if(job!==generation) return;
-
-    $("audioMessage").textContent =
-      "Recognizing speech locally…";
-
-    const result = await transcriber(samples,{
-      chunk_length_s:25,
-      stride_length_s:4,
-      return_timestamps:true
-    });
-
-    if(job!==generation) return;
-
-    const chunks = result.chunks||[];
-
-    subtitles = chunks.map((c,i)=>({
-      start:c.timestamp?.[0]??0,
-
-      end:c.timestamp?.[1]??
-        chunks[i+1]?.timestamp?.[0]??
-        video.duration,
-
-      text:(c.text||"").trim(),
-
-      speaker:""
-    })).filter(
-      item=>item.text.length>0&&item.end>item.start
-    );
-
-    if(!subtitles.length&&result.text?.trim()){
-      subtitles = [{
-        start:0,
-        end:video.duration,
-        text:result.text.trim(),
-        speaker:""
-      }];
-    }
-
-    renderTranscript();
-    updateSubtitle();
-
-    $("audioMessage").textContent =
-      "Transcription complete. "+
-      "Review the words and assign speakers.";
 
   }catch(error){
-    console.error(error);
-
-    if(job===generation){
-      $("audioMessage").textContent =
-        "Transcription unavailable. "+
-        "Safari may not decode this audio format, "+
-        "the model download may have failed, "+
-        "or the clip may require too much memory. "+
-        "Try a short MP4 with audible English speech.";
-    }
-
-  }finally{
-    transcribing = false;
-
-    $("transcribe").disabled = false;
+    speechStatus(
+      "Subtitle import failed: "+errorText(error)
+    );
   }
 };
 
-$("copyTranscript").onclick = async()=>{
-  if(!subtitles.length) return;
-
-  const text = subtitles.map(item=>
-    clock(item.start)+" • "+
-    speakerName(item)+"\n"+
-    item.text
-  ).join("\n\n");
-
-  try{
-    await navigator.clipboard.writeText(text);
-
-    $("audioMessage").textContent =
-      "Transcript copied.";
-
-  }catch{
-    $("audioMessage").textContent =
-      "Clipboard access unavailable.";
-  }
-};
-
-function srtTime(seconds){
+function formatSRT(time){
   const n = Math.max(
-    0,Math.round(seconds*1000)
+    0,Math.round(time*1000)
   );
 
   const h = Math.floor(n/3600000);
@@ -3340,95 +3427,722 @@ function srtTime(seconds){
 
 $("exportSRT").onclick = ()=>{
   if(!subtitles.length){
-    $("audioMessage").textContent =
-      "Generate subtitles first.";
+    speechStatus("No subtitles to export.");
     return;
   }
 
   const text = subtitles.map((item,i)=>
     (i+1)+"\n"+
-    srtTime(item.start)+" --> "+
-    srtTime(item.end)+"\n"+
-    "["+speakerName(item)+"] "+
+    formatSRT(item.start)+" --> "+
+    formatSRT(item.end)+"\n"+
+    (item.speaker
+      ? "["+item.speaker.toUpperCase()+"] "
+      : "")+
     item.text+"\n"
   ).join("\n");
 
   download(
     text,
-    "application/x-subrip;charset=utf-8",
-    "truthscan-interview.srt"
+    "truthscan-subtitles.srt",
+    "application/x-subrip;charset=utf-8"
+  );
+};
+
+$("exportJSON").onclick = ()=>{
+  if(!subtitles.length) return;
+
+  download(
+    JSON.stringify(subtitles,null,2),
+    "truthscan-interview.json",
+    "application/json"
   );
 };
 
 /* ==========================================================
-   FILE MANAGEMENT
+   AUDIO EXTRACTION
    ========================================================== */
 
-function loadFile(selectedFile){
-  if(!selectedFile) return;
+function speechStatus(text){
+  $("speechStatus").textContent = text;
 
-  generation++;
+  notice(text);
+}
+
+function setProgress(value){
+  const bar = $("progress");
+
+  bar.hidden = false;
+
+  if(Number.isFinite(value)){
+    bar.max = 100;
+    bar.value = clamp(value,0,100);
+  }else{
+    bar.removeAttribute("value");
+  }
+}
+
+function mono16k(buffer){
+  const ratio = buffer.sampleRate/16000;
+
+  const length = Math.max(
+    1,Math.floor(buffer.length/ratio)
+  );
+
+  const output = new Float32Array(length);
+
+  for(let c=0;c<buffer.numberOfChannels;c++){
+    const channel = buffer.getChannelData(c);
+
+    for(let i=0;i<length;i++){
+      const p = i*ratio;
+
+      const a = Math.floor(p);
+      const b = Math.min(a+1,channel.length-1);
+
+      const f = p-a;
+
+      output[i] += (
+        channel[a]*(1-f)+channel[b]*f
+      )/buffer.numberOfChannels;
+    }
+  }
+
+  return output;
+}
+
+async function webAudioDecode(blob){
+  const AC = window.OfflineAudioContext||
+    window.webkitOfflineAudioContext;
+
+  if(!AC){
+    throw new Error(
+      "OfflineAudioContext is unsupported."
+    );
+  }
+
+  const offline = new AC(1,16000,16000);
+
+  const array = await blob.arrayBuffer();
+
+  const decoded =
+    await offline.decodeAudioData(array);
+
+  return mono16k(decoded);
+}
+
+async function demuxDecode(blob,job){
+  const {
+    Input,
+    BlobSource,
+    ALL_FORMATS,
+    AudioBufferSink
+  } = await import(
+    "https://cdn.jsdelivr.net/npm/mediabunny@1/+esm"
+  );
+
+  const input = new Input({
+    formats:ALL_FORMATS,
+    source:new BlobSource(blob)
+  });
+
+  try{
+    const track = await input.getPrimaryAudioTrack();
+
+    if(!track){
+      throw new Error(
+        "No audio track found in the recording."
+      );
+    }
+
+    if(!(await track.canDecode())){
+      throw new Error(
+        "This browser cannot decode the audio codec."
+      );
+    }
+
+    const sink = new AudioBufferSink(track);
+
+    const duration = await input.computeDuration();
+
+    if(!Number.isFinite(duration)||
+      duration<=0||duration>305){
+
+      throw new Error(
+        "Unsupported audio duration."
+      );
+    }
+
+    const output = new Float32Array(
+      Math.ceil((duration+.5)*16000)
+    );
+
+    let hasAudio = false;
+
+    for await(const packet of sink.buffers()){
+      if(job!==speechJob){
+        throw new Error("Cancelled");
+      }
+
+      const samples = mono16k(packet.buffer);
+
+      const start = Math.max(
+        0,Math.round(packet.timestamp*16000)
+      );
+
+      if(start<output.length){
+        output.set(
+          samples.subarray(
+            0,output.length-start
+          ),
+          start
+        );
+      }
+
+      hasAudio = true;
+
+      setProgress(
+        Math.min(
+          98,packet.timestamp/duration*100
+        )
+      );
+    }
+
+    if(!hasAudio){
+      throw new Error("No decodable audio samples.");
+    }
+
+    return output;
+
+  }finally{
+    input.dispose?.();
+  }
+}
+
+async function extractAudio(blob,job){
+  let primaryError = "";
+
+  if(blob.type.startsWith("video/")){
+    speechStatus(
+      "Reading the original video audio track…"
+    );
+
+    try{
+      return await demuxDecode(blob,job);
+
+    }catch(error){
+      primaryError = errorText(error);
+
+      console.warn("Demux failed",error);
+    }
+  }
+
+  if(job!==speechJob){
+    throw new Error("Cancelled");
+  }
+
+  speechStatus(
+    "Trying Safari's native audio decoder…"
+  );
+
+  try{
+    return await webAudioDecode(blob);
+
+  }catch(error){
+    throw new Error(
+      "Audio extraction failed. "+
+      (primaryError
+        ? "Container decoder: "+primaryError+". "
+        : "")+
+      "Native decoder: "+errorText(error)+
+      ". Import an SRT/VTT file or select "+
+      "a separately exported WAV/M4A audio track."
+    );
+  }
+}
+
+/* ==========================================================
+   LOCAL WHISPER SPEECH ENGINE
+   ========================================================== */
+
+function cancelTranscription(){
+  speechJob++;
+
+  if(speechWorker){
+    speechWorker.terminate();
+    speechWorker = null;
+  }
+
+  if(runSpeechReject){
+    const reject = runSpeechReject;
+
+    runSpeechReject = null;
+
+    reject(new Error("Cancelled"));
+  }
+
+  transcribing = false;
+
+  $("transcribe").disabled = false;
+  $("cancelSpeech").hidden = true;
+  $("progress").hidden = true;
+}
+
+async function recognizeAudio(samples,job){
+  const source = `
+  self.onmessage = async function(event){
+    try{
+      const samples = event.data;
+
+      const {pipeline,env} = await import(
+        "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.2/dist/transformers.min.js"
+      );
+
+      env.allowLocalModels = false;
+
+      if(env.backends?.onnx?.wasm){
+        env.backends.onnx.wasm.numThreads = 1;
+      }
+
+      const model = await pipeline(
+        "automatic-speech-recognition",
+        "Xenova/whisper-tiny.en",
+        {
+          device:"wasm",
+          dtype:"q8",
+          progress_callback:p=>{
+            if(p.status==="progress"){
+              self.postMessage({
+                type:"progress",
+                file:p.file,
+                value:p.progress
+              });
+            }
+          }
+        }
+      );
+
+      self.postMessage({type:"recognizing"});
+
+      let result;
+
+      try{
+        result = await model(samples,{
+          chunk_length_s:25,
+          stride_length_s:4,
+          return_timestamps:"word"
+        });
+
+      }catch(wordError){
+        result = await model(samples,{
+          chunk_length_s:25,
+          stride_length_s:4,
+          return_timestamps:true
+        });
+      }
+
+      self.postMessage({
+        type:"result",
+        result:result
+      });
+
+    }catch(error){
+      self.postMessage({
+        type:"error",
+        error:String(error?.message||error)
+      });
+    }
+  };
+  `;
+
+  const workerURL = URL.createObjectURL(
+    new Blob([source],{
+      type:"text/javascript"
+    })
+  );
+
+  try{
+    return await new Promise((resolve,reject)=>{
+      runSpeechReject = reject;
+
+      speechWorker = new Worker(workerURL,{
+        type:"module"
+      });
+
+      speechWorker.onerror = e=>{
+        reject(new Error(
+          e.message||
+          "The browser could not start the AI worker."
+        ));
+      };
+
+      speechWorker.onmessage = event=>{
+        if(job!==speechJob) return;
+
+        const message = event.data;
+
+        if(message.type==="progress"){
+          const name = String(
+            message.file||"model"
+          ).split("/").pop();
+
+          speechStatus(
+            "Downloading Whisper: "+name+
+            " — "+
+            Math.round(message.value||0)+"%"
+          );
+
+          setProgress(message.value);
+
+        }else if(message.type==="recognizing"){
+          speechStatus(
+            "Recognizing speech locally. "+
+            "Keep Safari open…"
+          );
+
+          setProgress(null);
+
+        }else if(message.type==="result"){
+          resolve(message.result);
+
+        }else if(message.type==="error"){
+          reject(new Error(message.error));
+        }
+      };
+
+      speechWorker.postMessage(
+        samples,[samples.buffer]
+      );
+    });
+
+  }finally{
+    URL.revokeObjectURL(workerURL);
+
+    if(job===speechJob){
+      speechWorker?.terminate();
+
+      speechWorker = null;
+      runSpeechReject = null;
+    }
+  }
+}
+
+function groupSpeech(result,duration){
+  const chunks = result.chunks||[];
+
+  const entries = chunks.map((chunk,i)=>{
+    const start = chunk.timestamp?.[0];
+
+    const end = chunk.timestamp?.[1]??
+      chunks[i+1]?.timestamp?.[0]??
+      duration;
+
+    return {
+      start:Number(start),
+      end:Number(end),
+      text:String(chunk.text||"").trim()
+    };
+  }).filter(item=>
+    item.text&&
+    Number.isFinite(item.start)&&
+    Number.isFinite(item.end)&&
+    item.end>item.start
+  );
+
+  if(!entries.length&&result.text?.trim()){
+    return [{
+      start:0,
+      end:duration,
+      text:result.text.trim(),
+      speaker:"",
+      words:[]
+    }];
+  }
+
+  const wordLevel = entries.length>0&&
+    entries.filter(
+      e=>e.text.split(/\s+/).length<=2
+    ).length/entries.length>.75;
+
+  if(!wordLevel){
+    return entries.map(item=>({
+      ...item,speaker:"",words:[]
+    }));
+  }
+
+  const lines = [];
+  let group = [];
+
+  function flush(){
+    if(!group.length) return;
+
+    lines.push({
+      start:group[0].start,
+      end:group[group.length-1].end,
+
+      text:group.map(w=>w.text).join(" "),
+
+      words:group.map(w=>({
+        word:w.text,
+        start:w.start,
+        end:w.end
+      })),
+
+      speaker:""
+    });
+
+    group = [];
+  }
+
+  for(const word of entries){
+    const previous = group[group.length-1];
+
+    if(previous&&word.start-previous.end>.5){
+      flush();
+    }
+
+    group.push(word);
+
+    const length = group.map(
+      w=>w.text
+    ).join(" ").length;
+
+    if(
+      group.length>=9||
+      length>=48||
+      /[.!?]$/.test(word.text)
+    ){
+      flush();
+    }
+  }
+
+  flush();
+
+  return lines;
+}
+
+async function transcribe(blob){
+  if(!blob){
+    speechStatus("Choose a video first.");
+    return;
+  }
+
+  if(transcribing) return;
+
+  if(
+    blob.size>120*1024*1024||
+    !Number.isFinite(video.duration)||
+    video.duration>300
+  ){
+    speechStatus(
+      "For local transcription on iPhone, "+
+      "use a clip under 5 minutes and 120 MB, "+
+      "or import existing subtitles."
+    );
+
+    return;
+  }
+
+  const job = ++speechJob;
+
+  transcribing = true;
+
+  $("transcribe").disabled = true;
+  $("cancelSpeech").hidden = false;
+
+  setProgress(null);
 
   video.pause();
 
-  if(url) URL.revokeObjectURL(url);
+  try{
+    const samples = await extractAudio(blob,job);
 
-  file = selectedFile;
+    if(job!==speechJob) return;
 
-  url = URL.createObjectURL(file);
+    if(samples.length>305*16000){
+      throw new Error(
+        "Audio is too long for local processing."
+      );
+    }
 
-  video.src = url;
-  video.load();
+    let energy = 0;
 
-  $("placeholder").style.display = "none";
+    for(let i=0;i<samples.length;i+=8){
+      energy += samples[i]*samples[i];
+    }
 
-  $("controls").style.display = "block";
+    const rms = Math.sqrt(
+      energy/Math.max(
+        1,Math.ceil(samples.length/8)
+      )
+    );
 
-  $("miniPanel").style.display =
-    $("showRing").checked?"block":"none";
+    if(rms<.00025){
+      throw new Error(
+        "The selected audio is silent or too faint."
+      );
+    }
 
-  $("filename").textContent = file.name;
+    speechStatus(
+      "Audio extracted. Loading Whisper AI…"
+    );
 
-  $("message").textContent = modelFailed
-    ? "Face tracking unavailable. Playback remains available."
-    : "";
+    setProgress(null);
 
-  $("audioMessage").textContent = "";
+    const duration = samples.length/16000;
 
-  $("transcript").textContent =
-    "No transcript generated.";
+    const result = await recognizeAudio(samples,job);
 
-  $("interviewStats").textContent =
-    "Generate subtitles and assign each speaker.";
+    if(job!==speechJob) return;
 
-  $("subtitle").style.display = "none";
-  $("subtitle").dataset.key = "";
+    const items = groupSpeech(result,duration);
 
-  $("current").textContent = "00:00";
-  $("duration").textContent = "00:00";
-  $("seek").value = 0;
+    installSubtitles(items);
+
+  }catch(error){
+    if(job===speechJob){
+      speechStatus(
+        "Transcription error: "+
+        errorText(error)+
+        "\n\nYou can still import an SRT, VTT "+
+        "or timestamped JSON transcript."
+      );
+
+      console.error(error);
+    }
+
+  }finally{
+    if(job===speechJob){
+      transcribing = false;
+
+      $("transcribe").disabled = false;
+      $("cancelSpeech").hidden = true;
+      $("progress").hidden = true;
+
+      lastFrame = -1;
+
+      updateCaptions();
+    }
+  }
+}
+
+$("transcribe").onclick = ()=>{
+  transcribe(file);
+};
+
+$("cancelSpeech").onclick = ()=>{
+  cancelTranscription();
+
+  speechStatus("Transcription cancelled.");
+};
+
+$("audioFile").onchange = e=>{
+  const audio = e.target.files[0];
+
+  e.target.value = "";
+
+  if(audio) transcribe(audio);
+};
+
+/* ==========================================================
+   FILE AND PLAYBACK MANAGEMENT
+   ========================================================== */
+
+function updateTime(){
+  $("time").textContent =
+    clock(video.currentTime)+" / "+
+    clock(video.duration);
+
+  $("seek").value = video.currentTime||0;
+}
+
+function loadFile(chosen){
+  if(!chosen) return;
+
+  generation++;
+
+  cancelTranscription();
+
+  video.pause();
+
+  if(fileURL){
+    URL.revokeObjectURL(fileURL);
+  }
+
+  file = chosen;
+
+  fileURL = URL.createObjectURL(file);
+
+  $("landing").hidden = true;
+  $("app").hidden = false;
+
+  closeDrawer();
 
   subtitles = [];
-  history = [];
-  events = [];
+  measurements = [];
 
-  lastAlert = -100;
-  lastFrame = -1;
+  captionKey = "";
 
-  clearTracking("PRESS PLAY");
-  resetView();
-  renderEvents();
-  drawGraph();
+  $("transcript").replaceChildren();
+
+  $("speechStatus").textContent =
+    "Generate subtitles from this recording.";
+
+  $("showSubs").checked = true;
+
+  $("zoom").value = 1;
+
+  focusX = .5;
+  focusY = .5;
+
+  resetTracking();
+  resetMeasurements();
+
+  video.src = fileURL;
+  video.load();
 
   video.playbackRate = 1;
 
-  document.querySelectorAll("[data-rate]")
-    .forEach(button=>{
-      button.classList.toggle(
-        "active",
-        Number(button.dataset.rate)===1
-      );
-    });
+  $("speed").textContent = "1×";
+
+  notice(
+    "Video loaded. Tap play, then use Cinematic "+
+    "for the reference-style interface."
+  );
+
+  updateCaptions();
+  showControls();
+}
+
+function removeFile(){
+  generation++;
+
+  cancelTranscription();
+
+  video.pause();
+  video.removeAttribute("src");
+  video.load();
+
+  if(fileURL){
+    URL.revokeObjectURL(fileURL);
+  }
+
+  fileURL = null;
+  file = null;
+
+  subtitles = [];
+  measurements = [];
+
+  resetTracking();
+  resetMeasurements();
+
+  closeDrawer();
+
+  $("app").classList.remove("cinema");
+
+  $("app").hidden = true;
+  $("landing").hidden = false;
+
+  $("transcript").replaceChildren();
 }
 
 for(const id of ["upload","record"]){
@@ -3439,169 +4153,93 @@ for(const id of ["upload","record"]){
   };
 }
 
-$("remove").onclick = ()=>{
-  generation++;
+$("remove").onclick = removeFile;
 
-  video.pause();
+video.addEventListener(
+  "loadedmetadata",setupVideo
+);
 
-  file = null;
+video.addEventListener(
+  "loadeddata",setupVideo
+);
 
-  video.removeAttribute("src");
-  video.load();
-
-  if(url) URL.revokeObjectURL(url);
-
-  url = null;
-
-  subtitles = [];
-  history = [];
-  events = [];
-
-  displayedScore = 0;
-
-  $("stage").style.aspectRatio = "16/10";
-
-  $("viewer").classList.remove("expanded");
-
-  $("placeholder").style.display = "flex";
-
-  $("controls").style.display = "none";
-  $("miniPanel").style.display = "none";
-  $("subtitle").style.display = "none";
-
-  $("filename").textContent = "No footage selected";
-  $("resolution").textContent = "STANDBY";
-
-  $("message").textContent = "";
-  $("audioMessage").textContent = "";
-
-  $("transcript").textContent =
-    "No transcript generated.";
-
-  $("interviewStats").textContent =
-    "Generate subtitles and assign each speaker.";
-
-  $("status").textContent =
-    detector?"● ONLINE":
-    modelFailed?"● OFFLINE":"● LOADING";
-
-  clearTracking("AWAITING FOOTAGE");
-
-  resetView();
-  resetAudio();
-  renderEvents();
-  drawGraph();
+video.ontimeupdate = ()=>{
+  updateTime();
+  updateCaptions();
 };
 
-/* ==========================================================
-   PLAYBACK
-   ========================================================== */
+video.onplay = ()=>{
+  $("play").textContent = "Ⅱ";
 
-function togglePlayback(){
+  showControls();
+};
+
+video.onpause = ()=>{
+  $("play").textContent = "▶";
+
+  showControls();
+};
+
+video.onended = ()=>{
+  $("trackingTitle").textContent = "Complete";
+
+  $("trackingDetail").textContent =
+    "END OF RECORDING";
+};
+
+video.onseeking = ()=>{
+  resetTracking(true);
+  resetMeasurements();
+
+  captionKey = "";
+};
+
+video.onseeked = ()=>{
+  lastFrame = -1;
+  lastDetect = -Infinity;
+
+  updateCaptions();
+  updateTime();
+};
+
+video.onerror = ()=>{
+  if(file){
+    notice(
+      "Video playback failed. "+
+      "Use an iPhone-compatible MP4 or MOV file."
+    );
+  }
+};
+
+function playVideo(){
   if(!file) return;
 
+  startSound();
+
+  video.play().catch(error=>{
+    notice("Playback error: "+errorText(error));
+  });
+}
+
+function togglePlayback(){
   if(video.paused){
-    startAudio();
-
-    video.play().catch(()=>{
-      $("message").textContent =
-        "Unable to start playback. "+
-        "Try another MP4 or MOV.";
-    });
-
+    playVideo();
   }else{
     video.pause();
   }
 }
 
-function seekTo(seconds,play=false){
+function seekTo(time){
   if(!file||!Number.isFinite(video.duration)){
     return;
   }
 
   video.currentTime = clamp(
-    seconds,0,video.duration
+    time,0,video.duration
   );
-
-  if(play){
-    startAudio();
-
-    video.play().catch(()=>{});
-  }
 }
 
-video.onloadedmetadata = setupVideo;
-
-video.onloadeddata = ()=>{
-  setupVideo();
-
-  dirty = true;
-};
-
-video.ontimeupdate = ()=>{
-  $("current").textContent =
-    clock(video.currentTime);
-
-  $("seek").value = video.currentTime;
-
-  updateSubtitle();
-};
-
-video.onplay = ()=>{
-  $("play").textContent = "Ⅱ";
-  $("fullPlay").textContent = "Ⅱ";
-
-  $("status").textContent =
-    detector?"● LIVE":
-    modelFailed?"● VIDEO":"● LOADING";
-};
-
-video.onpause = ()=>{
-  $("play").textContent = "▶";
-  $("fullPlay").textContent = "▶";
-
-  if(file&&detector){
-    $("status").textContent = "● PAUSED";
-  }
-};
-
-video.onended = ()=>{
-  $("status").textContent = "● COMPLETE";
-  $("tracking").textContent = "FINISHED";
-};
-
-video.onseeking = ()=>{
-  clearTracking("REPOSITIONING");
-
-  lastAlert = -100;
-
-  history = [];
-
-  drawGraph();
-};
-
-video.onseeked = ()=>{
-  lastFrame = -1;
-  lastDetection = -Infinity;
-
-  dirty = true;
-
-  updateSubtitle();
-
-  $("result").textContent =
-    video.paused?"PAUSED":"ANALYZING";
-};
-
-video.onerror = ()=>{
-  if(file){
-    $("message").textContent =
-      "Unsupported or damaged video. "+
-      "Try a compatible MP4 or MOV.";
-  }
-};
-
 $("play").onclick = togglePlayback;
-$("fullPlay").onclick = togglePlayback;
 
 $("back").onclick = ()=>{
   seekTo(video.currentTime-5);
@@ -3623,186 +4261,310 @@ $("next").onclick = ()=>{
 
 $("seek").oninput = e=>{
   seekTo(Number(e.target.value));
+
+  showControls();
 };
 
-document.querySelectorAll("[data-rate]")
-  .forEach(button=>{
-    button.onclick = ()=>{
-      try{
-        video.playbackRate =
-          Number(button.dataset.rate);
+$("speed").onclick = ()=>{
+  const list = [.25,.5,.75,1,1.25,1.5,2];
 
-        document.querySelectorAll("[data-rate]")
-          .forEach(b=>b.classList.remove("active"));
+  const index = list.indexOf(video.playbackRate);
 
-        button.classList.add("active");
+  const next = list[(index+1)%list.length];
 
-      }catch{
-        $("message").textContent =
-          "That playback speed is unsupported.";
-      }
-    };
-  });
+  try{
+    video.playbackRate = next;
+
+    $("speed").textContent = next+"×";
+
+  }catch{
+    notice("Playback speed not supported.");
+  }
+};
 
 /* ==========================================================
-   CONTROLS
+   HIDDEN CONTROLS AND CINEMA MODE
    ========================================================== */
 
-mesh.onclick = e=>{
-  if(!file||!video.videoWidth) return;
+function showControls(){
+  $("controls").classList.remove("sleep");
 
-  const rect = mesh.getBoundingClientRect();
+  clearTimeout(controlTimer);
 
-  const x = (e.clientX-rect.left)/rect.width;
-  const y = (e.clientY-rect.top)/rect.height;
+  if(!video.paused){
+    controlTimer = setTimeout(()=>{
+      $("controls").classList.add("sleep");
+    },2800);
+  }
+}
 
-  if(x<0||x>1||y<0||y>1) return;
+function cinema(){
+  const app = $("app");
 
-  const c = crop();
+  app.classList.toggle("cinema");
 
-  centerX = c.x+x*c.size;
-  centerY = c.y+y*c.size;
+  $("cinema").textContent =
+    app.classList.contains("cinema")
+      ? "✕":"⛶";
 
-  clearTracking("SELECTING SUBJECT");
+  showControls();
+}
+
+$("cinema").onclick = cinema;
+$("wide").onclick = cinema;
+
+$("controls").addEventListener(
+  "pointerdown",showControls
+);
+
+$("stage").addEventListener("click",event=>{
+  if($("controls").classList.contains("sleep")){
+    showControls();
+    return;
+  }
+
+  const rect = $("stage").getBoundingClientRect();
+
+  const rotated =
+    $("app").classList.contains("cinema")&&
+    matchMedia("(orientation: portrait)").matches;
+
+  let x,y;
+
+  if(rotated){
+    x = (event.clientY-rect.top)/rect.height;
+
+    y = 1-
+      (event.clientX-rect.left)/rect.width;
+
+  }else{
+    x = (event.clientX-rect.left)/rect.width;
+
+    y = (event.clientY-rect.top)/rect.height;
+  }
+
+  const px = (
+    x*wire.width-viewport.x
+  )/viewport.w;
+
+  const py = (
+    y*wire.height-viewport.y
+  )/viewport.h;
+
+  showControls();
+
+  if(x<.26||x>.75){
+    return;
+  }
+
+  focusX = clamp(px);
+  focusY = clamp(py);
+
+  resetTracking();
+  resetMeasurements();
 
   anchor = {
-    x:centerX,
-    y:centerY
+    x:focusX,y:focusY
   };
 
   selected = true;
 
-  if(Number($("zoom").value)<1.5){
-    $("zoom").value = 1.5;
+  lastDetect = -Infinity;
+
+  updateViewport();
+
+  notice(
+    "Subject selection updated. "+
+    "Use Settings to reset the selection."
+  );
+});
+
+$("stage").addEventListener("mousemove",()=>{
+  if(matchMedia("(pointer:fine)").matches){
+    showControls();
+  }
+});
+
+function openDrawer(speech=false){
+  $("backdrop").hidden = false;
+  $("drawer").hidden = false;
+
+  if(speech){
+    requestAnimationFrame(()=>{
+      $("speechSection").scrollIntoView({
+        block:"start"
+      });
+    });
+  }else{
+    $("drawer").scrollTop = 0;
   }
 
-  lastFrame = -1;
-  lastDetection = -Infinity;
+  drawMouth();
+}
 
-  applyView();
+function closeDrawer(){
+  $("backdrop").hidden = true;
+  $("drawer").hidden = true;
+}
+
+$("backdrop").onclick = closeDrawer;
+$("closeDrawer").onclick = closeDrawer;
+
+$("settings").onclick = ()=>openDrawer();
+$("openSettings").onclick = ()=>openDrawer();
+
+$("speechButton").onclick = ()=>{
+  openDrawer(true);
+};
+
+$("cc").onclick = ()=>{
+  if(!subtitles.length){
+    openDrawer(true);
+    return;
+  }
+
+  $("showSubs").checked =
+    !$("showSubs").checked;
+
+  updateCaptions();
+
+  $("cc").style.color =
+    $("showSubs").checked?"#8af5fa":"#829bad";
+};
+
+$("showSubs").onchange = updateCaptions;
+
+$("subjectName").oninput = ()=>{
+  $("subjectHUD").textContent =
+    roleName("subject");
+
+  captionKey = "";
+
+  updateCaptions();
+};
+
+$("interviewerName").oninput = ()=>{
+  captionKey = "";
+
+  updateCaptions();
 };
 
 for(const id of [
-  "zoom","brightness","contrast","saturation"
+  "zoom","brightness","contrast"
 ]){
-  $(id).oninput = applyView;
+  $(id).oninput = updateViewport;
 }
 
-$("resetZoom").onclick = ()=>{
-  resetView();
+for(const id of [
+  "showMesh","showSurface","showConnectors"
+]){
+  $(id).onchange = ()=>{
+    dirty = true;
+  };
+}
 
-  clearTracking("FINDING FACE");
-
-  lastFrame = -1;
-};
-
-$("fullscreen").onclick = ()=>{
-  $("viewer").classList.add("expanded");
-};
-
-$("exitFull").onclick = ()=>{
-  $("viewer").classList.remove("expanded");
-};
-
-$("showMesh").onchange = ()=>{
-  dirty = true;
-};
-
-$("showIris").onchange = ()=>{
-  if(points) renderEyes(points);
+$("meshOpacity").oninput = ()=>{
+  $("opacityValue").textContent =
+    $("meshOpacity").value+"%";
 
   dirty = true;
 };
 
-$("showMouth").onchange = ()=>{
-  if(!$("showMouth").checked){
-    clearMouth();
+$("showHUD").onchange = ()=>{
+  $("hud").hidden = !$("showHUD").checked;
+};
 
-  }else if(points){
-    drawMouth(points);
+$("resetView").onclick = ()=>{
+  focusX = .5;
+  focusY = .5;
 
-  }else{
-    clearMouth();
+  $("zoom").value = 1;
+  $("brightness").value = 100;
+  $("contrast").value = 105;
+
+  resetTracking();
+  resetMeasurements();
+
+  updateViewport();
+};
+
+$("exportData").onclick = ()=>{
+  if(!measurements.length){
+    notice("No tracking measurements available.");
+    return;
   }
-};
 
-$("showRing").onchange = ()=>{
-  $("miniPanel").style.display =
-    file&&$("showRing").checked
-      ? "block":"none";
-};
-
-$("showSubs").onchange = updateSubtitle;
-
-$("threshold").oninput = ()=>{
-  $("thresholdText").textContent =
-    $("threshold").value+"%";
-
-  drawGraph();
-};
-
-$("gain").oninput = ()=>{
-  startAudio();
-  applyAudio();
-};
-
-$("speechFilter").onchange = ()=>{
-  startAudio();
-  applyAudio();
-};
-
-$("resetAudio").onclick = resetAudio;
-
-$("clearLogs").onclick = ()=>{
-  events = [];
-  renderEvents();
-};
-
-$("exportLogs").onclick = ()=>{
   const csv = [
-    "Time seconds,Timestamp,Facial activity percentage",
-    ...events.map(event=>
-      event.time.toFixed(3)+","+
-      clock(event.time)+","+
-      event.activity
-    )
+    "time_seconds,tracking_coverage_percent,left_blink_score,right_blink_score,iris_x_display_offset,iris_y_display_offset",
+
+    ...measurements.map(item=>[
+      item.time.toFixed(3),
+      item.coverage.toFixed(2),
+      item.leftBlink??"",
+      item.rightBlink??"",
+      item.irisX??"",
+      item.irisY??""
+    ].join(","))
   ].join("\n");
 
   download(
     csv,
-    "text/csv;charset=utf-8",
-    "truthscan-events.csv"
+    "truthscan-tracking.csv",
+    "text/csv;charset=utf-8"
   );
 };
 
-document.querySelectorAll("[data-target]")
-  .forEach(button=>{
-    button.onclick = ()=>{
-      $(button.dataset.target).scrollIntoView({
-        behavior:"smooth",
-        block:"start"
-      });
-    };
-  });
+document.addEventListener("keydown",e=>{
+  if(!$("drawer").hidden) return;
+
+  if(e.code==="Space"){
+    e.preventDefault();
+    togglePlayback();
+  }
+
+  if(e.code==="Escape"){
+    if($("app").classList.contains("cinema")){
+      cinema();
+    }
+  }
+});
 
 /* ==========================================================
-   PERFORMANCE ENGINE
+   RENDERING AND PERFORMANCE
    ========================================================== */
 
-function updateFPS(now){
-  const elapsed = now-fpsTime;
+function performanceInfo(now){
+  const elapsed = now-fpsStart;
 
   if(elapsed<1000) return;
 
-  $("renderFPS").textContent =
-    Math.round(renderFrames*1000/elapsed)+" FPS";
+  const fps = Math.round(
+    frameCounter*1000/elapsed
+  );
 
-  $("detectFPS").textContent =
-    Math.round(detectFrames*1000/elapsed)+" FPS";
+  const visionFPS = Math.round(
+    detectionCounter*1000/elapsed
+  );
 
-  renderFrames = 0;
-  detectFrames = 0;
-  fpsTime = now;
+  $("fps").textContent = fps+" FPS";
+
+  $("visionFPS").textContent =
+    visionFPS+" FPS";
+
+  $("diagnostic").textContent =
+    "Vision engine: "+engine+
+    " · UI callback rate: "+fps+" FPS"+
+    " · Detection: "+visionFPS+" FPS"+
+    " · Average inference: "+
+    inferenceCost.toFixed(1)+" ms"+
+    " · Visible mesh: "+
+    uniqueIDs.length+" selected landmarks"+
+    " · Subtitle segments: "+
+    subtitles.length;
+
+  frameCounter = 0;
+  detectionCounter = 0;
+  fpsStart = now;
 }
 
 function loop(now){
@@ -3810,10 +4572,28 @@ function loop(now){
 
   if(document.hidden) return;
 
-  renderFrames++;
+  frameCounter++;
 
-  updateFPS(now);
-  drawRing(now);
+  performanceInfo(now);
+
+  const t = reducedMotion?0:now*.001;
+
+  if(now-lastArt>=33){
+    lastArt = now;
+
+    if(!file){
+      energyRing(intro,t,.2);
+
+    }else if($("showHUD").checked){
+      energyRing(ring,t,soundLevel);
+
+      drawSound();
+
+      drawOcular(leftEye,eyeState[0],t);
+
+      drawOcular(rightEye,eyeState[1],t);
+    }
+  }
 
   if(
     !file||
@@ -3832,15 +4612,15 @@ function loop(now){
   if(
     detector&&
     !transcribing&&
-    now-lastDetection>=detectionInterval&&
-    newFrame
+    newFrame&&
+    now-lastDetect>=interval
   ){
-    lastDetection = now;
+    lastDetect = now;
 
     const start = performance.now();
 
     try{
-      sc.drawImage(
+      sampleCtx.drawImage(
         video,
         0,0,
         sample.width,sample.height
@@ -3857,17 +4637,16 @@ function loop(now){
         sample,timestamp
       );
 
-      const elapsed = performance.now()-start;
+      const duration = performance.now()-start;
 
-      detectionCost =
-        detectionCost*.82+elapsed*.18;
+      inferenceCost =
+        inferenceCost*.82+duration*.18;
 
-      detectionInterval = clamp(
-        detectionCost*1.65,
-        32,110
+      interval = clamp(
+        inferenceCost*1.65,30,115
       );
 
-      detectFrames++;
+      detectionCounter++;
 
       lastFrame = time;
 
@@ -3876,35 +4655,38 @@ function loop(now){
     }catch(error){
       console.error(error);
 
-      detectionInterval = 180;
+      interval = 200;
 
-      if(now-lastError>2000){
-        lastError = now;
+      if(now-lastDiagnostic>2500){
+        lastDiagnostic = now;
 
-        $("message").textContent =
-          "Tracking temporarily interrupted. "+
-          "Playback remains available.";
+        notice(
+          "Tracking error: "+errorText(error)
+        );
       }
     }
   }
 
+  interpolateFace();
+
   if(dirty){
-    drawMesh();
+    drawFacialGraph();
+
     dirty = false;
   }
 
   if(subtitles.length){
-    updateSubtitle();
+    updateCaptions();
   }
 }
 
 document.addEventListener(
   "visibilitychange",()=>{
     if(!document.hidden){
-      fpsTime = performance.now();
+      fpsStart = performance.now();
 
-      renderFrames = 0;
-      detectFrames = 0;
+      frameCounter = 0;
+      detectionCounter = 0;
 
       lastFrame = -1;
       dirty = true;
@@ -3913,13 +4695,11 @@ document.addEventListener(
 );
 
 /* ==========================================================
-   MEDIAPIPE AI INITIALIZATION
+   MEDIAPIPE INITIALIZATION
    ========================================================== */
 
 async function initialize(){
   try{
-    $("status").textContent = "● LOADING";
-
     const {
       FaceLandmarker,
       FilesetResolver
@@ -3927,31 +4707,12 @@ async function initialize(){
       "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm"
     );
 
-    const vision =
-      await FilesetResolver.forVisionTasks(
+    const vision = await FilesetResolver
+      .forVisionTasks(
         "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"
       );
 
-    const connections =
-      FaceLandmarker.FACE_LANDMARKS_TESSELATION||[];
-
-    const unique = new Set();
-
-    edges = [];
-
-    for(const edge of connections){
-      const key =
-        Math.min(edge.start,edge.end)+":"+
-        Math.max(edge.start,edge.end);
-
-      if(unique.has(key)) continue;
-
-      unique.add(key);
-
-      edges.push(edge);
-    }
-
-    const createDetector = delegate=>
+    const create = delegate=>
       FaceLandmarker.createFromOptions(
         vision,{
           baseOptions:{
@@ -3967,70 +4728,87 @@ async function initialize(){
 
           outputFaceBlendshapes:true,
 
-          minFaceDetectionConfidence:.5,
+          minFaceDetectionConfidence:.48,
 
-          minFacePresenceConfidence:.5,
+          minFacePresenceConfidence:.48,
 
           minTrackingConfidence:.5
         }
       );
 
-    let engine = "GPU";
-
     try{
-      detector = await createDetector("GPU");
+      detector = await create("GPU");
 
-    }catch(gpuError){
+      engine = "GPU";
+
+    }catch(error){
       console.warn(
-        "GPU initialization failed. "+
-        "Switching to CPU.",
-        gpuError
+        "GPU unavailable. Using CPU.",
+        error
       );
 
-      detector = await createDetector("CPU");
+      detector = await create("CPU");
 
       engine = "CPU";
     }
 
-    $("engineName").textContent =
+    $("engineStatus").textContent =
+      "● VISION ENGINE ONLINE · "+engine;
+
+    $("hudEngine").textContent =
+      engine+" · LOCAL ANALYSIS";
+
+    $("delegate").textContent =
       engine+" / VIDEO";
 
-    $("status").textContent =
-      file&&!video.paused?"● LIVE":"● ONLINE";
-
-    modelFailed = false;
-
     lastFrame = -1;
-    lastDetection = -Infinity;
+    lastDetect = -Infinity;
 
     dirty = true;
 
   }catch(error){
     console.error(error);
 
-    modelFailed = true;
+    engine = "OFFLINE";
 
-    $("status").textContent = "● OFFLINE";
+    $("engineStatus").textContent =
+      "VISION ENGINE OFFLINE";
 
-    $("engineName").textContent =
+    $("hudEngine").textContent =
       "VISION OFFLINE";
 
-    $("message").textContent =
-      "Facial tracking could not load. "+
-      "Check your internet connection and "+
-      "refresh Safari. Video playback and "+
-      "manual zoom remain available.";
+    $("delegate").textContent =
+      "OFFLINE";
+
+    $("landingError").textContent =
+      "Vision model could not load: "+
+      errorText(error);
+
+    $("trackingTitle").textContent =
+      "Unavailable";
+
+    $("trackingDetail").textContent =
+      "MODEL LOAD FAILED";
+
+    notice(
+      "Facial tracking unavailable: "+
+      errorText(error)+
+      ". Playback and imported subtitles remain usable."
+    );
   }
 }
 
 /* ==========================================================
-   START TRUTHSCAN
+   START APPLICATION
    ========================================================== */
 
-applyView();
-drawGraph();
-clearEyes();
-clearMouth();
+drawClock(0);
+
+drawEyeGraph();
+
+drawOcular(leftEye,eyeState[0],0);
+
+drawOcular(rightEye,eyeState[1],0);
 
 requestAnimationFrame(loop);
 
